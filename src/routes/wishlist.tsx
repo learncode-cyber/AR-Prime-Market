@@ -12,6 +12,7 @@ import { FeatureGate } from "@/components/FeatureGate";
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Wishlist — AR Prime Market" },
       { name: "description", content: "Your saved products." },
     ],

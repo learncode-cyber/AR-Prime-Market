@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
-    "build:node": "cross-env DEPLOY_TARGET=node vite build",
-    "build:hostinger": "cross-env DEPLOY_TARGET=hostinger vite build && node scripts/hostinger-postbuild.mjs",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build",
+    "build:dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build --mode development",
+    "build:node": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build",
+    "build:hostinger": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=hostinger vite build && node scripts/hostinger-postbuild.mjs",
     "build:hostinger:full": "node scripts/hostinger-prerender.mjs",
     "package:hostinger": "node scripts/hostinger-package.mjs",
     "package:hostinger-node": "node scripts/hostinger-package-node.mjs",
@@ -57,7 +57,7 @@
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.83.0",
     "@tanstack/react-router": "^1.168.0",
-    "@tanstack/react-start": "^1.167.14",
+    "@tanstack/react-start": "1.168.60",
     "@tanstack/router-plugin": "^1.167.10",
     "@tanstack/zod-adapter": "^1.166.9",
     "@types/dompurify": "^3.2.0",
@@ -70,7 +70,7 @@
     "compression": "^1.8.1",
     "date-fns": "^4.1.0",
     "docx": "^9.6.1",
-    "dompurify": "^3.4.3",
+    "dompurify": "3.4.17",
     "embla-carousel-react": "^8.6.0",
     "express": "^5.2.1",
     "flag-icons": "^7.5.0",
@@ -126,5 +126,11 @@
     "vite-plugin-pwa": "^1.3.0",
     "vitest": "^4.1.6",
     "workbox-window": "^7.4.1"
+  },
+  "overrides": {
+    "qs": "6.16.0",
+    "seroval": "1.6.5",
+    "seroval-plugins": "1.6.5",
+    "shell-quote": "1.11.0"
   }
 }

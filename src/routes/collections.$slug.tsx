@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ProductCard } from "@/components/ProductCard";
 import { parseCollectionSlug, buildCollectionSeo } from "@/lib/collectionSeo";
 import type { Product } from "@/hooks/useProductData";
+import { errorMessage } from "@/lib/admin-route-boundaries";
 
 const SITE_URL = "https://arprimemarket.shop";
 const SITE_NAME = "AR Prime Market";
@@ -101,7 +102,7 @@ export const Route = createFileRoute("/collections/$slug")({
   errorComponent: ({ error }) => (
     <div className="max-w-3xl mx-auto px-4 py-20 text-center">
       <h1 className="text-2xl font-bold mb-2">Something went wrong</h1>
-      <p className="text-sm text-muted-foreground">{error.message}</p>
+      <p className="text-sm text-muted-foreground">{errorMessage(error)}</p>
     </div>
   ),
 });

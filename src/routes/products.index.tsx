@@ -23,7 +23,9 @@ type SearchParams = z.infer<typeof searchSchema>;
 export const Route = createFileRoute("/products/")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/products" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/products" },
       { title: "Products — AR Prime Market" },
       { name: "description", content: "Browse our curated collection of premium products." },
       { property: "og:title", content: "Products — AR Prime Market" },

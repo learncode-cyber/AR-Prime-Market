@@ -149,7 +149,7 @@ export async function geminiGenerateJson<T = unknown>(opts: {
   try {
     return JSON.parse(text) as T;
   } catch {
-    const m = text.match(/[{\[][\s\S]*[}\]]/);
+    const m = text.match(/[{[][\s\S]*[}\]]/);
     if (m) return JSON.parse(m[0]) as T;
     throw new Error(`Gemini returned non-JSON: ${text.slice(0, 200)}`);
   }

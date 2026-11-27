@@ -119,7 +119,9 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
           return defaultCurrencies.map((c) => ({ ...c, rate: rates[c.code] ?? c.rate }));
         }
       }
-    } catch {}
+    } catch {
+      /* best-effort: failure is intentionally non-fatal */
+    }
     return defaultCurrencies;
   });
 

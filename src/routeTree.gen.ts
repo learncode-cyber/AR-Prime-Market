@@ -9,295 +9,174 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WishlistRouteImport } from './routes/wishlist'
-import { Route as TrackOrderRouteImport } from './routes/track-order'
-import { Route as ThankYouRouteImport } from './routes/thank-you'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SupportRouteImport } from './routes/support'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SitemapProductsDotxmlRouteImport } from './routes/sitemap-products[.]xml'
-import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
-import { Route as SitemapCategoriesDotxmlRouteImport } from './routes/sitemap-categories[.]xml'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
-import { Route as RaiyanAiRouteImport } from './routes/raiyan-ai'
-import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as PressRouteImport } from './routes/press'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as Kali_masterRouteImport } from './routes/kali_master'
-import { Route as HealthRouteImport } from './routes/health'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as CareersRouteImport } from './routes/careers'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProductsIndexRouteImport } from './routes/products.index'
-import { Route as Kali_masterIndexRouteImport } from './routes/kali_master.index'
-import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as RaiyanAiThreadIdRouteImport } from './routes/raiyan-ai.$threadId'
-import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
-import { Route as PaymentReturnRouteImport } from './routes/payment.return'
-import { Route as OrderRefRouteImport } from './routes/order.$ref'
-import { Route as OrderConfirmationOrderIdRouteImport } from './routes/order-confirmation.$orderId'
-import { Route as Kali_masterLoginRouteImport } from './routes/kali_master_.login'
-import { Route as Kali_masterVoiceAgentRouteImport } from './routes/kali_master.voice-agent'
-import { Route as Kali_masterTranslationsRouteImport } from './routes/kali_master.translations'
-import { Route as Kali_masterSupportRouteImport } from './routes/kali_master.support'
-import { Route as Kali_masterSuppliersRouteImport } from './routes/kali_master.suppliers'
-import { Route as Kali_masterStorageMigrationRouteImport } from './routes/kali_master.storage-migration'
-import { Route as Kali_masterStatusRouteImport } from './routes/kali_master.status'
-import { Route as Kali_masterShippingRatesRouteImport } from './routes/kali_master.shipping-rates'
-import { Route as Kali_masterSettingsRouteImport } from './routes/kali_master.settings'
-import { Route as Kali_masterSeoAuditRouteImport } from './routes/kali_master.seo-audit'
-import { Route as Kali_masterSecurityAlertsRouteImport } from './routes/kali_master.security-alerts'
-import { Route as Kali_masterReviewsRouteImport } from './routes/kali_master.reviews'
-import { Route as Kali_masterReturnsRouteImport } from './routes/kali_master.returns'
-import { Route as Kali_masterProductsRouteImport } from './routes/kali_master.products'
-import { Route as Kali_masterPaymentMethodsRouteImport } from './routes/kali_master.payment-methods'
-import { Route as Kali_masterOrdersRouteImport } from './routes/kali_master.orders'
-import { Route as Kali_masterMetaAnalyticsRouteImport } from './routes/kali_master.meta-analytics'
-import { Route as Kali_masterMarketingAiHubRouteImport } from './routes/kali_master.marketing-ai-hub'
-import { Route as Kali_masterMarketingRouteImport } from './routes/kali_master.marketing'
-import { Route as Kali_masterIntegrationsRouteImport } from './routes/kali_master.integrations'
-import { Route as Kali_masterImporterRouteImport } from './routes/kali_master.importer'
-import { Route as Kali_masterImgbbRouteImport } from './routes/kali_master.imgbb'
-import { Route as Kali_masterImageOptimizationRouteImport } from './routes/kali_master.image-optimization'
-import { Route as Kali_masterHomeCategoriesRouteImport } from './routes/kali_master.home-categories'
-import { Route as Kali_masterHeroRouteImport } from './routes/kali_master.hero'
-import { Route as Kali_masterFeatureFlagsRouteImport } from './routes/kali_master.feature-flags'
-import { Route as Kali_masterFakeOrdersRouteImport } from './routes/kali_master.fake-orders'
-import { Route as Kali_masterDropshippingRouteImport } from './routes/kali_master.dropshipping'
-import { Route as Kali_masterDataExportRouteImport } from './routes/kali_master.data-export'
-import { Route as Kali_masterCustomersRouteImport } from './routes/kali_master.customers'
-import { Route as Kali_masterCronJobsRouteImport } from './routes/kali_master.cron-jobs'
-import { Route as Kali_masterCouponsRouteImport } from './routes/kali_master.coupons'
-import { Route as Kali_masterContentRouteImport } from './routes/kali_master.content'
-import { Route as Kali_masterCjSettingsRouteImport } from './routes/kali_master.cj-settings'
-import { Route as Kali_masterCategoriesRouteImport } from './routes/kali_master.categories'
-import { Route as Kali_masterBlogLogsRouteImport } from './routes/kali_master.blog-logs'
-import { Route as Kali_masterBlogRouteImport } from './routes/kali_master.blog'
-import { Route as Kali_masterAuditLogRouteImport } from './routes/kali_master.audit-log'
-import { Route as Kali_masterArqOsRouteImport } from './routes/kali_master.arq-os'
-import { Route as Kali_masterApiKeysRouteImport } from './routes/kali_master.api-keys'
-import { Route as Kali_masterAnalyticsRouteImport } from './routes/kali_master.analytics'
-import { Route as Kali_masterAiArchitectRouteImport } from './routes/kali_master.ai-architect'
-import { Route as Kali_masterAdsAutomationRouteImport } from './routes/kali_master.ads-automation'
-import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
-import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
-import { Route as ApiShoppingAgentRouteImport } from './routes/api/shopping-agent'
-import { Route as ApiR2UploadRouteImport } from './routes/api/r2-upload'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as HealthRouteImport } from './routes/health'
+import { Route as Kali_masterRouteImport } from './routes/kali_master'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MerchantFeedDotxmlRouteImport } from './routes/merchant-feed[.]xml'
+import { Route as PressRouteImport } from './routes/press'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as RaiyanAiRouteImport } from './routes/raiyan-ai'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapCategoriesDotxmlRouteImport } from './routes/sitemap-categories[.]xml'
+import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
+import { Route as SitemapProductsDotxmlRouteImport } from './routes/sitemap-products[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as TrackOrderRouteImport } from './routes/track-order'
+import { Route as WishlistRouteImport } from './routes/wishlist'
+import { Route as DotwellKnownSecurityDottxtRouteImport } from './routes/[.]well-known.security[.]txt'
 import { Route as AccountAffiliateRouteImport } from './routes/account.affiliate'
-import { Route as Kali_masterSuppliersIndexRouteImport } from './routes/kali_master.suppliers.index'
-import { Route as Kali_masterShippingRatesIndexRouteImport } from './routes/kali_master.shipping-rates.index'
-import { Route as Kali_masterSeoAuditIndexRouteImport } from './routes/kali_master.seo-audit.index'
-import { Route as Kali_masterPaymentMethodsIndexRouteImport } from './routes/kali_master.payment-methods.index'
-import { Route as Kali_masterMarketingAiHubIndexRouteImport } from './routes/kali_master.marketing-ai-hub.index'
-import { Route as Kali_masterIntegrationsIndexRouteImport } from './routes/kali_master.integrations.index'
-import { Route as Kali_masterCouponsIndexRouteImport } from './routes/kali_master.coupons.index'
-import { Route as Kali_masterCjSettingsIndexRouteImport } from './routes/kali_master.cj-settings.index'
-import { Route as Kali_masterAnalyticsIndexRouteImport } from './routes/kali_master.analytics.index'
-import { Route as Kali_masterAiAgentIndexRouteImport } from './routes/kali_master.ai-agent.index'
-import { Route as Kali_masterSuppliersHubRouteImport } from './routes/kali_master.suppliers.hub'
-import { Route as Kali_masterSuppliersCjRouteImport } from './routes/kali_master.suppliers.cj'
-import { Route as Kali_masterSuppliersAliexpressRouteImport } from './routes/kali_master.suppliers.aliexpress'
-import { Route as Kali_masterShippingRatesZonesRouteImport } from './routes/kali_master.shipping-rates.zones'
-import { Route as Kali_masterShippingRatesHubRouteImport } from './routes/kali_master.shipping-rates.hub'
-import { Route as Kali_masterShippingRatesCarriersRouteImport } from './routes/kali_master.shipping-rates.carriers'
-import { Route as Kali_masterSeoAuditWebhookRouteImport } from './routes/kali_master.seo-audit.webhook'
-import { Route as Kali_masterSeoAuditHubRouteImport } from './routes/kali_master.seo-audit.hub'
-import { Route as Kali_masterSeoAuditHistoryRouteImport } from './routes/kali_master.seo-audit.history'
-import { Route as Kali_masterSeoAuditFindingsRouteImport } from './routes/kali_master.seo-audit.findings'
-import { Route as Kali_masterSeoAuditConfigRouteImport } from './routes/kali_master.seo-audit.config'
-import { Route as Kali_masterProductsImportRouteImport } from './routes/kali_master.products.import'
-import { Route as Kali_masterProductsHubRouteImport } from './routes/kali_master.products.hub'
-import { Route as Kali_masterPaymentMethodsTransactionsRouteImport } from './routes/kali_master.payment-methods.transactions'
-import { Route as Kali_masterPaymentMethodsHubRouteImport } from './routes/kali_master.payment-methods.hub'
-import { Route as Kali_masterPaymentMethodsGatewaysRouteImport } from './routes/kali_master.payment-methods.gateways'
-import { Route as Kali_masterOrdersOrderIdRouteImport } from './routes/kali_master.orders.$orderId'
-import { Route as Kali_masterMarketingAiHubSeoRouteImport } from './routes/kali_master.marketing-ai-hub.seo'
-import { Route as Kali_masterMarketingAiHubPixelsRouteImport } from './routes/kali_master.marketing-ai-hub.pixels'
-import { Route as Kali_masterMarketingAiHubHubRouteImport } from './routes/kali_master.marketing-ai-hub.hub'
-import { Route as Kali_masterMarketingAiHubArchitectRouteImport } from './routes/kali_master.marketing-ai-hub.architect'
-import { Route as Kali_masterIntegrationsProvidersRouteImport } from './routes/kali_master.integrations.providers'
-import { Route as Kali_masterIntegrationsPaymentsRouteImport } from './routes/kali_master.integrations.payments'
-import { Route as Kali_masterIntegrationsImgbbRouteImport } from './routes/kali_master.integrations.imgbb'
-import { Route as Kali_masterCouponsHubRouteImport } from './routes/kali_master.coupons.hub'
-import { Route as Kali_masterCouponsCreateRouteImport } from './routes/kali_master.coupons.create'
-import { Route as Kali_masterCouponsAnalyticsRouteImport } from './routes/kali_master.coupons.analytics'
-import { Route as Kali_masterCjSettingsWebhookRouteImport } from './routes/kali_master.cj-settings.webhook'
-import { Route as Kali_masterCjSettingsSearchRouteImport } from './routes/kali_master.cj-settings.search'
-import { Route as Kali_masterCjSettingsImportedRouteImport } from './routes/kali_master.cj-settings.imported'
-import { Route as Kali_masterCjSettingsHubRouteImport } from './routes/kali_master.cj-settings.hub'
-import { Route as Kali_masterCjSettingsEventsRouteImport } from './routes/kali_master.cj-settings.events'
-import { Route as Kali_masterCjSettingsApiRouteImport } from './routes/kali_master.cj-settings.api'
-import { Route as Kali_masterBlogIdRouteImport } from './routes/kali_master.blog.$id'
-import { Route as Kali_masterApiKeysNewRouteImport } from './routes/kali_master.api-keys.new'
-import { Route as Kali_masterApiKeysHubRouteImport } from './routes/kali_master.api-keys.hub'
-import { Route as Kali_masterApiKeysProviderRouteImport } from './routes/kali_master.api-keys.$provider'
-import { Route as Kali_masterAnalyticsTrafficRouteImport } from './routes/kali_master.analytics.traffic'
-import { Route as Kali_masterAnalyticsSalesRouteImport } from './routes/kali_master.analytics.sales'
-import { Route as Kali_masterAnalyticsProductsRouteImport } from './routes/kali_master.analytics.products'
-import { Route as Kali_masterAnalyticsHubRouteImport } from './routes/kali_master.analytics.hub'
-import { Route as Kali_masterAiAgentSettingsRouteImport } from './routes/kali_master.ai-agent.settings'
-import { Route as Kali_masterAiAgentScheduleRouteImport } from './routes/kali_master.ai-agent.schedule'
-import { Route as Kali_masterAiAgentPushRouteImport } from './routes/kali_master.ai-agent.push'
-import { Route as Kali_masterAiAgentHubRouteImport } from './routes/kali_master.ai-agent.hub'
-import { Route as Kali_masterAiAgentEmailRouteImport } from './routes/kali_master.ai-agent.email'
-import { Route as Kali_masterAiAgentChatRouteImport } from './routes/kali_master.ai-agent.chat'
-import { Route as ApiPublicSourcingCallbackRouteImport } from './routes/api/public/sourcing-callback'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiR2UploadRouteImport } from './routes/api/r2-upload'
+import { Route as ApiShoppingAgentRouteImport } from './routes/api/shopping-agent'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
+import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
+import { Route as Kali_masterIndexRouteImport } from './routes/kali_master.index'
+import { Route as Kali_masterAdsAutomationRouteImport } from './routes/kali_master.ads-automation'
+import { Route as Kali_masterAiArchitectRouteImport } from './routes/kali_master.ai-architect'
+import { Route as Kali_masterAnalyticsRouteImport } from './routes/kali_master.analytics'
+import { Route as Kali_masterApiKeysRouteImport } from './routes/kali_master.api-keys'
+import { Route as Kali_masterArqOsRouteImport } from './routes/kali_master.arq-os'
+import { Route as Kali_masterAuditLogRouteImport } from './routes/kali_master.audit-log'
+import { Route as Kali_masterBlogRouteImport } from './routes/kali_master.blog'
+import { Route as Kali_masterBlogLogsRouteImport } from './routes/kali_master.blog-logs'
+import { Route as Kali_masterCategoriesRouteImport } from './routes/kali_master.categories'
+import { Route as Kali_masterCjSettingsRouteImport } from './routes/kali_master.cj-settings'
+import { Route as Kali_masterContentRouteImport } from './routes/kali_master.content'
+import { Route as Kali_masterCouponsRouteImport } from './routes/kali_master.coupons'
+import { Route as Kali_masterCronJobsRouteImport } from './routes/kali_master.cron-jobs'
+import { Route as Kali_masterCustomersRouteImport } from './routes/kali_master.customers'
+import { Route as Kali_masterDataExportRouteImport } from './routes/kali_master.data-export'
+import { Route as Kali_masterDropshippingRouteImport } from './routes/kali_master.dropshipping'
+import { Route as Kali_masterFakeOrdersRouteImport } from './routes/kali_master.fake-orders'
+import { Route as Kali_masterFeatureFlagsRouteImport } from './routes/kali_master.feature-flags'
+import { Route as Kali_masterHeroRouteImport } from './routes/kali_master.hero'
+import { Route as Kali_masterHomeCategoriesRouteImport } from './routes/kali_master.home-categories'
+import { Route as Kali_masterImageOptimizationRouteImport } from './routes/kali_master.image-optimization'
+import { Route as Kali_masterImgbbRouteImport } from './routes/kali_master.imgbb'
+import { Route as Kali_masterImporterRouteImport } from './routes/kali_master.importer'
+import { Route as Kali_masterIntegrationsRouteImport } from './routes/kali_master.integrations'
+import { Route as Kali_masterMarketingRouteImport } from './routes/kali_master.marketing'
+import { Route as Kali_masterMarketingAiHubRouteImport } from './routes/kali_master.marketing-ai-hub'
+import { Route as Kali_masterMetaAnalyticsRouteImport } from './routes/kali_master.meta-analytics'
+import { Route as Kali_masterOrdersRouteImport } from './routes/kali_master.orders'
+import { Route as Kali_masterPaymentMethodsRouteImport } from './routes/kali_master.payment-methods'
+import { Route as Kali_masterProductsRouteImport } from './routes/kali_master.products'
+import { Route as Kali_masterReturnsRouteImport } from './routes/kali_master.returns'
+import { Route as Kali_masterReviewsRouteImport } from './routes/kali_master.reviews'
+import { Route as Kali_masterSecurityAlertsRouteImport } from './routes/kali_master.security-alerts'
+import { Route as Kali_masterSeoAuditRouteImport } from './routes/kali_master.seo-audit'
+import { Route as Kali_masterSettingsRouteImport } from './routes/kali_master.settings'
+import { Route as Kali_masterShippingRatesRouteImport } from './routes/kali_master.shipping-rates'
+import { Route as Kali_masterStatusRouteImport } from './routes/kali_master.status'
+import { Route as Kali_masterStorageMigrationRouteImport } from './routes/kali_master.storage-migration'
+import { Route as Kali_masterSuppliersRouteImport } from './routes/kali_master.suppliers'
+import { Route as Kali_masterSupportRouteImport } from './routes/kali_master.support'
+import { Route as Kali_masterTranslationsRouteImport } from './routes/kali_master.translations'
+import { Route as Kali_masterVoiceAgentRouteImport } from './routes/kali_master.voice-agent'
+import { Route as Kali_masterLoginRouteImport } from './routes/kali_master_.login'
+import { Route as OrderConfirmationOrderIdRouteImport } from './routes/order-confirmation.$orderId'
+import { Route as OrderRefRouteImport } from './routes/order.$ref'
+import { Route as PaymentReturnRouteImport } from './routes/payment.return'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as RaiyanAiThreadIdRouteImport } from './routes/raiyan-ai.$threadId'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
-import { Route as Kali_masterProductsImportIndexRouteImport } from './routes/kali_master.products.import.index'
-import { Route as Kali_masterProductsImportSpocketRouteImport } from './routes/kali_master.products.import.spocket'
-import { Route as Kali_masterProductsImportCsvRouteImport } from './routes/kali_master.products.import.csv'
-import { Route as Kali_masterProductsImportCjRouteImport } from './routes/kali_master.products.import.cj'
-import { Route as Kali_masterProductsImportAliexpressRouteImport } from './routes/kali_master.products.import.aliexpress'
-import { Route as ApiPublicVoiceDispatchRouteImport } from './routes/api/public/voice/dispatch'
-import { Route as ApiPublicVoiceCallbackRouteImport } from './routes/api/public/voice/callback'
-import { Route as ApiPublicSeoPostDeployRouteImport } from './routes/api/public/seo/post-deploy'
-import { Route as ApiPublicSeoCronRouteImport } from './routes/api/public/seo/cron'
-import { Route as ApiPublicCronZeroTrustScanRouteImport } from './routes/api/public/cron/zero-trust-scan'
-import { Route as ApiPublicCronSyncStockRouteImport } from './routes/api/public/cron/sync-stock'
-import { Route as ApiPublicCronSyncFxRatesRouteImport } from './routes/api/public/cron/sync-fx-rates'
-import { Route as ApiPublicCronGenerateBlogRouteImport } from './routes/api/public/cron/generate-blog'
+import { Route as ApiPublicPageviewRouteImport } from './routes/api/public/pageview'
+import { Route as ApiPublicRecentOrdersRouteImport } from './routes/api/public/recent-orders'
+import { Route as ApiPublicSourcingCallbackRouteImport } from './routes/api/public/sourcing-callback'
+import { Route as Kali_masterAiAgentIndexRouteImport } from './routes/kali_master.ai-agent.index'
+import { Route as Kali_masterAiAgentChatRouteImport } from './routes/kali_master.ai-agent.chat'
+import { Route as Kali_masterAiAgentEmailRouteImport } from './routes/kali_master.ai-agent.email'
+import { Route as Kali_masterAiAgentHubRouteImport } from './routes/kali_master.ai-agent.hub'
+import { Route as Kali_masterAiAgentPushRouteImport } from './routes/kali_master.ai-agent.push'
+import { Route as Kali_masterAiAgentScheduleRouteImport } from './routes/kali_master.ai-agent.schedule'
+import { Route as Kali_masterAiAgentSettingsRouteImport } from './routes/kali_master.ai-agent.settings'
+import { Route as Kali_masterAnalyticsIndexRouteImport } from './routes/kali_master.analytics.index'
+import { Route as Kali_masterAnalyticsHubRouteImport } from './routes/kali_master.analytics.hub'
+import { Route as Kali_masterAnalyticsProductsRouteImport } from './routes/kali_master.analytics.products'
+import { Route as Kali_masterAnalyticsSalesRouteImport } from './routes/kali_master.analytics.sales'
+import { Route as Kali_masterAnalyticsTrafficRouteImport } from './routes/kali_master.analytics.traffic'
+import { Route as Kali_masterApiKeysProviderRouteImport } from './routes/kali_master.api-keys.$provider'
+import { Route as Kali_masterApiKeysHubRouteImport } from './routes/kali_master.api-keys.hub'
+import { Route as Kali_masterApiKeysNewRouteImport } from './routes/kali_master.api-keys.new'
+import { Route as Kali_masterBlogIdRouteImport } from './routes/kali_master.blog.$id'
+import { Route as Kali_masterCjSettingsIndexRouteImport } from './routes/kali_master.cj-settings.index'
+import { Route as Kali_masterCjSettingsApiRouteImport } from './routes/kali_master.cj-settings.api'
+import { Route as Kali_masterCjSettingsEventsRouteImport } from './routes/kali_master.cj-settings.events'
+import { Route as Kali_masterCjSettingsHubRouteImport } from './routes/kali_master.cj-settings.hub'
+import { Route as Kali_masterCjSettingsImportedRouteImport } from './routes/kali_master.cj-settings.imported'
+import { Route as Kali_masterCjSettingsSearchRouteImport } from './routes/kali_master.cj-settings.search'
+import { Route as Kali_masterCjSettingsWebhookRouteImport } from './routes/kali_master.cj-settings.webhook'
+import { Route as Kali_masterCouponsIndexRouteImport } from './routes/kali_master.coupons.index'
+import { Route as Kali_masterCouponsAnalyticsRouteImport } from './routes/kali_master.coupons.analytics'
+import { Route as Kali_masterCouponsCreateRouteImport } from './routes/kali_master.coupons.create'
+import { Route as Kali_masterCouponsHubRouteImport } from './routes/kali_master.coupons.hub'
+import { Route as Kali_masterIntegrationsIndexRouteImport } from './routes/kali_master.integrations.index'
+import { Route as Kali_masterIntegrationsImgbbRouteImport } from './routes/kali_master.integrations.imgbb'
+import { Route as Kali_masterIntegrationsPaymentsRouteImport } from './routes/kali_master.integrations.payments'
+import { Route as Kali_masterIntegrationsProvidersRouteImport } from './routes/kali_master.integrations.providers'
+import { Route as Kali_masterMarketingAiHubIndexRouteImport } from './routes/kali_master.marketing-ai-hub.index'
+import { Route as Kali_masterMarketingAiHubArchitectRouteImport } from './routes/kali_master.marketing-ai-hub.architect'
+import { Route as Kali_masterMarketingAiHubHubRouteImport } from './routes/kali_master.marketing-ai-hub.hub'
+import { Route as Kali_masterMarketingAiHubPixelsRouteImport } from './routes/kali_master.marketing-ai-hub.pixels'
+import { Route as Kali_masterMarketingAiHubSeoRouteImport } from './routes/kali_master.marketing-ai-hub.seo'
+import { Route as Kali_masterOrdersOrderIdRouteImport } from './routes/kali_master.orders.$orderId'
+import { Route as Kali_masterPaymentMethodsIndexRouteImport } from './routes/kali_master.payment-methods.index'
+import { Route as Kali_masterPaymentMethodsGatewaysRouteImport } from './routes/kali_master.payment-methods.gateways'
+import { Route as Kali_masterPaymentMethodsHubRouteImport } from './routes/kali_master.payment-methods.hub'
+import { Route as Kali_masterPaymentMethodsTransactionsRouteImport } from './routes/kali_master.payment-methods.transactions'
+import { Route as Kali_masterProductsHubRouteImport } from './routes/kali_master.products.hub'
+import { Route as Kali_masterProductsImportRouteImport } from './routes/kali_master.products.import'
+import { Route as Kali_masterSeoAuditIndexRouteImport } from './routes/kali_master.seo-audit.index'
+import { Route as Kali_masterSeoAuditConfigRouteImport } from './routes/kali_master.seo-audit.config'
+import { Route as Kali_masterSeoAuditFindingsRouteImport } from './routes/kali_master.seo-audit.findings'
+import { Route as Kali_masterSeoAuditHistoryRouteImport } from './routes/kali_master.seo-audit.history'
+import { Route as Kali_masterSeoAuditHubRouteImport } from './routes/kali_master.seo-audit.hub'
+import { Route as Kali_masterSeoAuditWebhookRouteImport } from './routes/kali_master.seo-audit.webhook'
+import { Route as Kali_masterShippingRatesIndexRouteImport } from './routes/kali_master.shipping-rates.index'
+import { Route as Kali_masterShippingRatesCarriersRouteImport } from './routes/kali_master.shipping-rates.carriers'
+import { Route as Kali_masterShippingRatesHubRouteImport } from './routes/kali_master.shipping-rates.hub'
+import { Route as Kali_masterShippingRatesZonesRouteImport } from './routes/kali_master.shipping-rates.zones'
+import { Route as Kali_masterSuppliersIndexRouteImport } from './routes/kali_master.suppliers.index'
+import { Route as Kali_masterSuppliersAliexpressRouteImport } from './routes/kali_master.suppliers.aliexpress'
+import { Route as Kali_masterSuppliersCjRouteImport } from './routes/kali_master.suppliers.cj'
+import { Route as Kali_masterSuppliersHubRouteImport } from './routes/kali_master.suppliers.hub'
 import { Route as ApiPublicCronAgentTickRouteImport } from './routes/api/public/cron/agent-tick'
+import { Route as ApiPublicCronGenerateBlogRouteImport } from './routes/api/public/cron/generate-blog'
+import { Route as ApiPublicCronSyncFxRatesRouteImport } from './routes/api/public/cron/sync-fx-rates'
+import { Route as ApiPublicCronSyncStockRouteImport } from './routes/api/public/cron/sync-stock'
+import { Route as ApiPublicCronZeroTrustScanRouteImport } from './routes/api/public/cron/zero-trust-scan'
+import { Route as ApiPublicSeoCronRouteImport } from './routes/api/public/seo/cron'
+import { Route as ApiPublicSeoPostDeployRouteImport } from './routes/api/public/seo/post-deploy'
+import { Route as ApiPublicVoiceCallbackRouteImport } from './routes/api/public/voice/callback'
+import { Route as ApiPublicVoiceDispatchRouteImport } from './routes/api/public/voice/dispatch'
+import { Route as Kali_masterProductsImportIndexRouteImport } from './routes/kali_master.products.import.index'
+import { Route as Kali_masterProductsImportAliexpressRouteImport } from './routes/kali_master.products.import.aliexpress'
+import { Route as Kali_masterProductsImportCjRouteImport } from './routes/kali_master.products.import.cj'
+import { Route as Kali_masterProductsImportCsvRouteImport } from './routes/kali_master.products.import.csv'
+import { Route as Kali_masterProductsImportSpocketRouteImport } from './routes/kali_master.products.import.spocket'
 
-const WishlistRoute = WishlistRouteImport.update({
-  id: '/wishlist',
-  path: '/wishlist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TrackOrderRoute = TrackOrderRouteImport.update({
-  id: '/track-order',
-  path: '/track-order',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ThankYouRoute = ThankYouRouteImport.update({
-  id: '/thank-you',
-  path: '/thank-you',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SupportRoute = SupportRouteImport.update({
-  id: '/support',
-  path: '/support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapProductsDotxmlRoute = SitemapProductsDotxmlRouteImport.update({
-  id: '/sitemap-products.xml',
-  path: '/sitemap-products.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
-  id: '/sitemap-pages.xml',
-  path: '/sitemap-pages.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapCategoriesDotxmlRoute = SitemapCategoriesDotxmlRouteImport.update({
-  id: '/sitemap-categories.xml',
-  path: '/sitemap-categories.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RefundPolicyRoute = RefundPolicyRouteImport.update({
-  id: '/refund-policy',
-  path: '/refund-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RaiyanAiRoute = RaiyanAiRouteImport.update({
-  id: '/raiyan-ai',
-  path: '/raiyan-ai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PressRoute = PressRouteImport.update({
-  id: '/press',
-  path: '/press',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Kali_masterRoute = Kali_masterRouteImport.update({
-  id: '/kali_master',
-  path: '/kali_master',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HealthRoute = HealthRouteImport.update({
-  id: '/health',
-  path: '/health',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CookiePolicyRoute = CookiePolicyRouteImport.update({
-  id: '/cookie-policy',
-  path: '/cookie-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CareersRoute = CareersRouteImport.update({
-  id: '/careers',
-  path: '/careers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -305,268 +184,195 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductsIndexRoute = ProductsIndexRouteImport.update({
-  id: '/products/',
-  path: '/products/',
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Kali_masterIndexRoute = Kali_masterIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => Kali_masterRoute,
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Kali_masterRoute = Kali_masterRouteImport.update({
+  id: '/kali_master',
+  path: '/kali_master',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchantFeedDotxmlRoute = MerchantFeedDotxmlRouteImport.update({
+  id: '/merchant-feed.xml',
+  path: '/merchant-feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PressRoute = PressRouteImport.update({
+  id: '/press',
+  path: '/press',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaiyanAiRoute = RaiyanAiRouteImport.update({
+  id: '/raiyan-ai',
+  path: '/raiyan-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapCategoriesDotxmlRoute = SitemapCategoriesDotxmlRouteImport.update({
+  id: '/sitemap-categories.xml',
+  path: '/sitemap-categories.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
+  id: '/sitemap-pages.xml',
+  path: '/sitemap-pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapProductsDotxmlRoute = SitemapProductsDotxmlRouteImport.update({
+  id: '/sitemap-products.xml',
+  path: '/sitemap-products.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackOrderRoute = TrackOrderRouteImport.update({
+  id: '/track-order',
+  path: '/track-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotwellKnownSecurityDottxtRoute =
+  DotwellKnownSecurityDottxtRouteImport.update({
+    id: '/.well-known/security.txt',
+    path: '/.well-known/security.txt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AccountAffiliateRoute = AccountAffiliateRouteImport.update({
+  id: '/affiliate',
+  path: '/affiliate',
+  getParentRoute: () => AccountRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiR2UploadRoute = ApiR2UploadRouteImport.update({
+  id: '/api/r2-upload',
+  path: '/api/r2-upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShoppingAgentRoute = ApiShoppingAgentRouteImport.update({
+  id: '/api/shopping-agent',
+  path: '/api/shopping-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
-const RaiyanAiThreadIdRoute = RaiyanAiThreadIdRouteImport.update({
-  id: '/$threadId',
-  path: '/$threadId',
-  getParentRoute: () => RaiyanAiRoute,
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
 } as any)
-const ProductsSlugRoute = ProductsSlugRouteImport.update({
-  id: '/products/$slug',
-  path: '/products/$slug',
+const CategoriesSlugRoute = CategoriesSlugRouteImport.update({
+  id: '/categories/$slug',
+  path: '/categories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PaymentReturnRoute = PaymentReturnRouteImport.update({
-  id: '/payment/return',
-  path: '/payment/return',
+const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
+  id: '/collections/$slug',
+  path: '/collections/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrderRefRoute = OrderRefRouteImport.update({
-  id: '/order/$ref',
-  path: '/order/$ref',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrderConfirmationOrderIdRoute =
-  OrderConfirmationOrderIdRouteImport.update({
-    id: '/order-confirmation/$orderId',
-    path: '/order-confirmation/$orderId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Kali_masterLoginRoute = Kali_masterLoginRouteImport.update({
-  id: '/kali_master_/login',
-  path: '/kali_master/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Kali_masterVoiceAgentRoute = Kali_masterVoiceAgentRouteImport.update({
-  id: '/voice-agent',
-  path: '/voice-agent',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterTranslationsRoute = Kali_masterTranslationsRouteImport.update({
-  id: '/translations',
-  path: '/translations',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterSupportRoute = Kali_masterSupportRouteImport.update({
-  id: '/support',
-  path: '/support',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterSuppliersRoute = Kali_masterSuppliersRouteImport.update({
-  id: '/suppliers',
-  path: '/suppliers',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterStorageMigrationRoute =
-  Kali_masterStorageMigrationRouteImport.update({
-    id: '/storage-migration',
-    path: '/storage-migration',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterStatusRoute = Kali_masterStatusRouteImport.update({
-  id: '/status',
-  path: '/status',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterShippingRatesRoute =
-  Kali_masterShippingRatesRouteImport.update({
-    id: '/shipping-rates',
-    path: '/shipping-rates',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterSettingsRoute = Kali_masterSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterSeoAuditRoute = Kali_masterSeoAuditRouteImport.update({
-  id: '/seo-audit',
-  path: '/seo-audit',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterSecurityAlertsRoute =
-  Kali_masterSecurityAlertsRouteImport.update({
-    id: '/security-alerts',
-    path: '/security-alerts',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterReviewsRoute = Kali_masterReviewsRouteImport.update({
-  id: '/reviews',
-  path: '/reviews',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterReturnsRoute = Kali_masterReturnsRouteImport.update({
-  id: '/returns',
-  path: '/returns',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterProductsRoute = Kali_masterProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterPaymentMethodsRoute =
-  Kali_masterPaymentMethodsRouteImport.update({
-    id: '/payment-methods',
-    path: '/payment-methods',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterOrdersRoute = Kali_masterOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterMetaAnalyticsRoute =
-  Kali_masterMetaAnalyticsRouteImport.update({
-    id: '/meta-analytics',
-    path: '/meta-analytics',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterMarketingAiHubRoute =
-  Kali_masterMarketingAiHubRouteImport.update({
-    id: '/marketing-ai-hub',
-    path: '/marketing-ai-hub',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterMarketingRoute = Kali_masterMarketingRouteImport.update({
-  id: '/marketing',
-  path: '/marketing',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterIntegrationsRoute = Kali_masterIntegrationsRouteImport.update({
-  id: '/integrations',
-  path: '/integrations',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterImporterRoute = Kali_masterImporterRouteImport.update({
-  id: '/importer',
-  path: '/importer',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterImgbbRoute = Kali_masterImgbbRouteImport.update({
-  id: '/imgbb',
-  path: '/imgbb',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterImageOptimizationRoute =
-  Kali_masterImageOptimizationRouteImport.update({
-    id: '/image-optimization',
-    path: '/image-optimization',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterHomeCategoriesRoute =
-  Kali_masterHomeCategoriesRouteImport.update({
-    id: '/home-categories',
-    path: '/home-categories',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterHeroRoute = Kali_masterHeroRouteImport.update({
-  id: '/hero',
-  path: '/hero',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterFeatureFlagsRoute = Kali_masterFeatureFlagsRouteImport.update({
-  id: '/feature-flags',
-  path: '/feature-flags',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterFakeOrdersRoute = Kali_masterFakeOrdersRouteImport.update({
-  id: '/fake-orders',
-  path: '/fake-orders',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterDropshippingRoute = Kali_masterDropshippingRouteImport.update({
-  id: '/dropshipping',
-  path: '/dropshipping',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterDataExportRoute = Kali_masterDataExportRouteImport.update({
-  id: '/data-export',
-  path: '/data-export',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterCustomersRoute = Kali_masterCustomersRouteImport.update({
-  id: '/customers',
-  path: '/customers',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterCronJobsRoute = Kali_masterCronJobsRouteImport.update({
-  id: '/cron-jobs',
-  path: '/cron-jobs',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterCouponsRoute = Kali_masterCouponsRouteImport.update({
-  id: '/coupons',
-  path: '/coupons',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterContentRoute = Kali_masterContentRouteImport.update({
-  id: '/content',
-  path: '/content',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterCjSettingsRoute = Kali_masterCjSettingsRouteImport.update({
-  id: '/cj-settings',
-  path: '/cj-settings',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterCategoriesRoute = Kali_masterCategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterBlogLogsRoute = Kali_masterBlogLogsRouteImport.update({
-  id: '/blog-logs',
-  path: '/blog-logs',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterBlogRoute = Kali_masterBlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterAuditLogRoute = Kali_masterAuditLogRouteImport.update({
-  id: '/audit-log',
-  path: '/audit-log',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterArqOsRoute = Kali_masterArqOsRouteImport.update({
-  id: '/arq-os',
-  path: '/arq-os',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterApiKeysRoute = Kali_masterApiKeysRouteImport.update({
-  id: '/api-keys',
-  path: '/api-keys',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterAnalyticsRoute = Kali_masterAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterAiArchitectRoute = Kali_masterAiArchitectRouteImport.update({
-  id: '/ai-architect',
-  path: '/ai-architect',
+const Kali_masterIndexRoute = Kali_masterIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => Kali_masterRoute,
 } as any)
 const Kali_masterAdsAutomationRoute =
@@ -575,92 +381,312 @@ const Kali_masterAdsAutomationRoute =
     path: '/ads-automation',
     getParentRoute: () => Kali_masterRoute,
   } as any)
-const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
-  id: '/collections/$slug',
-  path: '/collections/$slug',
+const Kali_masterAiArchitectRoute = Kali_masterAiArchitectRouteImport.update({
+  id: '/ai-architect',
+  path: '/ai-architect',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAnalyticsRoute = Kali_masterAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterApiKeysRoute = Kali_masterApiKeysRouteImport.update({
+  id: '/api-keys',
+  path: '/api-keys',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterArqOsRoute = Kali_masterArqOsRouteImport.update({
+  id: '/arq-os',
+  path: '/arq-os',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAuditLogRoute = Kali_masterAuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterBlogRoute = Kali_masterBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterBlogLogsRoute = Kali_masterBlogLogsRouteImport.update({
+  id: '/blog-logs',
+  path: '/blog-logs',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterCategoriesRoute = Kali_masterCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterCjSettingsRoute = Kali_masterCjSettingsRouteImport.update({
+  id: '/cj-settings',
+  path: '/cj-settings',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterContentRoute = Kali_masterContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterCouponsRoute = Kali_masterCouponsRouteImport.update({
+  id: '/coupons',
+  path: '/coupons',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterCronJobsRoute = Kali_masterCronJobsRouteImport.update({
+  id: '/cron-jobs',
+  path: '/cron-jobs',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterCustomersRoute = Kali_masterCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterDataExportRoute = Kali_masterDataExportRouteImport.update({
+  id: '/data-export',
+  path: '/data-export',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterDropshippingRoute = Kali_masterDropshippingRouteImport.update({
+  id: '/dropshipping',
+  path: '/dropshipping',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterFakeOrdersRoute = Kali_masterFakeOrdersRouteImport.update({
+  id: '/fake-orders',
+  path: '/fake-orders',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterFeatureFlagsRoute = Kali_masterFeatureFlagsRouteImport.update({
+  id: '/feature-flags',
+  path: '/feature-flags',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterHeroRoute = Kali_masterHeroRouteImport.update({
+  id: '/hero',
+  path: '/hero',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterHomeCategoriesRoute =
+  Kali_masterHomeCategoriesRouteImport.update({
+    id: '/home-categories',
+    path: '/home-categories',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterImageOptimizationRoute =
+  Kali_masterImageOptimizationRouteImport.update({
+    id: '/image-optimization',
+    path: '/image-optimization',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterImgbbRoute = Kali_masterImgbbRouteImport.update({
+  id: '/imgbb',
+  path: '/imgbb',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterImporterRoute = Kali_masterImporterRouteImport.update({
+  id: '/importer',
+  path: '/importer',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterIntegrationsRoute = Kali_masterIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterMarketingRoute = Kali_masterMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterMarketingAiHubRoute =
+  Kali_masterMarketingAiHubRouteImport.update({
+    id: '/marketing-ai-hub',
+    path: '/marketing-ai-hub',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterMetaAnalyticsRoute =
+  Kali_masterMetaAnalyticsRouteImport.update({
+    id: '/meta-analytics',
+    path: '/meta-analytics',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterOrdersRoute = Kali_masterOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterPaymentMethodsRoute =
+  Kali_masterPaymentMethodsRouteImport.update({
+    id: '/payment-methods',
+    path: '/payment-methods',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterProductsRoute = Kali_masterProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterReturnsRoute = Kali_masterReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterReviewsRoute = Kali_masterReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterSecurityAlertsRoute =
+  Kali_masterSecurityAlertsRouteImport.update({
+    id: '/security-alerts',
+    path: '/security-alerts',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterSeoAuditRoute = Kali_masterSeoAuditRouteImport.update({
+  id: '/seo-audit',
+  path: '/seo-audit',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterSettingsRoute = Kali_masterSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterShippingRatesRoute =
+  Kali_masterShippingRatesRouteImport.update({
+    id: '/shipping-rates',
+    path: '/shipping-rates',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterStatusRoute = Kali_masterStatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterStorageMigrationRoute =
+  Kali_masterStorageMigrationRouteImport.update({
+    id: '/storage-migration',
+    path: '/storage-migration',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterSuppliersRoute = Kali_masterSuppliersRouteImport.update({
+  id: '/suppliers',
+  path: '/suppliers',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterSupportRoute = Kali_masterSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterTranslationsRoute = Kali_masterTranslationsRouteImport.update({
+  id: '/translations',
+  path: '/translations',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterVoiceAgentRoute = Kali_masterVoiceAgentRouteImport.update({
+  id: '/voice-agent',
+  path: '/voice-agent',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterLoginRoute = Kali_masterLoginRouteImport.update({
+  id: '/kali_master_/login',
+  path: '/kali_master/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CategoriesSlugRoute = CategoriesSlugRouteImport.update({
-  id: '/categories/$slug',
-  path: '/categories/$slug',
+const OrderConfirmationOrderIdRoute =
+  OrderConfirmationOrderIdRouteImport.update({
+    id: '/order-confirmation/$orderId',
+    path: '/order-confirmation/$orderId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrderRefRoute = OrderRefRouteImport.update({
+  id: '/order/$ref',
+  path: '/order/$ref',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
-} as any)
-const AuthCallbackRoute = AuthCallbackRouteImport.update({
-  id: '/auth/callback',
-  path: '/auth/callback',
+const PaymentReturnRoute = PaymentReturnRouteImport.update({
+  id: '/payment/return',
+  path: '/payment/return',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiShoppingAgentRoute = ApiShoppingAgentRouteImport.update({
-  id: '/api/shopping-agent',
-  path: '/api/shopping-agent',
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiR2UploadRoute = ApiR2UploadRouteImport.update({
-  id: '/api/r2-upload',
-  path: '/api/r2-upload',
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
+const RaiyanAiThreadIdRoute = RaiyanAiThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => RaiyanAiRoute,
+} as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountAffiliateRoute = AccountAffiliateRouteImport.update({
-  id: '/affiliate',
-  path: '/affiliate',
-  getParentRoute: () => AccountRoute,
+const ApiPublicPageviewRoute = ApiPublicPageviewRouteImport.update({
+  id: '/api/public/pageview',
+  path: '/api/public/pageview',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const Kali_masterSuppliersIndexRoute =
-  Kali_masterSuppliersIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterSuppliersRoute,
-  } as any)
-const Kali_masterShippingRatesIndexRoute =
-  Kali_masterShippingRatesIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterShippingRatesRoute,
-  } as any)
-const Kali_masterSeoAuditIndexRoute =
-  Kali_masterSeoAuditIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterSeoAuditRoute,
-  } as any)
-const Kali_masterPaymentMethodsIndexRoute =
-  Kali_masterPaymentMethodsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterPaymentMethodsRoute,
-  } as any)
-const Kali_masterMarketingAiHubIndexRoute =
-  Kali_masterMarketingAiHubIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterMarketingAiHubRoute,
-  } as any)
-const Kali_masterIntegrationsIndexRoute =
-  Kali_masterIntegrationsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterIntegrationsRoute,
-  } as any)
-const Kali_masterCouponsIndexRoute = Kali_masterCouponsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => Kali_masterCouponsRoute,
+const ApiPublicRecentOrdersRoute = ApiPublicRecentOrdersRouteImport.update({
+  id: '/api/public/recent-orders',
+  path: '/api/public/recent-orders',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const Kali_masterCjSettingsIndexRoute =
-  Kali_masterCjSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
+const ApiPublicSourcingCallbackRoute =
+  ApiPublicSourcingCallbackRouteImport.update({
+    id: '/api/public/sourcing-callback',
+    path: '/api/public/sourcing-callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Kali_masterAiAgentIndexRoute = Kali_masterAiAgentIndexRouteImport.update({
+  id: '/ai-agent/',
+  path: '/ai-agent/',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAiAgentChatRoute = Kali_masterAiAgentChatRouteImport.update({
+  id: '/ai-agent/chat',
+  path: '/ai-agent/chat',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAiAgentEmailRoute = Kali_masterAiAgentEmailRouteImport.update({
+  id: '/ai-agent/email',
+  path: '/ai-agent/email',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAiAgentHubRoute = Kali_masterAiAgentHubRouteImport.update({
+  id: '/ai-agent/hub',
+  path: '/ai-agent/hub',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAiAgentPushRoute = Kali_masterAiAgentPushRouteImport.update({
+  id: '/ai-agent/push',
+  path: '/ai-agent/push',
+  getParentRoute: () => Kali_masterRoute,
+} as any)
+const Kali_masterAiAgentScheduleRoute =
+  Kali_masterAiAgentScheduleRouteImport.update({
+    id: '/ai-agent/schedule',
+    path: '/ai-agent/schedule',
+    getParentRoute: () => Kali_masterRoute,
+  } as any)
+const Kali_masterAiAgentSettingsRoute =
+  Kali_masterAiAgentSettingsRouteImport.update({
+    id: '/ai-agent/settings',
+    path: '/ai-agent/settings',
+    getParentRoute: () => Kali_masterRoute,
   } as any)
 const Kali_masterAnalyticsIndexRoute =
   Kali_masterAnalyticsIndexRouteImport.update({
@@ -668,229 +694,15 @@ const Kali_masterAnalyticsIndexRoute =
     path: '/',
     getParentRoute: () => Kali_masterAnalyticsRoute,
   } as any)
-const Kali_masterAiAgentIndexRoute = Kali_masterAiAgentIndexRouteImport.update({
-  id: '/ai-agent/',
-  path: '/ai-agent/',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterSuppliersHubRoute = Kali_masterSuppliersHubRouteImport.update({
+const Kali_masterAnalyticsHubRoute = Kali_masterAnalyticsHubRouteImport.update({
   id: '/hub',
   path: '/hub',
-  getParentRoute: () => Kali_masterSuppliersRoute,
+  getParentRoute: () => Kali_masterAnalyticsRoute,
 } as any)
-const Kali_masterSuppliersCjRoute = Kali_masterSuppliersCjRouteImport.update({
-  id: '/cj',
-  path: '/cj',
-  getParentRoute: () => Kali_masterSuppliersRoute,
-} as any)
-const Kali_masterSuppliersAliexpressRoute =
-  Kali_masterSuppliersAliexpressRouteImport.update({
-    id: '/aliexpress',
-    path: '/aliexpress',
-    getParentRoute: () => Kali_masterSuppliersRoute,
-  } as any)
-const Kali_masterShippingRatesZonesRoute =
-  Kali_masterShippingRatesZonesRouteImport.update({
-    id: '/zones',
-    path: '/zones',
-    getParentRoute: () => Kali_masterShippingRatesRoute,
-  } as any)
-const Kali_masterShippingRatesHubRoute =
-  Kali_masterShippingRatesHubRouteImport.update({
-    id: '/hub',
-    path: '/hub',
-    getParentRoute: () => Kali_masterShippingRatesRoute,
-  } as any)
-const Kali_masterShippingRatesCarriersRoute =
-  Kali_masterShippingRatesCarriersRouteImport.update({
-    id: '/carriers',
-    path: '/carriers',
-    getParentRoute: () => Kali_masterShippingRatesRoute,
-  } as any)
-const Kali_masterSeoAuditWebhookRoute =
-  Kali_masterSeoAuditWebhookRouteImport.update({
-    id: '/webhook',
-    path: '/webhook',
-    getParentRoute: () => Kali_masterSeoAuditRoute,
-  } as any)
-const Kali_masterSeoAuditHubRoute = Kali_masterSeoAuditHubRouteImport.update({
-  id: '/hub',
-  path: '/hub',
-  getParentRoute: () => Kali_masterSeoAuditRoute,
-} as any)
-const Kali_masterSeoAuditHistoryRoute =
-  Kali_masterSeoAuditHistoryRouteImport.update({
-    id: '/history',
-    path: '/history',
-    getParentRoute: () => Kali_masterSeoAuditRoute,
-  } as any)
-const Kali_masterSeoAuditFindingsRoute =
-  Kali_masterSeoAuditFindingsRouteImport.update({
-    id: '/findings',
-    path: '/findings',
-    getParentRoute: () => Kali_masterSeoAuditRoute,
-  } as any)
-const Kali_masterSeoAuditConfigRoute =
-  Kali_masterSeoAuditConfigRouteImport.update({
-    id: '/config',
-    path: '/config',
-    getParentRoute: () => Kali_masterSeoAuditRoute,
-  } as any)
-const Kali_masterProductsImportRoute =
-  Kali_masterProductsImportRouteImport.update({
-    id: '/import',
-    path: '/import',
-    getParentRoute: () => Kali_masterProductsRoute,
-  } as any)
-const Kali_masterProductsHubRoute = Kali_masterProductsHubRouteImport.update({
-  id: '/hub',
-  path: '/hub',
-  getParentRoute: () => Kali_masterProductsRoute,
-} as any)
-const Kali_masterPaymentMethodsTransactionsRoute =
-  Kali_masterPaymentMethodsTransactionsRouteImport.update({
-    id: '/transactions',
-    path: '/transactions',
-    getParentRoute: () => Kali_masterPaymentMethodsRoute,
-  } as any)
-const Kali_masterPaymentMethodsHubRoute =
-  Kali_masterPaymentMethodsHubRouteImport.update({
-    id: '/hub',
-    path: '/hub',
-    getParentRoute: () => Kali_masterPaymentMethodsRoute,
-  } as any)
-const Kali_masterPaymentMethodsGatewaysRoute =
-  Kali_masterPaymentMethodsGatewaysRouteImport.update({
-    id: '/gateways',
-    path: '/gateways',
-    getParentRoute: () => Kali_masterPaymentMethodsRoute,
-  } as any)
-const Kali_masterOrdersOrderIdRoute =
-  Kali_masterOrdersOrderIdRouteImport.update({
-    id: '/$orderId',
-    path: '/$orderId',
-    getParentRoute: () => Kali_masterOrdersRoute,
-  } as any)
-const Kali_masterMarketingAiHubSeoRoute =
-  Kali_masterMarketingAiHubSeoRouteImport.update({
-    id: '/seo',
-    path: '/seo',
-    getParentRoute: () => Kali_masterMarketingAiHubRoute,
-  } as any)
-const Kali_masterMarketingAiHubPixelsRoute =
-  Kali_masterMarketingAiHubPixelsRouteImport.update({
-    id: '/pixels',
-    path: '/pixels',
-    getParentRoute: () => Kali_masterMarketingAiHubRoute,
-  } as any)
-const Kali_masterMarketingAiHubHubRoute =
-  Kali_masterMarketingAiHubHubRouteImport.update({
-    id: '/hub',
-    path: '/hub',
-    getParentRoute: () => Kali_masterMarketingAiHubRoute,
-  } as any)
-const Kali_masterMarketingAiHubArchitectRoute =
-  Kali_masterMarketingAiHubArchitectRouteImport.update({
-    id: '/architect',
-    path: '/architect',
-    getParentRoute: () => Kali_masterMarketingAiHubRoute,
-  } as any)
-const Kali_masterIntegrationsProvidersRoute =
-  Kali_masterIntegrationsProvidersRouteImport.update({
-    id: '/providers',
-    path: '/providers',
-    getParentRoute: () => Kali_masterIntegrationsRoute,
-  } as any)
-const Kali_masterIntegrationsPaymentsRoute =
-  Kali_masterIntegrationsPaymentsRouteImport.update({
-    id: '/payments',
-    path: '/payments',
-    getParentRoute: () => Kali_masterIntegrationsRoute,
-  } as any)
-const Kali_masterIntegrationsImgbbRoute =
-  Kali_masterIntegrationsImgbbRouteImport.update({
-    id: '/imgbb',
-    path: '/imgbb',
-    getParentRoute: () => Kali_masterIntegrationsRoute,
-  } as any)
-const Kali_masterCouponsHubRoute = Kali_masterCouponsHubRouteImport.update({
-  id: '/hub',
-  path: '/hub',
-  getParentRoute: () => Kali_masterCouponsRoute,
-} as any)
-const Kali_masterCouponsCreateRoute =
-  Kali_masterCouponsCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => Kali_masterCouponsRoute,
-  } as any)
-const Kali_masterCouponsAnalyticsRoute =
-  Kali_masterCouponsAnalyticsRouteImport.update({
-    id: '/analytics',
-    path: '/analytics',
-    getParentRoute: () => Kali_masterCouponsRoute,
-  } as any)
-const Kali_masterCjSettingsWebhookRoute =
-  Kali_masterCjSettingsWebhookRouteImport.update({
-    id: '/webhook',
-    path: '/webhook',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
-  } as any)
-const Kali_masterCjSettingsSearchRoute =
-  Kali_masterCjSettingsSearchRouteImport.update({
-    id: '/search',
-    path: '/search',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
-  } as any)
-const Kali_masterCjSettingsImportedRoute =
-  Kali_masterCjSettingsImportedRouteImport.update({
-    id: '/imported',
-    path: '/imported',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
-  } as any)
-const Kali_masterCjSettingsHubRoute =
-  Kali_masterCjSettingsHubRouteImport.update({
-    id: '/hub',
-    path: '/hub',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
-  } as any)
-const Kali_masterCjSettingsEventsRoute =
-  Kali_masterCjSettingsEventsRouteImport.update({
-    id: '/events',
-    path: '/events',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
-  } as any)
-const Kali_masterCjSettingsApiRoute =
-  Kali_masterCjSettingsApiRouteImport.update({
-    id: '/api',
-    path: '/api',
-    getParentRoute: () => Kali_masterCjSettingsRoute,
-  } as any)
-const Kali_masterBlogIdRoute = Kali_masterBlogIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => Kali_masterBlogRoute,
-} as any)
-const Kali_masterApiKeysNewRoute = Kali_masterApiKeysNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => Kali_masterApiKeysRoute,
-} as any)
-const Kali_masterApiKeysHubRoute = Kali_masterApiKeysHubRouteImport.update({
-  id: '/hub',
-  path: '/hub',
-  getParentRoute: () => Kali_masterApiKeysRoute,
-} as any)
-const Kali_masterApiKeysProviderRoute =
-  Kali_masterApiKeysProviderRouteImport.update({
-    id: '/$provider',
-    path: '/$provider',
-    getParentRoute: () => Kali_masterApiKeysRoute,
-  } as any)
-const Kali_masterAnalyticsTrafficRoute =
-  Kali_masterAnalyticsTrafficRouteImport.update({
-    id: '/traffic',
-    path: '/traffic',
+const Kali_masterAnalyticsProductsRoute =
+  Kali_masterAnalyticsProductsRouteImport.update({
+    id: '/products',
+    path: '/products',
     getParentRoute: () => Kali_masterAnalyticsRoute,
   } as any)
 const Kali_masterAnalyticsSalesRoute =
@@ -899,108 +711,293 @@ const Kali_masterAnalyticsSalesRoute =
     path: '/sales',
     getParentRoute: () => Kali_masterAnalyticsRoute,
   } as any)
-const Kali_masterAnalyticsProductsRoute =
-  Kali_masterAnalyticsProductsRouteImport.update({
-    id: '/products',
-    path: '/products',
+const Kali_masterAnalyticsTrafficRoute =
+  Kali_masterAnalyticsTrafficRouteImport.update({
+    id: '/traffic',
+    path: '/traffic',
     getParentRoute: () => Kali_masterAnalyticsRoute,
   } as any)
-const Kali_masterAnalyticsHubRoute = Kali_masterAnalyticsHubRouteImport.update({
+const Kali_masterApiKeysProviderRoute =
+  Kali_masterApiKeysProviderRouteImport.update({
+    id: '/$provider',
+    path: '/$provider',
+    getParentRoute: () => Kali_masterApiKeysRoute,
+  } as any)
+const Kali_masterApiKeysHubRoute = Kali_masterApiKeysHubRouteImport.update({
   id: '/hub',
   path: '/hub',
-  getParentRoute: () => Kali_masterAnalyticsRoute,
+  getParentRoute: () => Kali_masterApiKeysRoute,
 } as any)
-const Kali_masterAiAgentSettingsRoute =
-  Kali_masterAiAgentSettingsRouteImport.update({
-    id: '/ai-agent/settings',
-    path: '/ai-agent/settings',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterAiAgentScheduleRoute =
-  Kali_masterAiAgentScheduleRouteImport.update({
-    id: '/ai-agent/schedule',
-    path: '/ai-agent/schedule',
-    getParentRoute: () => Kali_masterRoute,
-  } as any)
-const Kali_masterAiAgentPushRoute = Kali_masterAiAgentPushRouteImport.update({
-  id: '/ai-agent/push',
-  path: '/ai-agent/push',
-  getParentRoute: () => Kali_masterRoute,
+const Kali_masterApiKeysNewRoute = Kali_masterApiKeysNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => Kali_masterApiKeysRoute,
 } as any)
-const Kali_masterAiAgentHubRoute = Kali_masterAiAgentHubRouteImport.update({
-  id: '/ai-agent/hub',
-  path: '/ai-agent/hub',
-  getParentRoute: () => Kali_masterRoute,
+const Kali_masterBlogIdRoute = Kali_masterBlogIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => Kali_masterBlogRoute,
 } as any)
-const Kali_masterAiAgentEmailRoute = Kali_masterAiAgentEmailRouteImport.update({
-  id: '/ai-agent/email',
-  path: '/ai-agent/email',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const Kali_masterAiAgentChatRoute = Kali_masterAiAgentChatRouteImport.update({
-  id: '/ai-agent/chat',
-  path: '/ai-agent/chat',
-  getParentRoute: () => Kali_masterRoute,
-} as any)
-const ApiPublicSourcingCallbackRoute =
-  ApiPublicSourcingCallbackRouteImport.update({
-    id: '/api/public/sourcing-callback',
-    path: '/api/public/sourcing-callback',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
-  id: '/api/public/health',
-  path: '/api/public/health',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Kali_masterProductsImportIndexRoute =
-  Kali_masterProductsImportIndexRouteImport.update({
+const Kali_masterCjSettingsIndexRoute =
+  Kali_masterCjSettingsIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => Kali_masterProductsImportRoute,
+    getParentRoute: () => Kali_masterCjSettingsRoute,
   } as any)
-const Kali_masterProductsImportSpocketRoute =
-  Kali_masterProductsImportSpocketRouteImport.update({
-    id: '/spocket',
-    path: '/spocket',
-    getParentRoute: () => Kali_masterProductsImportRoute,
+const Kali_masterCjSettingsApiRoute =
+  Kali_masterCjSettingsApiRouteImport.update({
+    id: '/api',
+    path: '/api',
+    getParentRoute: () => Kali_masterCjSettingsRoute,
   } as any)
-const Kali_masterProductsImportCsvRoute =
-  Kali_masterProductsImportCsvRouteImport.update({
-    id: '/csv',
-    path: '/csv',
-    getParentRoute: () => Kali_masterProductsImportRoute,
+const Kali_masterCjSettingsEventsRoute =
+  Kali_masterCjSettingsEventsRouteImport.update({
+    id: '/events',
+    path: '/events',
+    getParentRoute: () => Kali_masterCjSettingsRoute,
   } as any)
-const Kali_masterProductsImportCjRoute =
-  Kali_masterProductsImportCjRouteImport.update({
-    id: '/cj',
-    path: '/cj',
-    getParentRoute: () => Kali_masterProductsImportRoute,
+const Kali_masterCjSettingsHubRoute =
+  Kali_masterCjSettingsHubRouteImport.update({
+    id: '/hub',
+    path: '/hub',
+    getParentRoute: () => Kali_masterCjSettingsRoute,
   } as any)
-const Kali_masterProductsImportAliexpressRoute =
-  Kali_masterProductsImportAliexpressRouteImport.update({
+const Kali_masterCjSettingsImportedRoute =
+  Kali_masterCjSettingsImportedRouteImport.update({
+    id: '/imported',
+    path: '/imported',
+    getParentRoute: () => Kali_masterCjSettingsRoute,
+  } as any)
+const Kali_masterCjSettingsSearchRoute =
+  Kali_masterCjSettingsSearchRouteImport.update({
+    id: '/search',
+    path: '/search',
+    getParentRoute: () => Kali_masterCjSettingsRoute,
+  } as any)
+const Kali_masterCjSettingsWebhookRoute =
+  Kali_masterCjSettingsWebhookRouteImport.update({
+    id: '/webhook',
+    path: '/webhook',
+    getParentRoute: () => Kali_masterCjSettingsRoute,
+  } as any)
+const Kali_masterCouponsIndexRoute = Kali_masterCouponsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => Kali_masterCouponsRoute,
+} as any)
+const Kali_masterCouponsAnalyticsRoute =
+  Kali_masterCouponsAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => Kali_masterCouponsRoute,
+  } as any)
+const Kali_masterCouponsCreateRoute =
+  Kali_masterCouponsCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => Kali_masterCouponsRoute,
+  } as any)
+const Kali_masterCouponsHubRoute = Kali_masterCouponsHubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
+  getParentRoute: () => Kali_masterCouponsRoute,
+} as any)
+const Kali_masterIntegrationsIndexRoute =
+  Kali_masterIntegrationsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterIntegrationsRoute,
+  } as any)
+const Kali_masterIntegrationsImgbbRoute =
+  Kali_masterIntegrationsImgbbRouteImport.update({
+    id: '/imgbb',
+    path: '/imgbb',
+    getParentRoute: () => Kali_masterIntegrationsRoute,
+  } as any)
+const Kali_masterIntegrationsPaymentsRoute =
+  Kali_masterIntegrationsPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => Kali_masterIntegrationsRoute,
+  } as any)
+const Kali_masterIntegrationsProvidersRoute =
+  Kali_masterIntegrationsProvidersRouteImport.update({
+    id: '/providers',
+    path: '/providers',
+    getParentRoute: () => Kali_masterIntegrationsRoute,
+  } as any)
+const Kali_masterMarketingAiHubIndexRoute =
+  Kali_masterMarketingAiHubIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterMarketingAiHubRoute,
+  } as any)
+const Kali_masterMarketingAiHubArchitectRoute =
+  Kali_masterMarketingAiHubArchitectRouteImport.update({
+    id: '/architect',
+    path: '/architect',
+    getParentRoute: () => Kali_masterMarketingAiHubRoute,
+  } as any)
+const Kali_masterMarketingAiHubHubRoute =
+  Kali_masterMarketingAiHubHubRouteImport.update({
+    id: '/hub',
+    path: '/hub',
+    getParentRoute: () => Kali_masterMarketingAiHubRoute,
+  } as any)
+const Kali_masterMarketingAiHubPixelsRoute =
+  Kali_masterMarketingAiHubPixelsRouteImport.update({
+    id: '/pixels',
+    path: '/pixels',
+    getParentRoute: () => Kali_masterMarketingAiHubRoute,
+  } as any)
+const Kali_masterMarketingAiHubSeoRoute =
+  Kali_masterMarketingAiHubSeoRouteImport.update({
+    id: '/seo',
+    path: '/seo',
+    getParentRoute: () => Kali_masterMarketingAiHubRoute,
+  } as any)
+const Kali_masterOrdersOrderIdRoute =
+  Kali_masterOrdersOrderIdRouteImport.update({
+    id: '/$orderId',
+    path: '/$orderId',
+    getParentRoute: () => Kali_masterOrdersRoute,
+  } as any)
+const Kali_masterPaymentMethodsIndexRoute =
+  Kali_masterPaymentMethodsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterPaymentMethodsRoute,
+  } as any)
+const Kali_masterPaymentMethodsGatewaysRoute =
+  Kali_masterPaymentMethodsGatewaysRouteImport.update({
+    id: '/gateways',
+    path: '/gateways',
+    getParentRoute: () => Kali_masterPaymentMethodsRoute,
+  } as any)
+const Kali_masterPaymentMethodsHubRoute =
+  Kali_masterPaymentMethodsHubRouteImport.update({
+    id: '/hub',
+    path: '/hub',
+    getParentRoute: () => Kali_masterPaymentMethodsRoute,
+  } as any)
+const Kali_masterPaymentMethodsTransactionsRoute =
+  Kali_masterPaymentMethodsTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => Kali_masterPaymentMethodsRoute,
+  } as any)
+const Kali_masterProductsHubRoute = Kali_masterProductsHubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
+  getParentRoute: () => Kali_masterProductsRoute,
+} as any)
+const Kali_masterProductsImportRoute =
+  Kali_masterProductsImportRouteImport.update({
+    id: '/import',
+    path: '/import',
+    getParentRoute: () => Kali_masterProductsRoute,
+  } as any)
+const Kali_masterSeoAuditIndexRoute =
+  Kali_masterSeoAuditIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterSeoAuditRoute,
+  } as any)
+const Kali_masterSeoAuditConfigRoute =
+  Kali_masterSeoAuditConfigRouteImport.update({
+    id: '/config',
+    path: '/config',
+    getParentRoute: () => Kali_masterSeoAuditRoute,
+  } as any)
+const Kali_masterSeoAuditFindingsRoute =
+  Kali_masterSeoAuditFindingsRouteImport.update({
+    id: '/findings',
+    path: '/findings',
+    getParentRoute: () => Kali_masterSeoAuditRoute,
+  } as any)
+const Kali_masterSeoAuditHistoryRoute =
+  Kali_masterSeoAuditHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => Kali_masterSeoAuditRoute,
+  } as any)
+const Kali_masterSeoAuditHubRoute = Kali_masterSeoAuditHubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
+  getParentRoute: () => Kali_masterSeoAuditRoute,
+} as any)
+const Kali_masterSeoAuditWebhookRoute =
+  Kali_masterSeoAuditWebhookRouteImport.update({
+    id: '/webhook',
+    path: '/webhook',
+    getParentRoute: () => Kali_masterSeoAuditRoute,
+  } as any)
+const Kali_masterShippingRatesIndexRoute =
+  Kali_masterShippingRatesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterShippingRatesRoute,
+  } as any)
+const Kali_masterShippingRatesCarriersRoute =
+  Kali_masterShippingRatesCarriersRouteImport.update({
+    id: '/carriers',
+    path: '/carriers',
+    getParentRoute: () => Kali_masterShippingRatesRoute,
+  } as any)
+const Kali_masterShippingRatesHubRoute =
+  Kali_masterShippingRatesHubRouteImport.update({
+    id: '/hub',
+    path: '/hub',
+    getParentRoute: () => Kali_masterShippingRatesRoute,
+  } as any)
+const Kali_masterShippingRatesZonesRoute =
+  Kali_masterShippingRatesZonesRouteImport.update({
+    id: '/zones',
+    path: '/zones',
+    getParentRoute: () => Kali_masterShippingRatesRoute,
+  } as any)
+const Kali_masterSuppliersIndexRoute =
+  Kali_masterSuppliersIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterSuppliersRoute,
+  } as any)
+const Kali_masterSuppliersAliexpressRoute =
+  Kali_masterSuppliersAliexpressRouteImport.update({
     id: '/aliexpress',
     path: '/aliexpress',
-    getParentRoute: () => Kali_masterProductsImportRoute,
+    getParentRoute: () => Kali_masterSuppliersRoute,
   } as any)
-const ApiPublicVoiceDispatchRoute = ApiPublicVoiceDispatchRouteImport.update({
-  id: '/api/public/voice/dispatch',
-  path: '/api/public/voice/dispatch',
+const Kali_masterSuppliersCjRoute = Kali_masterSuppliersCjRouteImport.update({
+  id: '/cj',
+  path: '/cj',
+  getParentRoute: () => Kali_masterSuppliersRoute,
+} as any)
+const Kali_masterSuppliersHubRoute = Kali_masterSuppliersHubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
+  getParentRoute: () => Kali_masterSuppliersRoute,
+} as any)
+const ApiPublicCronAgentTickRoute = ApiPublicCronAgentTickRouteImport.update({
+  id: '/api/public/cron/agent-tick',
+  path: '/api/public/cron/agent-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicVoiceCallbackRoute = ApiPublicVoiceCallbackRouteImport.update({
-  id: '/api/public/voice/callback',
-  path: '/api/public/voice/callback',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicSeoPostDeployRoute = ApiPublicSeoPostDeployRouteImport.update({
-  id: '/api/public/seo/post-deploy',
-  path: '/api/public/seo/post-deploy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicSeoCronRoute = ApiPublicSeoCronRouteImport.update({
-  id: '/api/public/seo/cron',
-  path: '/api/public/seo/cron',
+const ApiPublicCronGenerateBlogRoute =
+  ApiPublicCronGenerateBlogRouteImport.update({
+    id: '/api/public/cron/generate-blog',
+    path: '/api/public/cron/generate-blog',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCronSyncFxRatesRoute =
+  ApiPublicCronSyncFxRatesRouteImport.update({
+    id: '/api/public/cron/sync-fx-rates',
+    path: '/api/public/cron/sync-fx-rates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCronSyncStockRoute = ApiPublicCronSyncStockRouteImport.update({
+  id: '/api/public/cron/sync-stock',
+  path: '/api/public/cron/sync-stock',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCronZeroTrustScanRoute =
@@ -1009,28 +1006,56 @@ const ApiPublicCronZeroTrustScanRoute =
     path: '/api/public/cron/zero-trust-scan',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicCronSyncStockRoute = ApiPublicCronSyncStockRouteImport.update({
-  id: '/api/public/cron/sync-stock',
-  path: '/api/public/cron/sync-stock',
+const ApiPublicSeoCronRoute = ApiPublicSeoCronRouteImport.update({
+  id: '/api/public/seo/cron',
+  path: '/api/public/seo/cron',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicCronSyncFxRatesRoute =
-  ApiPublicCronSyncFxRatesRouteImport.update({
-    id: '/api/public/cron/sync-fx-rates',
-    path: '/api/public/cron/sync-fx-rates',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicCronGenerateBlogRoute =
-  ApiPublicCronGenerateBlogRouteImport.update({
-    id: '/api/public/cron/generate-blog',
-    path: '/api/public/cron/generate-blog',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicCronAgentTickRoute = ApiPublicCronAgentTickRouteImport.update({
-  id: '/api/public/cron/agent-tick',
-  path: '/api/public/cron/agent-tick',
+const ApiPublicSeoPostDeployRoute = ApiPublicSeoPostDeployRouteImport.update({
+  id: '/api/public/seo/post-deploy',
+  path: '/api/public/seo/post-deploy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVoiceCallbackRoute = ApiPublicVoiceCallbackRouteImport.update({
+  id: '/api/public/voice/callback',
+  path: '/api/public/voice/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVoiceDispatchRoute = ApiPublicVoiceDispatchRouteImport.update({
+  id: '/api/public/voice/dispatch',
+  path: '/api/public/voice/dispatch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Kali_masterProductsImportIndexRoute =
+  Kali_masterProductsImportIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Kali_masterProductsImportRoute,
+  } as any)
+const Kali_masterProductsImportAliexpressRoute =
+  Kali_masterProductsImportAliexpressRouteImport.update({
+    id: '/aliexpress',
+    path: '/aliexpress',
+    getParentRoute: () => Kali_masterProductsImportRoute,
+  } as any)
+const Kali_masterProductsImportCjRoute =
+  Kali_masterProductsImportCjRouteImport.update({
+    id: '/cj',
+    path: '/cj',
+    getParentRoute: () => Kali_masterProductsImportRoute,
+  } as any)
+const Kali_masterProductsImportCsvRoute =
+  Kali_masterProductsImportCsvRouteImport.update({
+    id: '/csv',
+    path: '/csv',
+    getParentRoute: () => Kali_masterProductsImportRoute,
+  } as any)
+const Kali_masterProductsImportSpocketRoute =
+  Kali_masterProductsImportSpocketRouteImport.update({
+    id: '/spocket',
+    path: '/spocket',
+    getParentRoute: () => Kali_masterProductsImportRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1046,6 +1071,7 @@ export interface FileRoutesByFullPath {
   '/health': typeof HealthRoute
   '/kali_master': typeof Kali_masterRouteWithChildren
   '/login': typeof LoginRoute
+  '/merchant-feed.xml': typeof MerchantFeedDotxmlRoute
   '/press': typeof PressRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/raiyan-ai': typeof RaiyanAiRouteWithChildren
@@ -1061,6 +1087,7 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
+  '/.well-known/security.txt': typeof DotwellKnownSecurityDottxtRoute
   '/account/affiliate': typeof AccountAffiliateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -1121,6 +1148,8 @@ export interface FileRoutesByFullPath {
   '/kali_master/': typeof Kali_masterIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/pageview': typeof ApiPublicPageviewRoute
+  '/api/public/recent-orders': typeof ApiPublicRecentOrdersRoute
   '/api/public/sourcing-callback': typeof ApiPublicSourcingCallbackRoute
   '/kali_master/ai-agent/chat': typeof Kali_masterAiAgentChatRoute
   '/kali_master/ai-agent/email': typeof Kali_masterAiAgentEmailRoute
@@ -1206,6 +1235,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/health': typeof HealthRoute
   '/login': typeof LoginRoute
+  '/merchant-feed.xml': typeof MerchantFeedDotxmlRoute
   '/press': typeof PressRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/raiyan-ai': typeof RaiyanAiRouteWithChildren
@@ -1221,6 +1251,7 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
+  '/.well-known/security.txt': typeof DotwellKnownSecurityDottxtRoute
   '/account/affiliate': typeof AccountAffiliateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -1272,6 +1303,8 @@ export interface FileRoutesByTo {
   '/kali_master': typeof Kali_masterIndexRoute
   '/products': typeof ProductsIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/pageview': typeof ApiPublicPageviewRoute
+  '/api/public/recent-orders': typeof ApiPublicRecentOrdersRoute
   '/api/public/sourcing-callback': typeof ApiPublicSourcingCallbackRoute
   '/kali_master/ai-agent/chat': typeof Kali_masterAiAgentChatRoute
   '/kali_master/ai-agent/email': typeof Kali_masterAiAgentEmailRoute
@@ -1359,6 +1392,7 @@ export interface FileRoutesById {
   '/health': typeof HealthRoute
   '/kali_master': typeof Kali_masterRouteWithChildren
   '/login': typeof LoginRoute
+  '/merchant-feed.xml': typeof MerchantFeedDotxmlRoute
   '/press': typeof PressRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/raiyan-ai': typeof RaiyanAiRouteWithChildren
@@ -1374,6 +1408,7 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
+  '/.well-known/security.txt': typeof DotwellKnownSecurityDottxtRoute
   '/account/affiliate': typeof AccountAffiliateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -1434,6 +1469,8 @@ export interface FileRoutesById {
   '/kali_master/': typeof Kali_masterIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/pageview': typeof ApiPublicPageviewRoute
+  '/api/public/recent-orders': typeof ApiPublicRecentOrdersRoute
   '/api/public/sourcing-callback': typeof ApiPublicSourcingCallbackRoute
   '/kali_master/ai-agent/chat': typeof Kali_masterAiAgentChatRoute
   '/kali_master/ai-agent/email': typeof Kali_masterAiAgentEmailRoute
@@ -1523,6 +1560,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/kali_master'
     | '/login'
+    | '/merchant-feed.xml'
     | '/press'
     | '/privacy-policy'
     | '/raiyan-ai'
@@ -1538,6 +1576,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/track-order'
     | '/wishlist'
+    | '/.well-known/security.txt'
     | '/account/affiliate'
     | '/api/chat'
     | '/api/r2-upload'
@@ -1598,6 +1637,8 @@ export interface FileRouteTypes {
     | '/kali_master/'
     | '/products/'
     | '/api/public/health'
+    | '/api/public/pageview'
+    | '/api/public/recent-orders'
     | '/api/public/sourcing-callback'
     | '/kali_master/ai-agent/chat'
     | '/kali_master/ai-agent/email'
@@ -1683,6 +1724,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/health'
     | '/login'
+    | '/merchant-feed.xml'
     | '/press'
     | '/privacy-policy'
     | '/raiyan-ai'
@@ -1698,6 +1740,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/track-order'
     | '/wishlist'
+    | '/.well-known/security.txt'
     | '/account/affiliate'
     | '/api/chat'
     | '/api/r2-upload'
@@ -1749,6 +1792,8 @@ export interface FileRouteTypes {
     | '/kali_master'
     | '/products'
     | '/api/public/health'
+    | '/api/public/pageview'
+    | '/api/public/recent-orders'
     | '/api/public/sourcing-callback'
     | '/kali_master/ai-agent/chat'
     | '/kali_master/ai-agent/email'
@@ -1835,6 +1880,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/kali_master'
     | '/login'
+    | '/merchant-feed.xml'
     | '/press'
     | '/privacy-policy'
     | '/raiyan-ai'
@@ -1850,6 +1896,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/track-order'
     | '/wishlist'
+    | '/.well-known/security.txt'
     | '/account/affiliate'
     | '/api/chat'
     | '/api/r2-upload'
@@ -1910,6 +1957,8 @@ export interface FileRouteTypes {
     | '/kali_master/'
     | '/products/'
     | '/api/public/health'
+    | '/api/public/pageview'
+    | '/api/public/recent-orders'
     | '/api/public/sourcing-callback'
     | '/kali_master/ai-agent/chat'
     | '/kali_master/ai-agent/email'
@@ -1998,6 +2047,7 @@ export interface RootRouteChildren {
   HealthRoute: typeof HealthRoute
   Kali_masterRoute: typeof Kali_masterRouteWithChildren
   LoginRoute: typeof LoginRoute
+  MerchantFeedDotxmlRoute: typeof MerchantFeedDotxmlRoute
   PressRoute: typeof PressRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RaiyanAiRoute: typeof RaiyanAiRouteWithChildren
@@ -2013,6 +2063,7 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   TrackOrderRoute: typeof TrackOrderRoute
   WishlistRoute: typeof WishlistRoute
+  DotwellKnownSecurityDottxtRoute: typeof DotwellKnownSecurityDottxtRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiR2UploadRoute: typeof ApiR2UploadRoute
   ApiShoppingAgentRoute: typeof ApiShoppingAgentRoute
@@ -2026,6 +2077,8 @@ export interface RootRouteChildren {
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicPageviewRoute: typeof ApiPublicPageviewRoute
+  ApiPublicRecentOrdersRoute: typeof ApiPublicRecentOrdersRoute
   ApiPublicSourcingCallbackRoute: typeof ApiPublicSourcingCallbackRoute
   ApiPublicCronAgentTickRoute: typeof ApiPublicCronAgentTickRoute
   ApiPublicCronGenerateBlogRoute: typeof ApiPublicCronGenerateBlogRoute
@@ -2040,186 +2093,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wishlist': {
-      id: '/wishlist'
-      path: '/wishlist'
-      fullPath: '/wishlist'
-      preLoaderRoute: typeof WishlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/track-order': {
-      id: '/track-order'
-      path: '/track-order'
-      fullPath: '/track-order'
-      preLoaderRoute: typeof TrackOrderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/thank-you': {
-      id: '/thank-you'
-      path: '/thank-you'
-      fullPath: '/thank-you'
-      preLoaderRoute: typeof ThankYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/support': {
-      id: '/support'
-      path: '/support'
-      fullPath: '/support'
-      preLoaderRoute: typeof SupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-products.xml': {
-      id: '/sitemap-products.xml'
-      path: '/sitemap-products.xml'
-      fullPath: '/sitemap-products.xml'
-      preLoaderRoute: typeof SitemapProductsDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-pages.xml': {
-      id: '/sitemap-pages.xml'
-      path: '/sitemap-pages.xml'
-      fullPath: '/sitemap-pages.xml'
-      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-categories.xml': {
-      id: '/sitemap-categories.xml'
-      path: '/sitemap-categories.xml'
-      fullPath: '/sitemap-categories.xml'
-      preLoaderRoute: typeof SitemapCategoriesDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refund-policy': {
-      id: '/refund-policy'
-      path: '/refund-policy'
-      fullPath: '/refund-policy'
-      preLoaderRoute: typeof RefundPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/raiyan-ai': {
-      id: '/raiyan-ai'
-      path: '/raiyan-ai'
-      fullPath: '/raiyan-ai'
-      preLoaderRoute: typeof RaiyanAiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-policy': {
-      id: '/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof PrivacyPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/press': {
-      id: '/press'
-      path: '/press'
-      fullPath: '/press'
-      preLoaderRoute: typeof PressRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kali_master': {
-      id: '/kali_master'
-      path: '/kali_master'
-      fullPath: '/kali_master'
-      preLoaderRoute: typeof Kali_masterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/health': {
-      id: '/health'
-      path: '/health'
-      fullPath: '/health'
-      preLoaderRoute: typeof HealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cookie-policy': {
-      id: '/cookie-policy'
-      path: '/cookie-policy'
-      fullPath: '/cookie-policy'
-      preLoaderRoute: typeof CookiePolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/careers': {
-      id: '/careers'
-      path: '/careers'
-      fullPath: '/careers'
-      preLoaderRoute: typeof CareersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -2229,417 +2107,200 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/products/': {
-      id: '/products/'
-      path: '/products'
-      fullPath: '/products/'
-      preLoaderRoute: typeof ProductsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kali_master/': {
-      id: '/kali_master/'
-      path: '/'
-      fullPath: '/kali_master/'
-      preLoaderRoute: typeof Kali_masterIndexRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/blog/': {
-      id: '/blog/'
-      path: '/'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof BlogRoute
-    }
-    '/raiyan-ai/$threadId': {
-      id: '/raiyan-ai/$threadId'
-      path: '/$threadId'
-      fullPath: '/raiyan-ai/$threadId'
-      preLoaderRoute: typeof RaiyanAiThreadIdRouteImport
-      parentRoute: typeof RaiyanAiRoute
-    }
-    '/products/$slug': {
-      id: '/products/$slug'
-      path: '/products/$slug'
-      fullPath: '/products/$slug'
-      preLoaderRoute: typeof ProductsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment/return': {
-      id: '/payment/return'
-      path: '/payment/return'
-      fullPath: '/payment/return'
-      preLoaderRoute: typeof PaymentReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order/$ref': {
-      id: '/order/$ref'
-      path: '/order/$ref'
-      fullPath: '/order/$ref'
-      preLoaderRoute: typeof OrderRefRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order-confirmation/$orderId': {
-      id: '/order-confirmation/$orderId'
-      path: '/order-confirmation/$orderId'
-      fullPath: '/order-confirmation/$orderId'
-      preLoaderRoute: typeof OrderConfirmationOrderIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kali_master_/login': {
-      id: '/kali_master_/login'
-      path: '/kali_master/login'
-      fullPath: '/kali_master/login'
-      preLoaderRoute: typeof Kali_masterLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kali_master/voice-agent': {
-      id: '/kali_master/voice-agent'
-      path: '/voice-agent'
-      fullPath: '/kali_master/voice-agent'
-      preLoaderRoute: typeof Kali_masterVoiceAgentRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/translations': {
-      id: '/kali_master/translations'
-      path: '/translations'
-      fullPath: '/kali_master/translations'
-      preLoaderRoute: typeof Kali_masterTranslationsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/support': {
-      id: '/kali_master/support'
-      path: '/support'
-      fullPath: '/kali_master/support'
-      preLoaderRoute: typeof Kali_masterSupportRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/suppliers': {
-      id: '/kali_master/suppliers'
-      path: '/suppliers'
-      fullPath: '/kali_master/suppliers'
-      preLoaderRoute: typeof Kali_masterSuppliersRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/storage-migration': {
-      id: '/kali_master/storage-migration'
-      path: '/storage-migration'
-      fullPath: '/kali_master/storage-migration'
-      preLoaderRoute: typeof Kali_masterStorageMigrationRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/status': {
-      id: '/kali_master/status'
-      path: '/status'
-      fullPath: '/kali_master/status'
-      preLoaderRoute: typeof Kali_masterStatusRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/shipping-rates': {
-      id: '/kali_master/shipping-rates'
-      path: '/shipping-rates'
-      fullPath: '/kali_master/shipping-rates'
-      preLoaderRoute: typeof Kali_masterShippingRatesRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/settings': {
-      id: '/kali_master/settings'
-      path: '/settings'
-      fullPath: '/kali_master/settings'
-      preLoaderRoute: typeof Kali_masterSettingsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/seo-audit': {
-      id: '/kali_master/seo-audit'
-      path: '/seo-audit'
-      fullPath: '/kali_master/seo-audit'
-      preLoaderRoute: typeof Kali_masterSeoAuditRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/security-alerts': {
-      id: '/kali_master/security-alerts'
-      path: '/security-alerts'
-      fullPath: '/kali_master/security-alerts'
-      preLoaderRoute: typeof Kali_masterSecurityAlertsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/reviews': {
-      id: '/kali_master/reviews'
-      path: '/reviews'
-      fullPath: '/kali_master/reviews'
-      preLoaderRoute: typeof Kali_masterReviewsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/returns': {
-      id: '/kali_master/returns'
-      path: '/returns'
-      fullPath: '/kali_master/returns'
-      preLoaderRoute: typeof Kali_masterReturnsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/products': {
-      id: '/kali_master/products'
-      path: '/products'
-      fullPath: '/kali_master/products'
-      preLoaderRoute: typeof Kali_masterProductsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/payment-methods': {
-      id: '/kali_master/payment-methods'
-      path: '/payment-methods'
-      fullPath: '/kali_master/payment-methods'
-      preLoaderRoute: typeof Kali_masterPaymentMethodsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/orders': {
-      id: '/kali_master/orders'
-      path: '/orders'
-      fullPath: '/kali_master/orders'
-      preLoaderRoute: typeof Kali_masterOrdersRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/meta-analytics': {
-      id: '/kali_master/meta-analytics'
-      path: '/meta-analytics'
-      fullPath: '/kali_master/meta-analytics'
-      preLoaderRoute: typeof Kali_masterMetaAnalyticsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/marketing-ai-hub': {
-      id: '/kali_master/marketing-ai-hub'
-      path: '/marketing-ai-hub'
-      fullPath: '/kali_master/marketing-ai-hub'
-      preLoaderRoute: typeof Kali_masterMarketingAiHubRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/marketing': {
-      id: '/kali_master/marketing'
-      path: '/marketing'
-      fullPath: '/kali_master/marketing'
-      preLoaderRoute: typeof Kali_masterMarketingRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/integrations': {
-      id: '/kali_master/integrations'
-      path: '/integrations'
-      fullPath: '/kali_master/integrations'
-      preLoaderRoute: typeof Kali_masterIntegrationsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/importer': {
-      id: '/kali_master/importer'
-      path: '/importer'
-      fullPath: '/kali_master/importer'
-      preLoaderRoute: typeof Kali_masterImporterRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/imgbb': {
-      id: '/kali_master/imgbb'
-      path: '/imgbb'
-      fullPath: '/kali_master/imgbb'
-      preLoaderRoute: typeof Kali_masterImgbbRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/image-optimization': {
-      id: '/kali_master/image-optimization'
-      path: '/image-optimization'
-      fullPath: '/kali_master/image-optimization'
-      preLoaderRoute: typeof Kali_masterImageOptimizationRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/home-categories': {
-      id: '/kali_master/home-categories'
-      path: '/home-categories'
-      fullPath: '/kali_master/home-categories'
-      preLoaderRoute: typeof Kali_masterHomeCategoriesRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/hero': {
-      id: '/kali_master/hero'
-      path: '/hero'
-      fullPath: '/kali_master/hero'
-      preLoaderRoute: typeof Kali_masterHeroRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/feature-flags': {
-      id: '/kali_master/feature-flags'
-      path: '/feature-flags'
-      fullPath: '/kali_master/feature-flags'
-      preLoaderRoute: typeof Kali_masterFeatureFlagsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/fake-orders': {
-      id: '/kali_master/fake-orders'
-      path: '/fake-orders'
-      fullPath: '/kali_master/fake-orders'
-      preLoaderRoute: typeof Kali_masterFakeOrdersRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/dropshipping': {
-      id: '/kali_master/dropshipping'
-      path: '/dropshipping'
-      fullPath: '/kali_master/dropshipping'
-      preLoaderRoute: typeof Kali_masterDropshippingRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/data-export': {
-      id: '/kali_master/data-export'
-      path: '/data-export'
-      fullPath: '/kali_master/data-export'
-      preLoaderRoute: typeof Kali_masterDataExportRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/customers': {
-      id: '/kali_master/customers'
-      path: '/customers'
-      fullPath: '/kali_master/customers'
-      preLoaderRoute: typeof Kali_masterCustomersRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/cron-jobs': {
-      id: '/kali_master/cron-jobs'
-      path: '/cron-jobs'
-      fullPath: '/kali_master/cron-jobs'
-      preLoaderRoute: typeof Kali_masterCronJobsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/coupons': {
-      id: '/kali_master/coupons'
-      path: '/coupons'
-      fullPath: '/kali_master/coupons'
-      preLoaderRoute: typeof Kali_masterCouponsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/content': {
-      id: '/kali_master/content'
-      path: '/content'
-      fullPath: '/kali_master/content'
-      preLoaderRoute: typeof Kali_masterContentRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/cj-settings': {
-      id: '/kali_master/cj-settings'
-      path: '/cj-settings'
-      fullPath: '/kali_master/cj-settings'
-      preLoaderRoute: typeof Kali_masterCjSettingsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/categories': {
-      id: '/kali_master/categories'
-      path: '/categories'
-      fullPath: '/kali_master/categories'
-      preLoaderRoute: typeof Kali_masterCategoriesRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/blog-logs': {
-      id: '/kali_master/blog-logs'
-      path: '/blog-logs'
-      fullPath: '/kali_master/blog-logs'
-      preLoaderRoute: typeof Kali_masterBlogLogsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/blog': {
-      id: '/kali_master/blog'
+    '/blog': {
+      id: '/blog'
       path: '/blog'
-      fullPath: '/kali_master/blog'
-      preLoaderRoute: typeof Kali_masterBlogRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/audit-log': {
-      id: '/kali_master/audit-log'
-      path: '/audit-log'
-      fullPath: '/kali_master/audit-log'
-      preLoaderRoute: typeof Kali_masterAuditLogRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/arq-os': {
-      id: '/kali_master/arq-os'
-      path: '/arq-os'
-      fullPath: '/kali_master/arq-os'
-      preLoaderRoute: typeof Kali_masterArqOsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/api-keys': {
-      id: '/kali_master/api-keys'
-      path: '/api-keys'
-      fullPath: '/kali_master/api-keys'
-      preLoaderRoute: typeof Kali_masterApiKeysRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/analytics': {
-      id: '/kali_master/analytics'
-      path: '/analytics'
-      fullPath: '/kali_master/analytics'
-      preLoaderRoute: typeof Kali_masterAnalyticsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/ai-architect': {
-      id: '/kali_master/ai-architect'
-      path: '/ai-architect'
-      fullPath: '/kali_master/ai-architect'
-      preLoaderRoute: typeof Kali_masterAiArchitectRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/ads-automation': {
-      id: '/kali_master/ads-automation'
-      path: '/ads-automation'
-      fullPath: '/kali_master/ads-automation'
-      preLoaderRoute: typeof Kali_masterAdsAutomationRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/collections/$slug': {
-      id: '/collections/$slug'
-      path: '/collections/$slug'
-      fullPath: '/collections/$slug'
-      preLoaderRoute: typeof CollectionsSlugRouteImport
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/categories/$slug': {
-      id: '/categories/$slug'
-      path: '/categories/$slug'
-      fullPath: '/categories/$slug'
-      preLoaderRoute: typeof CategoriesSlugRouteImport
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
-    }
-    '/auth/callback': {
-      id: '/auth/callback'
-      path: '/auth/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof AuthCallbackRouteImport
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/shopping-agent': {
-      id: '/api/shopping-agent'
-      path: '/api/shopping-agent'
-      fullPath: '/api/shopping-agent'
-      preLoaderRoute: typeof ApiShoppingAgentRouteImport
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/r2-upload': {
-      id: '/api/r2-upload'
-      path: '/api/r2-upload'
-      fullPath: '/api/r2-upload'
-      preLoaderRoute: typeof ApiR2UploadRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/chat': {
-      id: '/api/chat'
-      path: '/api/chat'
-      fullPath: '/api/chat'
-      preLoaderRoute: typeof ApiChatRouteImport
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kali_master': {
+      id: '/kali_master'
+      path: '/kali_master'
+      fullPath: '/kali_master'
+      preLoaderRoute: typeof Kali_masterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchant-feed.xml': {
+      id: '/merchant-feed.xml'
+      path: '/merchant-feed.xml'
+      fullPath: '/merchant-feed.xml'
+      preLoaderRoute: typeof MerchantFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/press': {
+      id: '/press'
+      path: '/press'
+      fullPath: '/press'
+      preLoaderRoute: typeof PressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raiyan-ai': {
+      id: '/raiyan-ai'
+      path: '/raiyan-ai'
+      fullPath: '/raiyan-ai'
+      preLoaderRoute: typeof RaiyanAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-categories.xml': {
+      id: '/sitemap-categories.xml'
+      path: '/sitemap-categories.xml'
+      fullPath: '/sitemap-categories.xml'
+      preLoaderRoute: typeof SitemapCategoriesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pages.xml': {
+      id: '/sitemap-pages.xml'
+      path: '/sitemap-pages.xml'
+      fullPath: '/sitemap-pages.xml'
+      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-products.xml': {
+      id: '/sitemap-products.xml'
+      path: '/sitemap-products.xml'
+      fullPath: '/sitemap-products.xml'
+      preLoaderRoute: typeof SitemapProductsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track-order': {
+      id: '/track-order'
+      path: '/track-order'
+      fullPath: '/track-order'
+      preLoaderRoute: typeof TrackOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/security.txt': {
+      id: '/.well-known/security.txt'
+      path: '/.well-known/security.txt'
+      fullPath: '/.well-known/security.txt'
+      preLoaderRoute: typeof DotwellKnownSecurityDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/affiliate': {
@@ -2649,396 +2310,445 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountAffiliateRouteImport
       parentRoute: typeof AccountRoute
     }
-    '/kali_master/suppliers/': {
-      id: '/kali_master/suppliers/'
-      path: '/'
-      fullPath: '/kali_master/suppliers/'
-      preLoaderRoute: typeof Kali_masterSuppliersIndexRouteImport
-      parentRoute: typeof Kali_masterSuppliersRoute
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/kali_master/shipping-rates/': {
-      id: '/kali_master/shipping-rates/'
-      path: '/'
-      fullPath: '/kali_master/shipping-rates/'
-      preLoaderRoute: typeof Kali_masterShippingRatesIndexRouteImport
-      parentRoute: typeof Kali_masterShippingRatesRoute
+    '/api/r2-upload': {
+      id: '/api/r2-upload'
+      path: '/api/r2-upload'
+      fullPath: '/api/r2-upload'
+      preLoaderRoute: typeof ApiR2UploadRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/kali_master/seo-audit/': {
-      id: '/kali_master/seo-audit/'
-      path: '/'
-      fullPath: '/kali_master/seo-audit/'
-      preLoaderRoute: typeof Kali_masterSeoAuditIndexRouteImport
-      parentRoute: typeof Kali_masterSeoAuditRoute
+    '/api/shopping-agent': {
+      id: '/api/shopping-agent'
+      path: '/api/shopping-agent'
+      fullPath: '/api/shopping-agent'
+      preLoaderRoute: typeof ApiShoppingAgentRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/kali_master/payment-methods/': {
-      id: '/kali_master/payment-methods/'
-      path: '/'
-      fullPath: '/kali_master/payment-methods/'
-      preLoaderRoute: typeof Kali_masterPaymentMethodsIndexRouteImport
-      parentRoute: typeof Kali_masterPaymentMethodsRoute
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/kali_master/marketing-ai-hub/': {
-      id: '/kali_master/marketing-ai-hub/'
+    '/blog/': {
+      id: '/blog/'
       path: '/'
-      fullPath: '/kali_master/marketing-ai-hub/'
-      preLoaderRoute: typeof Kali_masterMarketingAiHubIndexRouteImport
-      parentRoute: typeof Kali_masterMarketingAiHubRoute
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof BlogRoute
     }
-    '/kali_master/integrations/': {
-      id: '/kali_master/integrations/'
-      path: '/'
-      fullPath: '/kali_master/integrations/'
-      preLoaderRoute: typeof Kali_masterIntegrationsIndexRouteImport
-      parentRoute: typeof Kali_masterIntegrationsRoute
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
     }
-    '/kali_master/coupons/': {
-      id: '/kali_master/coupons/'
-      path: '/'
-      fullPath: '/kali_master/coupons/'
-      preLoaderRoute: typeof Kali_masterCouponsIndexRouteImport
-      parentRoute: typeof Kali_masterCouponsRoute
+    '/categories/$slug': {
+      id: '/categories/$slug'
+      path: '/categories/$slug'
+      fullPath: '/categories/$slug'
+      preLoaderRoute: typeof CategoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/kali_master/cj-settings/': {
-      id: '/kali_master/cj-settings/'
-      path: '/'
-      fullPath: '/kali_master/cj-settings/'
-      preLoaderRoute: typeof Kali_masterCjSettingsIndexRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
+    '/collections/$slug': {
+      id: '/collections/$slug'
+      path: '/collections/$slug'
+      fullPath: '/collections/$slug'
+      preLoaderRoute: typeof CollectionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/kali_master/analytics/': {
-      id: '/kali_master/analytics/'
+    '/kali_master/': {
+      id: '/kali_master/'
       path: '/'
-      fullPath: '/kali_master/analytics/'
-      preLoaderRoute: typeof Kali_masterAnalyticsIndexRouteImport
-      parentRoute: typeof Kali_masterAnalyticsRoute
+      fullPath: '/kali_master/'
+      preLoaderRoute: typeof Kali_masterIndexRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/ads-automation': {
+      id: '/kali_master/ads-automation'
+      path: '/ads-automation'
+      fullPath: '/kali_master/ads-automation'
+      preLoaderRoute: typeof Kali_masterAdsAutomationRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/ai-architect': {
+      id: '/kali_master/ai-architect'
+      path: '/ai-architect'
+      fullPath: '/kali_master/ai-architect'
+      preLoaderRoute: typeof Kali_masterAiArchitectRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/analytics': {
+      id: '/kali_master/analytics'
+      path: '/analytics'
+      fullPath: '/kali_master/analytics'
+      preLoaderRoute: typeof Kali_masterAnalyticsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/api-keys': {
+      id: '/kali_master/api-keys'
+      path: '/api-keys'
+      fullPath: '/kali_master/api-keys'
+      preLoaderRoute: typeof Kali_masterApiKeysRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/arq-os': {
+      id: '/kali_master/arq-os'
+      path: '/arq-os'
+      fullPath: '/kali_master/arq-os'
+      preLoaderRoute: typeof Kali_masterArqOsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/audit-log': {
+      id: '/kali_master/audit-log'
+      path: '/audit-log'
+      fullPath: '/kali_master/audit-log'
+      preLoaderRoute: typeof Kali_masterAuditLogRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/blog': {
+      id: '/kali_master/blog'
+      path: '/blog'
+      fullPath: '/kali_master/blog'
+      preLoaderRoute: typeof Kali_masterBlogRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/blog-logs': {
+      id: '/kali_master/blog-logs'
+      path: '/blog-logs'
+      fullPath: '/kali_master/blog-logs'
+      preLoaderRoute: typeof Kali_masterBlogLogsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/categories': {
+      id: '/kali_master/categories'
+      path: '/categories'
+      fullPath: '/kali_master/categories'
+      preLoaderRoute: typeof Kali_masterCategoriesRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/cj-settings': {
+      id: '/kali_master/cj-settings'
+      path: '/cj-settings'
+      fullPath: '/kali_master/cj-settings'
+      preLoaderRoute: typeof Kali_masterCjSettingsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/content': {
+      id: '/kali_master/content'
+      path: '/content'
+      fullPath: '/kali_master/content'
+      preLoaderRoute: typeof Kali_masterContentRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/coupons': {
+      id: '/kali_master/coupons'
+      path: '/coupons'
+      fullPath: '/kali_master/coupons'
+      preLoaderRoute: typeof Kali_masterCouponsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/cron-jobs': {
+      id: '/kali_master/cron-jobs'
+      path: '/cron-jobs'
+      fullPath: '/kali_master/cron-jobs'
+      preLoaderRoute: typeof Kali_masterCronJobsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/customers': {
+      id: '/kali_master/customers'
+      path: '/customers'
+      fullPath: '/kali_master/customers'
+      preLoaderRoute: typeof Kali_masterCustomersRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/data-export': {
+      id: '/kali_master/data-export'
+      path: '/data-export'
+      fullPath: '/kali_master/data-export'
+      preLoaderRoute: typeof Kali_masterDataExportRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/dropshipping': {
+      id: '/kali_master/dropshipping'
+      path: '/dropshipping'
+      fullPath: '/kali_master/dropshipping'
+      preLoaderRoute: typeof Kali_masterDropshippingRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/fake-orders': {
+      id: '/kali_master/fake-orders'
+      path: '/fake-orders'
+      fullPath: '/kali_master/fake-orders'
+      preLoaderRoute: typeof Kali_masterFakeOrdersRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/feature-flags': {
+      id: '/kali_master/feature-flags'
+      path: '/feature-flags'
+      fullPath: '/kali_master/feature-flags'
+      preLoaderRoute: typeof Kali_masterFeatureFlagsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/hero': {
+      id: '/kali_master/hero'
+      path: '/hero'
+      fullPath: '/kali_master/hero'
+      preLoaderRoute: typeof Kali_masterHeroRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/home-categories': {
+      id: '/kali_master/home-categories'
+      path: '/home-categories'
+      fullPath: '/kali_master/home-categories'
+      preLoaderRoute: typeof Kali_masterHomeCategoriesRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/image-optimization': {
+      id: '/kali_master/image-optimization'
+      path: '/image-optimization'
+      fullPath: '/kali_master/image-optimization'
+      preLoaderRoute: typeof Kali_masterImageOptimizationRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/imgbb': {
+      id: '/kali_master/imgbb'
+      path: '/imgbb'
+      fullPath: '/kali_master/imgbb'
+      preLoaderRoute: typeof Kali_masterImgbbRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/importer': {
+      id: '/kali_master/importer'
+      path: '/importer'
+      fullPath: '/kali_master/importer'
+      preLoaderRoute: typeof Kali_masterImporterRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/integrations': {
+      id: '/kali_master/integrations'
+      path: '/integrations'
+      fullPath: '/kali_master/integrations'
+      preLoaderRoute: typeof Kali_masterIntegrationsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/marketing': {
+      id: '/kali_master/marketing'
+      path: '/marketing'
+      fullPath: '/kali_master/marketing'
+      preLoaderRoute: typeof Kali_masterMarketingRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/marketing-ai-hub': {
+      id: '/kali_master/marketing-ai-hub'
+      path: '/marketing-ai-hub'
+      fullPath: '/kali_master/marketing-ai-hub'
+      preLoaderRoute: typeof Kali_masterMarketingAiHubRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/meta-analytics': {
+      id: '/kali_master/meta-analytics'
+      path: '/meta-analytics'
+      fullPath: '/kali_master/meta-analytics'
+      preLoaderRoute: typeof Kali_masterMetaAnalyticsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/orders': {
+      id: '/kali_master/orders'
+      path: '/orders'
+      fullPath: '/kali_master/orders'
+      preLoaderRoute: typeof Kali_masterOrdersRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/payment-methods': {
+      id: '/kali_master/payment-methods'
+      path: '/payment-methods'
+      fullPath: '/kali_master/payment-methods'
+      preLoaderRoute: typeof Kali_masterPaymentMethodsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/products': {
+      id: '/kali_master/products'
+      path: '/products'
+      fullPath: '/kali_master/products'
+      preLoaderRoute: typeof Kali_masterProductsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/returns': {
+      id: '/kali_master/returns'
+      path: '/returns'
+      fullPath: '/kali_master/returns'
+      preLoaderRoute: typeof Kali_masterReturnsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/reviews': {
+      id: '/kali_master/reviews'
+      path: '/reviews'
+      fullPath: '/kali_master/reviews'
+      preLoaderRoute: typeof Kali_masterReviewsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/security-alerts': {
+      id: '/kali_master/security-alerts'
+      path: '/security-alerts'
+      fullPath: '/kali_master/security-alerts'
+      preLoaderRoute: typeof Kali_masterSecurityAlertsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/seo-audit': {
+      id: '/kali_master/seo-audit'
+      path: '/seo-audit'
+      fullPath: '/kali_master/seo-audit'
+      preLoaderRoute: typeof Kali_masterSeoAuditRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/settings': {
+      id: '/kali_master/settings'
+      path: '/settings'
+      fullPath: '/kali_master/settings'
+      preLoaderRoute: typeof Kali_masterSettingsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/shipping-rates': {
+      id: '/kali_master/shipping-rates'
+      path: '/shipping-rates'
+      fullPath: '/kali_master/shipping-rates'
+      preLoaderRoute: typeof Kali_masterShippingRatesRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/status': {
+      id: '/kali_master/status'
+      path: '/status'
+      fullPath: '/kali_master/status'
+      preLoaderRoute: typeof Kali_masterStatusRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/storage-migration': {
+      id: '/kali_master/storage-migration'
+      path: '/storage-migration'
+      fullPath: '/kali_master/storage-migration'
+      preLoaderRoute: typeof Kali_masterStorageMigrationRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/suppliers': {
+      id: '/kali_master/suppliers'
+      path: '/suppliers'
+      fullPath: '/kali_master/suppliers'
+      preLoaderRoute: typeof Kali_masterSuppliersRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/support': {
+      id: '/kali_master/support'
+      path: '/support'
+      fullPath: '/kali_master/support'
+      preLoaderRoute: typeof Kali_masterSupportRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/translations': {
+      id: '/kali_master/translations'
+      path: '/translations'
+      fullPath: '/kali_master/translations'
+      preLoaderRoute: typeof Kali_masterTranslationsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/voice-agent': {
+      id: '/kali_master/voice-agent'
+      path: '/voice-agent'
+      fullPath: '/kali_master/voice-agent'
+      preLoaderRoute: typeof Kali_masterVoiceAgentRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master_/login': {
+      id: '/kali_master_/login'
+      path: '/kali_master/login'
+      fullPath: '/kali_master/login'
+      preLoaderRoute: typeof Kali_masterLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-confirmation/$orderId': {
+      id: '/order-confirmation/$orderId'
+      path: '/order-confirmation/$orderId'
+      fullPath: '/order-confirmation/$orderId'
+      preLoaderRoute: typeof OrderConfirmationOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order/$ref': {
+      id: '/order/$ref'
+      path: '/order/$ref'
+      fullPath: '/order/$ref'
+      preLoaderRoute: typeof OrderRefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment/return': {
+      id: '/payment/return'
+      path: '/payment/return'
+      fullPath: '/payment/return'
+      preLoaderRoute: typeof PaymentReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raiyan-ai/$threadId': {
+      id: '/raiyan-ai/$threadId'
+      path: '/$threadId'
+      fullPath: '/raiyan-ai/$threadId'
+      preLoaderRoute: typeof RaiyanAiThreadIdRouteImport
+      parentRoute: typeof RaiyanAiRoute
+    }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/pageview': {
+      id: '/api/public/pageview'
+      path: '/api/public/pageview'
+      fullPath: '/api/public/pageview'
+      preLoaderRoute: typeof ApiPublicPageviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/recent-orders': {
+      id: '/api/public/recent-orders'
+      path: '/api/public/recent-orders'
+      fullPath: '/api/public/recent-orders'
+      preLoaderRoute: typeof ApiPublicRecentOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sourcing-callback': {
+      id: '/api/public/sourcing-callback'
+      path: '/api/public/sourcing-callback'
+      fullPath: '/api/public/sourcing-callback'
+      preLoaderRoute: typeof ApiPublicSourcingCallbackRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/kali_master/ai-agent/': {
       id: '/kali_master/ai-agent/'
       path: '/ai-agent'
       fullPath: '/kali_master/ai-agent/'
       preLoaderRoute: typeof Kali_masterAiAgentIndexRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/suppliers/hub': {
-      id: '/kali_master/suppliers/hub'
-      path: '/hub'
-      fullPath: '/kali_master/suppliers/hub'
-      preLoaderRoute: typeof Kali_masterSuppliersHubRouteImport
-      parentRoute: typeof Kali_masterSuppliersRoute
-    }
-    '/kali_master/suppliers/cj': {
-      id: '/kali_master/suppliers/cj'
-      path: '/cj'
-      fullPath: '/kali_master/suppliers/cj'
-      preLoaderRoute: typeof Kali_masterSuppliersCjRouteImport
-      parentRoute: typeof Kali_masterSuppliersRoute
-    }
-    '/kali_master/suppliers/aliexpress': {
-      id: '/kali_master/suppliers/aliexpress'
-      path: '/aliexpress'
-      fullPath: '/kali_master/suppliers/aliexpress'
-      preLoaderRoute: typeof Kali_masterSuppliersAliexpressRouteImport
-      parentRoute: typeof Kali_masterSuppliersRoute
-    }
-    '/kali_master/shipping-rates/zones': {
-      id: '/kali_master/shipping-rates/zones'
-      path: '/zones'
-      fullPath: '/kali_master/shipping-rates/zones'
-      preLoaderRoute: typeof Kali_masterShippingRatesZonesRouteImport
-      parentRoute: typeof Kali_masterShippingRatesRoute
-    }
-    '/kali_master/shipping-rates/hub': {
-      id: '/kali_master/shipping-rates/hub'
-      path: '/hub'
-      fullPath: '/kali_master/shipping-rates/hub'
-      preLoaderRoute: typeof Kali_masterShippingRatesHubRouteImport
-      parentRoute: typeof Kali_masterShippingRatesRoute
-    }
-    '/kali_master/shipping-rates/carriers': {
-      id: '/kali_master/shipping-rates/carriers'
-      path: '/carriers'
-      fullPath: '/kali_master/shipping-rates/carriers'
-      preLoaderRoute: typeof Kali_masterShippingRatesCarriersRouteImport
-      parentRoute: typeof Kali_masterShippingRatesRoute
-    }
-    '/kali_master/seo-audit/webhook': {
-      id: '/kali_master/seo-audit/webhook'
-      path: '/webhook'
-      fullPath: '/kali_master/seo-audit/webhook'
-      preLoaderRoute: typeof Kali_masterSeoAuditWebhookRouteImport
-      parentRoute: typeof Kali_masterSeoAuditRoute
-    }
-    '/kali_master/seo-audit/hub': {
-      id: '/kali_master/seo-audit/hub'
-      path: '/hub'
-      fullPath: '/kali_master/seo-audit/hub'
-      preLoaderRoute: typeof Kali_masterSeoAuditHubRouteImport
-      parentRoute: typeof Kali_masterSeoAuditRoute
-    }
-    '/kali_master/seo-audit/history': {
-      id: '/kali_master/seo-audit/history'
-      path: '/history'
-      fullPath: '/kali_master/seo-audit/history'
-      preLoaderRoute: typeof Kali_masterSeoAuditHistoryRouteImport
-      parentRoute: typeof Kali_masterSeoAuditRoute
-    }
-    '/kali_master/seo-audit/findings': {
-      id: '/kali_master/seo-audit/findings'
-      path: '/findings'
-      fullPath: '/kali_master/seo-audit/findings'
-      preLoaderRoute: typeof Kali_masterSeoAuditFindingsRouteImport
-      parentRoute: typeof Kali_masterSeoAuditRoute
-    }
-    '/kali_master/seo-audit/config': {
-      id: '/kali_master/seo-audit/config'
-      path: '/config'
-      fullPath: '/kali_master/seo-audit/config'
-      preLoaderRoute: typeof Kali_masterSeoAuditConfigRouteImport
-      parentRoute: typeof Kali_masterSeoAuditRoute
-    }
-    '/kali_master/products/import': {
-      id: '/kali_master/products/import'
-      path: '/import'
-      fullPath: '/kali_master/products/import'
-      preLoaderRoute: typeof Kali_masterProductsImportRouteImport
-      parentRoute: typeof Kali_masterProductsRoute
-    }
-    '/kali_master/products/hub': {
-      id: '/kali_master/products/hub'
-      path: '/hub'
-      fullPath: '/kali_master/products/hub'
-      preLoaderRoute: typeof Kali_masterProductsHubRouteImport
-      parentRoute: typeof Kali_masterProductsRoute
-    }
-    '/kali_master/payment-methods/transactions': {
-      id: '/kali_master/payment-methods/transactions'
-      path: '/transactions'
-      fullPath: '/kali_master/payment-methods/transactions'
-      preLoaderRoute: typeof Kali_masterPaymentMethodsTransactionsRouteImport
-      parentRoute: typeof Kali_masterPaymentMethodsRoute
-    }
-    '/kali_master/payment-methods/hub': {
-      id: '/kali_master/payment-methods/hub'
-      path: '/hub'
-      fullPath: '/kali_master/payment-methods/hub'
-      preLoaderRoute: typeof Kali_masterPaymentMethodsHubRouteImport
-      parentRoute: typeof Kali_masterPaymentMethodsRoute
-    }
-    '/kali_master/payment-methods/gateways': {
-      id: '/kali_master/payment-methods/gateways'
-      path: '/gateways'
-      fullPath: '/kali_master/payment-methods/gateways'
-      preLoaderRoute: typeof Kali_masterPaymentMethodsGatewaysRouteImport
-      parentRoute: typeof Kali_masterPaymentMethodsRoute
-    }
-    '/kali_master/orders/$orderId': {
-      id: '/kali_master/orders/$orderId'
-      path: '/$orderId'
-      fullPath: '/kali_master/orders/$orderId'
-      preLoaderRoute: typeof Kali_masterOrdersOrderIdRouteImport
-      parentRoute: typeof Kali_masterOrdersRoute
-    }
-    '/kali_master/marketing-ai-hub/seo': {
-      id: '/kali_master/marketing-ai-hub/seo'
-      path: '/seo'
-      fullPath: '/kali_master/marketing-ai-hub/seo'
-      preLoaderRoute: typeof Kali_masterMarketingAiHubSeoRouteImport
-      parentRoute: typeof Kali_masterMarketingAiHubRoute
-    }
-    '/kali_master/marketing-ai-hub/pixels': {
-      id: '/kali_master/marketing-ai-hub/pixels'
-      path: '/pixels'
-      fullPath: '/kali_master/marketing-ai-hub/pixels'
-      preLoaderRoute: typeof Kali_masterMarketingAiHubPixelsRouteImport
-      parentRoute: typeof Kali_masterMarketingAiHubRoute
-    }
-    '/kali_master/marketing-ai-hub/hub': {
-      id: '/kali_master/marketing-ai-hub/hub'
-      path: '/hub'
-      fullPath: '/kali_master/marketing-ai-hub/hub'
-      preLoaderRoute: typeof Kali_masterMarketingAiHubHubRouteImport
-      parentRoute: typeof Kali_masterMarketingAiHubRoute
-    }
-    '/kali_master/marketing-ai-hub/architect': {
-      id: '/kali_master/marketing-ai-hub/architect'
-      path: '/architect'
-      fullPath: '/kali_master/marketing-ai-hub/architect'
-      preLoaderRoute: typeof Kali_masterMarketingAiHubArchitectRouteImport
-      parentRoute: typeof Kali_masterMarketingAiHubRoute
-    }
-    '/kali_master/integrations/providers': {
-      id: '/kali_master/integrations/providers'
-      path: '/providers'
-      fullPath: '/kali_master/integrations/providers'
-      preLoaderRoute: typeof Kali_masterIntegrationsProvidersRouteImport
-      parentRoute: typeof Kali_masterIntegrationsRoute
-    }
-    '/kali_master/integrations/payments': {
-      id: '/kali_master/integrations/payments'
-      path: '/payments'
-      fullPath: '/kali_master/integrations/payments'
-      preLoaderRoute: typeof Kali_masterIntegrationsPaymentsRouteImport
-      parentRoute: typeof Kali_masterIntegrationsRoute
-    }
-    '/kali_master/integrations/imgbb': {
-      id: '/kali_master/integrations/imgbb'
-      path: '/imgbb'
-      fullPath: '/kali_master/integrations/imgbb'
-      preLoaderRoute: typeof Kali_masterIntegrationsImgbbRouteImport
-      parentRoute: typeof Kali_masterIntegrationsRoute
-    }
-    '/kali_master/coupons/hub': {
-      id: '/kali_master/coupons/hub'
-      path: '/hub'
-      fullPath: '/kali_master/coupons/hub'
-      preLoaderRoute: typeof Kali_masterCouponsHubRouteImport
-      parentRoute: typeof Kali_masterCouponsRoute
-    }
-    '/kali_master/coupons/create': {
-      id: '/kali_master/coupons/create'
-      path: '/create'
-      fullPath: '/kali_master/coupons/create'
-      preLoaderRoute: typeof Kali_masterCouponsCreateRouteImport
-      parentRoute: typeof Kali_masterCouponsRoute
-    }
-    '/kali_master/coupons/analytics': {
-      id: '/kali_master/coupons/analytics'
-      path: '/analytics'
-      fullPath: '/kali_master/coupons/analytics'
-      preLoaderRoute: typeof Kali_masterCouponsAnalyticsRouteImport
-      parentRoute: typeof Kali_masterCouponsRoute
-    }
-    '/kali_master/cj-settings/webhook': {
-      id: '/kali_master/cj-settings/webhook'
-      path: '/webhook'
-      fullPath: '/kali_master/cj-settings/webhook'
-      preLoaderRoute: typeof Kali_masterCjSettingsWebhookRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
-    }
-    '/kali_master/cj-settings/search': {
-      id: '/kali_master/cj-settings/search'
-      path: '/search'
-      fullPath: '/kali_master/cj-settings/search'
-      preLoaderRoute: typeof Kali_masterCjSettingsSearchRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
-    }
-    '/kali_master/cj-settings/imported': {
-      id: '/kali_master/cj-settings/imported'
-      path: '/imported'
-      fullPath: '/kali_master/cj-settings/imported'
-      preLoaderRoute: typeof Kali_masterCjSettingsImportedRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
-    }
-    '/kali_master/cj-settings/hub': {
-      id: '/kali_master/cj-settings/hub'
-      path: '/hub'
-      fullPath: '/kali_master/cj-settings/hub'
-      preLoaderRoute: typeof Kali_masterCjSettingsHubRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
-    }
-    '/kali_master/cj-settings/events': {
-      id: '/kali_master/cj-settings/events'
-      path: '/events'
-      fullPath: '/kali_master/cj-settings/events'
-      preLoaderRoute: typeof Kali_masterCjSettingsEventsRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
-    }
-    '/kali_master/cj-settings/api': {
-      id: '/kali_master/cj-settings/api'
-      path: '/api'
-      fullPath: '/kali_master/cj-settings/api'
-      preLoaderRoute: typeof Kali_masterCjSettingsApiRouteImport
-      parentRoute: typeof Kali_masterCjSettingsRoute
-    }
-    '/kali_master/blog/$id': {
-      id: '/kali_master/blog/$id'
-      path: '/$id'
-      fullPath: '/kali_master/blog/$id'
-      preLoaderRoute: typeof Kali_masterBlogIdRouteImport
-      parentRoute: typeof Kali_masterBlogRoute
-    }
-    '/kali_master/api-keys/new': {
-      id: '/kali_master/api-keys/new'
-      path: '/new'
-      fullPath: '/kali_master/api-keys/new'
-      preLoaderRoute: typeof Kali_masterApiKeysNewRouteImport
-      parentRoute: typeof Kali_masterApiKeysRoute
-    }
-    '/kali_master/api-keys/hub': {
-      id: '/kali_master/api-keys/hub'
-      path: '/hub'
-      fullPath: '/kali_master/api-keys/hub'
-      preLoaderRoute: typeof Kali_masterApiKeysHubRouteImport
-      parentRoute: typeof Kali_masterApiKeysRoute
-    }
-    '/kali_master/api-keys/$provider': {
-      id: '/kali_master/api-keys/$provider'
-      path: '/$provider'
-      fullPath: '/kali_master/api-keys/$provider'
-      preLoaderRoute: typeof Kali_masterApiKeysProviderRouteImport
-      parentRoute: typeof Kali_masterApiKeysRoute
-    }
-    '/kali_master/analytics/traffic': {
-      id: '/kali_master/analytics/traffic'
-      path: '/traffic'
-      fullPath: '/kali_master/analytics/traffic'
-      preLoaderRoute: typeof Kali_masterAnalyticsTrafficRouteImport
-      parentRoute: typeof Kali_masterAnalyticsRoute
-    }
-    '/kali_master/analytics/sales': {
-      id: '/kali_master/analytics/sales'
-      path: '/sales'
-      fullPath: '/kali_master/analytics/sales'
-      preLoaderRoute: typeof Kali_masterAnalyticsSalesRouteImport
-      parentRoute: typeof Kali_masterAnalyticsRoute
-    }
-    '/kali_master/analytics/products': {
-      id: '/kali_master/analytics/products'
-      path: '/products'
-      fullPath: '/kali_master/analytics/products'
-      preLoaderRoute: typeof Kali_masterAnalyticsProductsRouteImport
-      parentRoute: typeof Kali_masterAnalyticsRoute
-    }
-    '/kali_master/analytics/hub': {
-      id: '/kali_master/analytics/hub'
-      path: '/hub'
-      fullPath: '/kali_master/analytics/hub'
-      preLoaderRoute: typeof Kali_masterAnalyticsHubRouteImport
-      parentRoute: typeof Kali_masterAnalyticsRoute
-    }
-    '/kali_master/ai-agent/settings': {
-      id: '/kali_master/ai-agent/settings'
-      path: '/ai-agent/settings'
-      fullPath: '/kali_master/ai-agent/settings'
-      preLoaderRoute: typeof Kali_masterAiAgentSettingsRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/ai-agent/schedule': {
-      id: '/kali_master/ai-agent/schedule'
-      path: '/ai-agent/schedule'
-      fullPath: '/kali_master/ai-agent/schedule'
-      preLoaderRoute: typeof Kali_masterAiAgentScheduleRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/ai-agent/push': {
-      id: '/kali_master/ai-agent/push'
-      path: '/ai-agent/push'
-      fullPath: '/kali_master/ai-agent/push'
-      preLoaderRoute: typeof Kali_masterAiAgentPushRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/ai-agent/hub': {
-      id: '/kali_master/ai-agent/hub'
-      path: '/ai-agent/hub'
-      fullPath: '/kali_master/ai-agent/hub'
-      preLoaderRoute: typeof Kali_masterAiAgentHubRouteImport
-      parentRoute: typeof Kali_masterRoute
-    }
-    '/kali_master/ai-agent/email': {
-      id: '/kali_master/ai-agent/email'
-      path: '/ai-agent/email'
-      fullPath: '/kali_master/ai-agent/email'
-      preLoaderRoute: typeof Kali_masterAiAgentEmailRouteImport
       parentRoute: typeof Kali_masterRoute
     }
     '/kali_master/ai-agent/chat': {
@@ -3048,102 +2758,396 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Kali_masterAiAgentChatRouteImport
       parentRoute: typeof Kali_masterRoute
     }
-    '/api/public/sourcing-callback': {
-      id: '/api/public/sourcing-callback'
-      path: '/api/public/sourcing-callback'
-      fullPath: '/api/public/sourcing-callback'
-      preLoaderRoute: typeof ApiPublicSourcingCallbackRouteImport
-      parentRoute: typeof rootRouteImport
+    '/kali_master/ai-agent/email': {
+      id: '/kali_master/ai-agent/email'
+      path: '/ai-agent/email'
+      fullPath: '/kali_master/ai-agent/email'
+      preLoaderRoute: typeof Kali_masterAiAgentEmailRouteImport
+      parentRoute: typeof Kali_masterRoute
     }
-    '/api/public/health': {
-      id: '/api/public/health'
-      path: '/api/public/health'
-      fullPath: '/api/public/health'
-      preLoaderRoute: typeof ApiPublicHealthRouteImport
-      parentRoute: typeof rootRouteImport
+    '/kali_master/ai-agent/hub': {
+      id: '/kali_master/ai-agent/hub'
+      path: '/ai-agent/hub'
+      fullPath: '/kali_master/ai-agent/hub'
+      preLoaderRoute: typeof Kali_masterAiAgentHubRouteImport
+      parentRoute: typeof Kali_masterRoute
     }
-    '/kali_master/products/import/': {
-      id: '/kali_master/products/import/'
+    '/kali_master/ai-agent/push': {
+      id: '/kali_master/ai-agent/push'
+      path: '/ai-agent/push'
+      fullPath: '/kali_master/ai-agent/push'
+      preLoaderRoute: typeof Kali_masterAiAgentPushRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/ai-agent/schedule': {
+      id: '/kali_master/ai-agent/schedule'
+      path: '/ai-agent/schedule'
+      fullPath: '/kali_master/ai-agent/schedule'
+      preLoaderRoute: typeof Kali_masterAiAgentScheduleRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/ai-agent/settings': {
+      id: '/kali_master/ai-agent/settings'
+      path: '/ai-agent/settings'
+      fullPath: '/kali_master/ai-agent/settings'
+      preLoaderRoute: typeof Kali_masterAiAgentSettingsRouteImport
+      parentRoute: typeof Kali_masterRoute
+    }
+    '/kali_master/analytics/': {
+      id: '/kali_master/analytics/'
       path: '/'
-      fullPath: '/kali_master/products/import/'
-      preLoaderRoute: typeof Kali_masterProductsImportIndexRouteImport
-      parentRoute: typeof Kali_masterProductsImportRoute
+      fullPath: '/kali_master/analytics/'
+      preLoaderRoute: typeof Kali_masterAnalyticsIndexRouteImport
+      parentRoute: typeof Kali_masterAnalyticsRoute
     }
-    '/kali_master/products/import/spocket': {
-      id: '/kali_master/products/import/spocket'
-      path: '/spocket'
-      fullPath: '/kali_master/products/import/spocket'
-      preLoaderRoute: typeof Kali_masterProductsImportSpocketRouteImport
-      parentRoute: typeof Kali_masterProductsImportRoute
+    '/kali_master/analytics/hub': {
+      id: '/kali_master/analytics/hub'
+      path: '/hub'
+      fullPath: '/kali_master/analytics/hub'
+      preLoaderRoute: typeof Kali_masterAnalyticsHubRouteImport
+      parentRoute: typeof Kali_masterAnalyticsRoute
     }
-    '/kali_master/products/import/csv': {
-      id: '/kali_master/products/import/csv'
-      path: '/csv'
-      fullPath: '/kali_master/products/import/csv'
-      preLoaderRoute: typeof Kali_masterProductsImportCsvRouteImport
-      parentRoute: typeof Kali_masterProductsImportRoute
+    '/kali_master/analytics/products': {
+      id: '/kali_master/analytics/products'
+      path: '/products'
+      fullPath: '/kali_master/analytics/products'
+      preLoaderRoute: typeof Kali_masterAnalyticsProductsRouteImport
+      parentRoute: typeof Kali_masterAnalyticsRoute
     }
-    '/kali_master/products/import/cj': {
-      id: '/kali_master/products/import/cj'
-      path: '/cj'
-      fullPath: '/kali_master/products/import/cj'
-      preLoaderRoute: typeof Kali_masterProductsImportCjRouteImport
-      parentRoute: typeof Kali_masterProductsImportRoute
+    '/kali_master/analytics/sales': {
+      id: '/kali_master/analytics/sales'
+      path: '/sales'
+      fullPath: '/kali_master/analytics/sales'
+      preLoaderRoute: typeof Kali_masterAnalyticsSalesRouteImport
+      parentRoute: typeof Kali_masterAnalyticsRoute
     }
-    '/kali_master/products/import/aliexpress': {
-      id: '/kali_master/products/import/aliexpress'
+    '/kali_master/analytics/traffic': {
+      id: '/kali_master/analytics/traffic'
+      path: '/traffic'
+      fullPath: '/kali_master/analytics/traffic'
+      preLoaderRoute: typeof Kali_masterAnalyticsTrafficRouteImport
+      parentRoute: typeof Kali_masterAnalyticsRoute
+    }
+    '/kali_master/api-keys/$provider': {
+      id: '/kali_master/api-keys/$provider'
+      path: '/$provider'
+      fullPath: '/kali_master/api-keys/$provider'
+      preLoaderRoute: typeof Kali_masterApiKeysProviderRouteImport
+      parentRoute: typeof Kali_masterApiKeysRoute
+    }
+    '/kali_master/api-keys/hub': {
+      id: '/kali_master/api-keys/hub'
+      path: '/hub'
+      fullPath: '/kali_master/api-keys/hub'
+      preLoaderRoute: typeof Kali_masterApiKeysHubRouteImport
+      parentRoute: typeof Kali_masterApiKeysRoute
+    }
+    '/kali_master/api-keys/new': {
+      id: '/kali_master/api-keys/new'
+      path: '/new'
+      fullPath: '/kali_master/api-keys/new'
+      preLoaderRoute: typeof Kali_masterApiKeysNewRouteImport
+      parentRoute: typeof Kali_masterApiKeysRoute
+    }
+    '/kali_master/blog/$id': {
+      id: '/kali_master/blog/$id'
+      path: '/$id'
+      fullPath: '/kali_master/blog/$id'
+      preLoaderRoute: typeof Kali_masterBlogIdRouteImport
+      parentRoute: typeof Kali_masterBlogRoute
+    }
+    '/kali_master/cj-settings/': {
+      id: '/kali_master/cj-settings/'
+      path: '/'
+      fullPath: '/kali_master/cj-settings/'
+      preLoaderRoute: typeof Kali_masterCjSettingsIndexRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/cj-settings/api': {
+      id: '/kali_master/cj-settings/api'
+      path: '/api'
+      fullPath: '/kali_master/cj-settings/api'
+      preLoaderRoute: typeof Kali_masterCjSettingsApiRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/cj-settings/events': {
+      id: '/kali_master/cj-settings/events'
+      path: '/events'
+      fullPath: '/kali_master/cj-settings/events'
+      preLoaderRoute: typeof Kali_masterCjSettingsEventsRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/cj-settings/hub': {
+      id: '/kali_master/cj-settings/hub'
+      path: '/hub'
+      fullPath: '/kali_master/cj-settings/hub'
+      preLoaderRoute: typeof Kali_masterCjSettingsHubRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/cj-settings/imported': {
+      id: '/kali_master/cj-settings/imported'
+      path: '/imported'
+      fullPath: '/kali_master/cj-settings/imported'
+      preLoaderRoute: typeof Kali_masterCjSettingsImportedRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/cj-settings/search': {
+      id: '/kali_master/cj-settings/search'
+      path: '/search'
+      fullPath: '/kali_master/cj-settings/search'
+      preLoaderRoute: typeof Kali_masterCjSettingsSearchRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/cj-settings/webhook': {
+      id: '/kali_master/cj-settings/webhook'
+      path: '/webhook'
+      fullPath: '/kali_master/cj-settings/webhook'
+      preLoaderRoute: typeof Kali_masterCjSettingsWebhookRouteImport
+      parentRoute: typeof Kali_masterCjSettingsRoute
+    }
+    '/kali_master/coupons/': {
+      id: '/kali_master/coupons/'
+      path: '/'
+      fullPath: '/kali_master/coupons/'
+      preLoaderRoute: typeof Kali_masterCouponsIndexRouteImport
+      parentRoute: typeof Kali_masterCouponsRoute
+    }
+    '/kali_master/coupons/analytics': {
+      id: '/kali_master/coupons/analytics'
+      path: '/analytics'
+      fullPath: '/kali_master/coupons/analytics'
+      preLoaderRoute: typeof Kali_masterCouponsAnalyticsRouteImport
+      parentRoute: typeof Kali_masterCouponsRoute
+    }
+    '/kali_master/coupons/create': {
+      id: '/kali_master/coupons/create'
+      path: '/create'
+      fullPath: '/kali_master/coupons/create'
+      preLoaderRoute: typeof Kali_masterCouponsCreateRouteImport
+      parentRoute: typeof Kali_masterCouponsRoute
+    }
+    '/kali_master/coupons/hub': {
+      id: '/kali_master/coupons/hub'
+      path: '/hub'
+      fullPath: '/kali_master/coupons/hub'
+      preLoaderRoute: typeof Kali_masterCouponsHubRouteImport
+      parentRoute: typeof Kali_masterCouponsRoute
+    }
+    '/kali_master/integrations/': {
+      id: '/kali_master/integrations/'
+      path: '/'
+      fullPath: '/kali_master/integrations/'
+      preLoaderRoute: typeof Kali_masterIntegrationsIndexRouteImport
+      parentRoute: typeof Kali_masterIntegrationsRoute
+    }
+    '/kali_master/integrations/imgbb': {
+      id: '/kali_master/integrations/imgbb'
+      path: '/imgbb'
+      fullPath: '/kali_master/integrations/imgbb'
+      preLoaderRoute: typeof Kali_masterIntegrationsImgbbRouteImport
+      parentRoute: typeof Kali_masterIntegrationsRoute
+    }
+    '/kali_master/integrations/payments': {
+      id: '/kali_master/integrations/payments'
+      path: '/payments'
+      fullPath: '/kali_master/integrations/payments'
+      preLoaderRoute: typeof Kali_masterIntegrationsPaymentsRouteImport
+      parentRoute: typeof Kali_masterIntegrationsRoute
+    }
+    '/kali_master/integrations/providers': {
+      id: '/kali_master/integrations/providers'
+      path: '/providers'
+      fullPath: '/kali_master/integrations/providers'
+      preLoaderRoute: typeof Kali_masterIntegrationsProvidersRouteImport
+      parentRoute: typeof Kali_masterIntegrationsRoute
+    }
+    '/kali_master/marketing-ai-hub/': {
+      id: '/kali_master/marketing-ai-hub/'
+      path: '/'
+      fullPath: '/kali_master/marketing-ai-hub/'
+      preLoaderRoute: typeof Kali_masterMarketingAiHubIndexRouteImport
+      parentRoute: typeof Kali_masterMarketingAiHubRoute
+    }
+    '/kali_master/marketing-ai-hub/architect': {
+      id: '/kali_master/marketing-ai-hub/architect'
+      path: '/architect'
+      fullPath: '/kali_master/marketing-ai-hub/architect'
+      preLoaderRoute: typeof Kali_masterMarketingAiHubArchitectRouteImport
+      parentRoute: typeof Kali_masterMarketingAiHubRoute
+    }
+    '/kali_master/marketing-ai-hub/hub': {
+      id: '/kali_master/marketing-ai-hub/hub'
+      path: '/hub'
+      fullPath: '/kali_master/marketing-ai-hub/hub'
+      preLoaderRoute: typeof Kali_masterMarketingAiHubHubRouteImport
+      parentRoute: typeof Kali_masterMarketingAiHubRoute
+    }
+    '/kali_master/marketing-ai-hub/pixels': {
+      id: '/kali_master/marketing-ai-hub/pixels'
+      path: '/pixels'
+      fullPath: '/kali_master/marketing-ai-hub/pixels'
+      preLoaderRoute: typeof Kali_masterMarketingAiHubPixelsRouteImport
+      parentRoute: typeof Kali_masterMarketingAiHubRoute
+    }
+    '/kali_master/marketing-ai-hub/seo': {
+      id: '/kali_master/marketing-ai-hub/seo'
+      path: '/seo'
+      fullPath: '/kali_master/marketing-ai-hub/seo'
+      preLoaderRoute: typeof Kali_masterMarketingAiHubSeoRouteImport
+      parentRoute: typeof Kali_masterMarketingAiHubRoute
+    }
+    '/kali_master/orders/$orderId': {
+      id: '/kali_master/orders/$orderId'
+      path: '/$orderId'
+      fullPath: '/kali_master/orders/$orderId'
+      preLoaderRoute: typeof Kali_masterOrdersOrderIdRouteImport
+      parentRoute: typeof Kali_masterOrdersRoute
+    }
+    '/kali_master/payment-methods/': {
+      id: '/kali_master/payment-methods/'
+      path: '/'
+      fullPath: '/kali_master/payment-methods/'
+      preLoaderRoute: typeof Kali_masterPaymentMethodsIndexRouteImport
+      parentRoute: typeof Kali_masterPaymentMethodsRoute
+    }
+    '/kali_master/payment-methods/gateways': {
+      id: '/kali_master/payment-methods/gateways'
+      path: '/gateways'
+      fullPath: '/kali_master/payment-methods/gateways'
+      preLoaderRoute: typeof Kali_masterPaymentMethodsGatewaysRouteImport
+      parentRoute: typeof Kali_masterPaymentMethodsRoute
+    }
+    '/kali_master/payment-methods/hub': {
+      id: '/kali_master/payment-methods/hub'
+      path: '/hub'
+      fullPath: '/kali_master/payment-methods/hub'
+      preLoaderRoute: typeof Kali_masterPaymentMethodsHubRouteImport
+      parentRoute: typeof Kali_masterPaymentMethodsRoute
+    }
+    '/kali_master/payment-methods/transactions': {
+      id: '/kali_master/payment-methods/transactions'
+      path: '/transactions'
+      fullPath: '/kali_master/payment-methods/transactions'
+      preLoaderRoute: typeof Kali_masterPaymentMethodsTransactionsRouteImport
+      parentRoute: typeof Kali_masterPaymentMethodsRoute
+    }
+    '/kali_master/products/hub': {
+      id: '/kali_master/products/hub'
+      path: '/hub'
+      fullPath: '/kali_master/products/hub'
+      preLoaderRoute: typeof Kali_masterProductsHubRouteImport
+      parentRoute: typeof Kali_masterProductsRoute
+    }
+    '/kali_master/products/import': {
+      id: '/kali_master/products/import'
+      path: '/import'
+      fullPath: '/kali_master/products/import'
+      preLoaderRoute: typeof Kali_masterProductsImportRouteImport
+      parentRoute: typeof Kali_masterProductsRoute
+    }
+    '/kali_master/seo-audit/': {
+      id: '/kali_master/seo-audit/'
+      path: '/'
+      fullPath: '/kali_master/seo-audit/'
+      preLoaderRoute: typeof Kali_masterSeoAuditIndexRouteImport
+      parentRoute: typeof Kali_masterSeoAuditRoute
+    }
+    '/kali_master/seo-audit/config': {
+      id: '/kali_master/seo-audit/config'
+      path: '/config'
+      fullPath: '/kali_master/seo-audit/config'
+      preLoaderRoute: typeof Kali_masterSeoAuditConfigRouteImport
+      parentRoute: typeof Kali_masterSeoAuditRoute
+    }
+    '/kali_master/seo-audit/findings': {
+      id: '/kali_master/seo-audit/findings'
+      path: '/findings'
+      fullPath: '/kali_master/seo-audit/findings'
+      preLoaderRoute: typeof Kali_masterSeoAuditFindingsRouteImport
+      parentRoute: typeof Kali_masterSeoAuditRoute
+    }
+    '/kali_master/seo-audit/history': {
+      id: '/kali_master/seo-audit/history'
+      path: '/history'
+      fullPath: '/kali_master/seo-audit/history'
+      preLoaderRoute: typeof Kali_masterSeoAuditHistoryRouteImport
+      parentRoute: typeof Kali_masterSeoAuditRoute
+    }
+    '/kali_master/seo-audit/hub': {
+      id: '/kali_master/seo-audit/hub'
+      path: '/hub'
+      fullPath: '/kali_master/seo-audit/hub'
+      preLoaderRoute: typeof Kali_masterSeoAuditHubRouteImport
+      parentRoute: typeof Kali_masterSeoAuditRoute
+    }
+    '/kali_master/seo-audit/webhook': {
+      id: '/kali_master/seo-audit/webhook'
+      path: '/webhook'
+      fullPath: '/kali_master/seo-audit/webhook'
+      preLoaderRoute: typeof Kali_masterSeoAuditWebhookRouteImport
+      parentRoute: typeof Kali_masterSeoAuditRoute
+    }
+    '/kali_master/shipping-rates/': {
+      id: '/kali_master/shipping-rates/'
+      path: '/'
+      fullPath: '/kali_master/shipping-rates/'
+      preLoaderRoute: typeof Kali_masterShippingRatesIndexRouteImport
+      parentRoute: typeof Kali_masterShippingRatesRoute
+    }
+    '/kali_master/shipping-rates/carriers': {
+      id: '/kali_master/shipping-rates/carriers'
+      path: '/carriers'
+      fullPath: '/kali_master/shipping-rates/carriers'
+      preLoaderRoute: typeof Kali_masterShippingRatesCarriersRouteImport
+      parentRoute: typeof Kali_masterShippingRatesRoute
+    }
+    '/kali_master/shipping-rates/hub': {
+      id: '/kali_master/shipping-rates/hub'
+      path: '/hub'
+      fullPath: '/kali_master/shipping-rates/hub'
+      preLoaderRoute: typeof Kali_masterShippingRatesHubRouteImport
+      parentRoute: typeof Kali_masterShippingRatesRoute
+    }
+    '/kali_master/shipping-rates/zones': {
+      id: '/kali_master/shipping-rates/zones'
+      path: '/zones'
+      fullPath: '/kali_master/shipping-rates/zones'
+      preLoaderRoute: typeof Kali_masterShippingRatesZonesRouteImport
+      parentRoute: typeof Kali_masterShippingRatesRoute
+    }
+    '/kali_master/suppliers/': {
+      id: '/kali_master/suppliers/'
+      path: '/'
+      fullPath: '/kali_master/suppliers/'
+      preLoaderRoute: typeof Kali_masterSuppliersIndexRouteImport
+      parentRoute: typeof Kali_masterSuppliersRoute
+    }
+    '/kali_master/suppliers/aliexpress': {
+      id: '/kali_master/suppliers/aliexpress'
       path: '/aliexpress'
-      fullPath: '/kali_master/products/import/aliexpress'
-      preLoaderRoute: typeof Kali_masterProductsImportAliexpressRouteImport
-      parentRoute: typeof Kali_masterProductsImportRoute
+      fullPath: '/kali_master/suppliers/aliexpress'
+      preLoaderRoute: typeof Kali_masterSuppliersAliexpressRouteImport
+      parentRoute: typeof Kali_masterSuppliersRoute
     }
-    '/api/public/voice/dispatch': {
-      id: '/api/public/voice/dispatch'
-      path: '/api/public/voice/dispatch'
-      fullPath: '/api/public/voice/dispatch'
-      preLoaderRoute: typeof ApiPublicVoiceDispatchRouteImport
-      parentRoute: typeof rootRouteImport
+    '/kali_master/suppliers/cj': {
+      id: '/kali_master/suppliers/cj'
+      path: '/cj'
+      fullPath: '/kali_master/suppliers/cj'
+      preLoaderRoute: typeof Kali_masterSuppliersCjRouteImport
+      parentRoute: typeof Kali_masterSuppliersRoute
     }
-    '/api/public/voice/callback': {
-      id: '/api/public/voice/callback'
-      path: '/api/public/voice/callback'
-      fullPath: '/api/public/voice/callback'
-      preLoaderRoute: typeof ApiPublicVoiceCallbackRouteImport
-      parentRoute: typeof rootRouteImport
+    '/kali_master/suppliers/hub': {
+      id: '/kali_master/suppliers/hub'
+      path: '/hub'
+      fullPath: '/kali_master/suppliers/hub'
+      preLoaderRoute: typeof Kali_masterSuppliersHubRouteImport
+      parentRoute: typeof Kali_masterSuppliersRoute
     }
-    '/api/public/seo/post-deploy': {
-      id: '/api/public/seo/post-deploy'
-      path: '/api/public/seo/post-deploy'
-      fullPath: '/api/public/seo/post-deploy'
-      preLoaderRoute: typeof ApiPublicSeoPostDeployRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/seo/cron': {
-      id: '/api/public/seo/cron'
-      path: '/api/public/seo/cron'
-      fullPath: '/api/public/seo/cron'
-      preLoaderRoute: typeof ApiPublicSeoCronRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/cron/zero-trust-scan': {
-      id: '/api/public/cron/zero-trust-scan'
-      path: '/api/public/cron/zero-trust-scan'
-      fullPath: '/api/public/cron/zero-trust-scan'
-      preLoaderRoute: typeof ApiPublicCronZeroTrustScanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/cron/sync-stock': {
-      id: '/api/public/cron/sync-stock'
-      path: '/api/public/cron/sync-stock'
-      fullPath: '/api/public/cron/sync-stock'
-      preLoaderRoute: typeof ApiPublicCronSyncStockRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/cron/sync-fx-rates': {
-      id: '/api/public/cron/sync-fx-rates'
-      path: '/api/public/cron/sync-fx-rates'
-      fullPath: '/api/public/cron/sync-fx-rates'
-      preLoaderRoute: typeof ApiPublicCronSyncFxRatesRouteImport
+    '/api/public/cron/agent-tick': {
+      id: '/api/public/cron/agent-tick'
+      path: '/api/public/cron/agent-tick'
+      fullPath: '/api/public/cron/agent-tick'
+      preLoaderRoute: typeof ApiPublicCronAgentTickRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/cron/generate-blog': {
@@ -3153,12 +3157,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronGenerateBlogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/cron/agent-tick': {
-      id: '/api/public/cron/agent-tick'
-      path: '/api/public/cron/agent-tick'
-      fullPath: '/api/public/cron/agent-tick'
-      preLoaderRoute: typeof ApiPublicCronAgentTickRouteImport
+    '/api/public/cron/sync-fx-rates': {
+      id: '/api/public/cron/sync-fx-rates'
+      path: '/api/public/cron/sync-fx-rates'
+      fullPath: '/api/public/cron/sync-fx-rates'
+      preLoaderRoute: typeof ApiPublicCronSyncFxRatesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/cron/sync-stock': {
+      id: '/api/public/cron/sync-stock'
+      path: '/api/public/cron/sync-stock'
+      fullPath: '/api/public/cron/sync-stock'
+      preLoaderRoute: typeof ApiPublicCronSyncStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/cron/zero-trust-scan': {
+      id: '/api/public/cron/zero-trust-scan'
+      path: '/api/public/cron/zero-trust-scan'
+      fullPath: '/api/public/cron/zero-trust-scan'
+      preLoaderRoute: typeof ApiPublicCronZeroTrustScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/seo/cron': {
+      id: '/api/public/seo/cron'
+      path: '/api/public/seo/cron'
+      fullPath: '/api/public/seo/cron'
+      preLoaderRoute: typeof ApiPublicSeoCronRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/seo/post-deploy': {
+      id: '/api/public/seo/post-deploy'
+      path: '/api/public/seo/post-deploy'
+      fullPath: '/api/public/seo/post-deploy'
+      preLoaderRoute: typeof ApiPublicSeoPostDeployRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/voice/callback': {
+      id: '/api/public/voice/callback'
+      path: '/api/public/voice/callback'
+      fullPath: '/api/public/voice/callback'
+      preLoaderRoute: typeof ApiPublicVoiceCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/voice/dispatch': {
+      id: '/api/public/voice/dispatch'
+      path: '/api/public/voice/dispatch'
+      fullPath: '/api/public/voice/dispatch'
+      preLoaderRoute: typeof ApiPublicVoiceDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kali_master/products/import/': {
+      id: '/kali_master/products/import/'
+      path: '/'
+      fullPath: '/kali_master/products/import/'
+      preLoaderRoute: typeof Kali_masterProductsImportIndexRouteImport
+      parentRoute: typeof Kali_masterProductsImportRoute
+    }
+    '/kali_master/products/import/aliexpress': {
+      id: '/kali_master/products/import/aliexpress'
+      path: '/aliexpress'
+      fullPath: '/kali_master/products/import/aliexpress'
+      preLoaderRoute: typeof Kali_masterProductsImportAliexpressRouteImport
+      parentRoute: typeof Kali_masterProductsImportRoute
+    }
+    '/kali_master/products/import/cj': {
+      id: '/kali_master/products/import/cj'
+      path: '/cj'
+      fullPath: '/kali_master/products/import/cj'
+      preLoaderRoute: typeof Kali_masterProductsImportCjRouteImport
+      parentRoute: typeof Kali_masterProductsImportRoute
+    }
+    '/kali_master/products/import/csv': {
+      id: '/kali_master/products/import/csv'
+      path: '/csv'
+      fullPath: '/kali_master/products/import/csv'
+      preLoaderRoute: typeof Kali_masterProductsImportCsvRouteImport
+      parentRoute: typeof Kali_masterProductsImportRoute
+    }
+    '/kali_master/products/import/spocket': {
+      id: '/kali_master/products/import/spocket'
+      path: '/spocket'
+      fullPath: '/kali_master/products/import/spocket'
+      preLoaderRoute: typeof Kali_masterProductsImportSpocketRouteImport
+      parentRoute: typeof Kali_masterProductsImportRoute
     }
   }
 }
@@ -3583,6 +3664,7 @@ const rootRouteChildren: RootRouteChildren = {
   HealthRoute: HealthRoute,
   Kali_masterRoute: Kali_masterRouteWithChildren,
   LoginRoute: LoginRoute,
+  MerchantFeedDotxmlRoute: MerchantFeedDotxmlRoute,
   PressRoute: PressRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RaiyanAiRoute: RaiyanAiRouteWithChildren,
@@ -3598,6 +3680,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   TrackOrderRoute: TrackOrderRoute,
   WishlistRoute: WishlistRoute,
+  DotwellKnownSecurityDottxtRoute: DotwellKnownSecurityDottxtRoute,
   ApiChatRoute: ApiChatRoute,
   ApiR2UploadRoute: ApiR2UploadRoute,
   ApiShoppingAgentRoute: ApiShoppingAgentRoute,
@@ -3611,6 +3694,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicPageviewRoute: ApiPublicPageviewRoute,
+  ApiPublicRecentOrdersRoute: ApiPublicRecentOrdersRoute,
   ApiPublicSourcingCallbackRoute: ApiPublicSourcingCallbackRoute,
   ApiPublicCronAgentTickRoute: ApiPublicCronAgentTickRoute,
   ApiPublicCronGenerateBlogRoute: ApiPublicCronGenerateBlogRoute,
@@ -3625,3 +3710,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

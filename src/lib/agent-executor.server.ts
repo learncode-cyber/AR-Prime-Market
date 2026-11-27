@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sendMarketingEmailToAllCustomers } from "./marketing-email.server";
 import { sendWebPushToAllAdmins } from "./push.server";
+import { validateAgentAction } from "./agent-action-guard";
 
 export type AgentActionType =
   | "create_ad_campaign"
@@ -26,6 +27,10 @@ export async function executeAgentActionInternal(
   action_type: AgentActionType,
   payload: Record<string, unknown>,
 ): Promise<string> {
+  // Deterministic last line of defence against nonsense values proposed by an LLM.
+  const check = validateAgentAction(action_type, payload);
+  if (!check.ok) throw new Error(`Action rejected: ${check.error}`);
+
   switch (action_type) {
     case "create_ad_campaign": {
       const name = String(payload.name ?? "AI Campaign");
@@ -154,6 +159,6 @@ export async function executeAgentActionInternal(
     case "sales_report":
     case "roas_report":
     case "research_products":
-      return `Action "${action_type}" log করা হয়েছে — background task হিসেবে শীঘ্রই execute হবে।`;
+      return `[NO-OP — not implemented yet] Action "${action_type}" was recorded but nothing was executed.`;
   }
 }

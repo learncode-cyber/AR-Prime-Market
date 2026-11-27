@@ -8,6 +8,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/track-order")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Track Order — AR Prime Market" },
       { name: "description", content: "Track your AR Prime Market order status." },
     ],

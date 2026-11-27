@@ -192,7 +192,7 @@ export const Route = createFileRoute("/api/chat")({
           model,
           system: systemPrompt,
           tools,
-          stopWhen: stepCountIs(50),
+          stopWhen: stepCountIs(12),
           messages: await convertToModelMessages(uiMessages),
         });
 

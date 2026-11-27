@@ -11,6 +11,8 @@
 // BKASH_BASE_URL (sandbox: https://tokenized.sandbox.bka.sh/v1.2.0-beta).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { amountWithinTolerance } from "../_shared/payment-amount.ts";
+import { orderTotalInBdt as expectedBdtAmount } from "../_shared/fx-bdt.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -153,6 +155,9 @@ Deno.serve(async (req) => {
       const ownsByGuest = !!order.guest_token && !!guest_token && order.guest_token === guest_token;
       if (!ownsByUser && !ownsByGuest) return jsonErr("Forbidden", 403);
 
+      const bdtAmount = await expectedBdtAmount(supabase, order.total_amount, order.currency);
+      if (bdtAmount === null) return jsonErr("Cannot determine the BDT amount for this order");
+
       const token = await grantToken(creds);
       const callbackParams = new URLSearchParams({
         order_id: order.id,
@@ -164,7 +169,7 @@ Deno.serve(async (req) => {
         mode: "0011",
         payerReference: order.order_number || order.id.slice(0, 8),
         callbackURL,
-        amount: Number(order.total_amount).toFixed(2),
+        amount: bdtAmount.toFixed(2),
         currency: "BDT",
         intent: "sale",
         merchantInvoiceNumber: order.order_number || order.id.slice(0, 12),
@@ -203,15 +208,15 @@ Deno.serve(async (req) => {
       if (isPaid && invoiceFromBkash) {
         const { data: ord } = await supabase
           .from("orders")
-          .select("id, order_number, total_amount, guest_email, user_id")
+          .select("id, order_number, total_amount, currency, guest_email, user_id")
           .eq("order_number", invoiceFromBkash)
           .maybeSingle();
 
         if (ord) {
           // Amount binding: bKash returns `amount` as a string (BDT).
           const paidAmount = Number(result.amount);
-          const expectedAmount = Number(ord.total_amount);
-          if (!Number.isFinite(paidAmount) || Math.abs(paidAmount - expectedAmount) > 0.01) {
+          const expectedAmount = await expectedBdtAmount(supabase, ord.total_amount, ord.currency);
+          if (expectedAmount === null || !amountWithinTolerance(paidAmount, expectedAmount)) {
             console.error("[bkash-execute] amount mismatch", {
               paidAmount,
               expectedAmount,

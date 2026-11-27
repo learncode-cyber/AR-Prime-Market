@@ -20,6 +20,7 @@ import { Loader2, CheckCircle2, MapPin, Plus, Check, Truck } from "lucide-react"
 import { estimateShipping } from "@/lib/shippingEstimate";
 import { useMemo, useEffect, useRef, useState } from "react";
 import { fireMetaEvent, getActiveCurrency } from "@/lib/metaPixel";
+import { supabase } from "@/integrations/supabase/client";
 import { BinancePayModal } from "@/components/BinancePayModal";
 import { BinanceLogo } from "@/components/BinanceLogo";
 
@@ -635,6 +636,14 @@ function CheckoutPage() {
         onPaid={() => {
           setBinancePaid(true);
           setBinanceOpen(false);
+          // process-order is skipped server-side while an order is unpaid; once Binance
+          // confirms payment (the gateway has already saved payment_status = paid) ask
+          // for fulfilment again. Guests / failures are handled by admin "Push".
+          if (orderSuccess?.order_id) {
+            void supabase.functions
+              .invoke("process-order", { body: { order_id: orderSuccess.order_id } })
+              .catch(() => {});
+          }
         }}
       />
     </div>

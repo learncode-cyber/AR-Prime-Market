@@ -1,10 +1,16 @@
 // Edge Function: ai-support-chat
 // 24/7 customer AI support. Direct Gemini (gemini-2.5-flash) integration.
 // Tools:
-//   - lookup_order (public order info; PII trimmed)
+//   - lookup_order (order number + matching email required; PII trimmed)
 // Returns plain JSON {reply, actions[]}. No streaming (simpler client widget).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { geminiChatWithTools, isGeminiConfiguredDb } from "../_shared/gemini.ts";
+import {
+  sanitizeChatMessages,
+  emailsMatch,
+  SlidingWindowLimiter,
+  clientKey,
+} from "../_shared/chat-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -15,12 +21,15 @@ const corsHeaders = {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
+// Per-isolate limiter: blunts casual abuse / order-number guessing; not a distributed limit.
+const limiter = new SlidingWindowLimiter(20, 60_000);
+
 const SYSTEM_PROMPT = `You are AR Prime Market's 24/7 customer support assistant.
 You help customers with: order tracking, shipping ETA, product questions, returns/refunds guidance, and general store info.
 
 RULES:
 - Be warm, concise, professional. Reply in the customer's language.
-- For order tracking: ALWAYS call the lookup_order tool with the order number (e.g. ORD-20260101-XXX). Never invent order status.
+- For order tracking: you need BOTH the order number (e.g. ORD-20260101-XXX) AND the email address used for the order. Ask for whichever is missing, then call lookup_order with both. Never invent order status. If the lookup says not found, say the order number and email did not match and ask them to double-check; never hint which of the two was wrong.
 - For refund/return requests: you CANNOT file the request from this chat. Tell the customer to open "My Orders → Request Return" while signed in, or reply to their order confirmation email so our team can verify ownership before queuing the refund.
 - Shipping: international dropshipping, typically 5-14 business days depending on destination.
 - Currency: USD across the storefront.
@@ -33,13 +42,14 @@ const tools = [
     function: {
       name: "lookup_order",
       description:
-        "Look up an order by its order number. Returns status, tracking, items, ETA. Public-safe fields only.",
+        "Look up an order by its order number AND the email address used when ordering. Returns status, tracking, items, ETA. Public-safe fields only.",
       parameters: {
         type: "object",
         properties: {
           order_number: { type: "string", description: "Order number like ORD-20260101-ABC123" },
+          email: { type: "string", description: "Email address used for the order" },
         },
-        required: ["order_number"],
+        required: ["order_number", "email"],
       },
     },
   },
@@ -52,15 +62,27 @@ function json(body: unknown, status = 200) {
   });
 }
 
-async function lookupOrder(admin: ReturnType<typeof createClient>, orderNumber: string) {
+async function lookupOrder(
+  admin: ReturnType<typeof createClient>,
+  orderNumber: string,
+  email: string,
+) {
   const { data: order, error } = await admin
     .from("orders")
     .select(
-      "id, order_number, status, fulfillment_status, payment_status, total_amount, currency, created_at, estimated_delivery, tracking_number, tracking_url, shipping_city, shipping_country_name, shipping_country",
+      "id, guest_email, customer_email, order_number, status, fulfillment_status, payment_status, total_amount, currency, created_at, estimated_delivery, tracking_number, tracking_url, shipping_city, shipping_country_name, shipping_country",
     )
     .eq("order_number", orderNumber)
     .maybeSingle();
-  if (error || !order) return { found: false };
+  // Service-role bypasses RLS, so ownership is enforced here: the caller must supply the
+  // email on the order. Identical response for "no such order" and "wrong email".
+  if (
+    error ||
+    !order ||
+    !(emailsMatch(order.guest_email, email) || emailsMatch(order.customer_email, email))
+  ) {
+    return { found: false };
+  }
   const { data: items } = await admin
     .from("order_items")
     .select("title, quantity, unit_price")
@@ -95,10 +117,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
     if (!(await isGeminiConfiguredDb())) return json({ error: "AI not configured" }, 500);
-    const { messages = [] } = await req.json();
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return json({ error: "messages required" }, 400);
+    if (!limiter.allow(clientKey(req.headers))) {
+      return json({ error: "Too many requests. Please wait a minute and try again." }, 429);
     }
+    const body = await req.json().catch(() => ({}));
+    const messages = sanitizeChatMessages(body?.messages);
+    if (!messages) return json({ error: "messages required" }, 400);
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
     const conv: any[] = [{ role: "system", content: SYSTEM_PROMPT }, ...messages];
@@ -122,8 +146,8 @@ Deno.serve(async (req) => {
           /* ignore */
         }
         let result: unknown = { error: "unknown tool" };
-        if (name === "lookup_order" && args.order_number) {
-          result = await lookupOrder(admin, String(args.order_number).trim());
+        if (name === "lookup_order" && args.order_number && args.email) {
+          result = await lookupOrder(admin, String(args.order_number).trim(), String(args.email));
         }
         conv.push({
           role: "tool",
@@ -137,6 +161,6 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     console.error("[ai-support-chat] error", e);
-    return json({ error: String(e) }, 500);
+    return json({ error: "Support chat is temporarily unavailable." }, 500);
   }
 });

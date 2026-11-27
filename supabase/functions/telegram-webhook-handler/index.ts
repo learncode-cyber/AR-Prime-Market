@@ -31,7 +31,7 @@ serve(async (req) => {
         const taskId = data.replace("apply_", "");
         // Process approval
         console.log(`[Telegram] CEO approved task: ${taskId}`);
-        
+
         return new Response(JSON.stringify({ ok: true }), {
           headers: { "Content-Type": "application/json" },
         });
@@ -39,7 +39,7 @@ serve(async (req) => {
         const taskId = data.replace("deny_", "");
         // Process denial
         console.log(`[Telegram] CEO denied task: ${taskId}`);
-        
+
         return new Response(JSON.stringify({ ok: true }), {
           headers: { "Content-Type": "application/json" },
         });

@@ -2,9 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/cookie-policy")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/cookie-policy" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/cookie-policy" },
       { title: "Cookie Policy — AR Prime Market" },
-      { name: "description", content: "Cookie policy for AR Prime Market." },
+      {
+        name: "description",
+        content:
+          "Learn how AR Prime Market uses cookies and similar technologies, what they are used for, and how you can manage your preferences.",
+      },
     ],
   }),
   component: CookiePolicyPage,

@@ -5,7 +5,9 @@ import arQudrixLogo from "@/assets/arqudrix-logo.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/about" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/about" },
       { title: "About Us — AR Prime Market, an AR Qudrix Company" },
       {
         name: "description",

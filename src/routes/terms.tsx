@@ -2,9 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/terms" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/terms" },
       { title: "Terms of Service — AR Prime Market" },
-      { name: "description", content: "Terms of service for AR Prime Market." },
+      {
+        name: "description",
+        content:
+          "Terms of Service for using AR Prime Market: ordering, payment, shipping, returns, accounts, and your rights and responsibilities.",
+      },
     ],
   }),
   component: TermsPage,

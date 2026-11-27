@@ -32,6 +32,7 @@ import compression from "compression";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { securityHeadersMiddleware } from "./scripts/security-headers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -73,6 +74,7 @@ if (typeof nitroHandler !== "function") {
 } else {
   const app = express();
   app.disable("x-powered-by");
+  app.use(securityHeadersMiddleware);
   app.use(compression());
 
   // Long-cache hashed assets; never cache HTML.

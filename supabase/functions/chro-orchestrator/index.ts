@@ -40,7 +40,9 @@ Deno.serve(async (req) => {
   let body: any = {};
   try {
     body = await req.json();
-  } catch {}
+  } catch {
+    /* best-effort: failure is intentionally non-fatal */
+  }
   const action = String(body.action || "invoke");
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 

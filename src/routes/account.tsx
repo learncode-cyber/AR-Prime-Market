@@ -66,13 +66,7 @@ const statusConfig: Record<string, { icon: any; color: string; bg: string }> = {
 };
 
 type TabId =
-  | "overview"
-  | "orders"
-  | "wishlist"
-  | "addresses"
-  | "profile"
-  | "security"
-  | "preferences";
+  "overview" | "orders" | "wishlist" | "addresses" | "profile" | "security" | "preferences";
 
 const navItems: { id: TabId; label: string; icon: any }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },

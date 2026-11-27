@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/raiyan-ai")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Raiyan AI — AR Prime Market" },
       { name: "description", content: "AI-powered shopping assistant for AR Prime Market." },
     ],

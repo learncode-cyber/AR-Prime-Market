@@ -5,6 +5,7 @@
 // Authenticates via x-cron-secret header (CRON_SECRET).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { sendTelegramMessage, escapeHtml } from "../_shared/telegram.ts";
+import { timingSafeEqualStr } from "../_shared/safe-compare.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -97,7 +98,7 @@ Deno.serve(async (req) => {
   try {
     // Auth: shared cron secret (set by DB trigger pg_net call)
     const got = req.headers.get("x-cron-secret") || "";
-    if (!CRON_SECRET || got !== CRON_SECRET) {
+    if (!CRON_SECRET || !timingSafeEqualStr(got, CRON_SECRET)) {
       return json({ error: "unauthorized" }, 401);
     }
 

@@ -3,7 +3,9 @@ import { Newspaper, Download, Mail } from "lucide-react";
 
 export const Route = createFileRoute("/press")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/press" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/press" },
       { title: "Press & Media — AR Prime Market" },
       {
         name: "description",

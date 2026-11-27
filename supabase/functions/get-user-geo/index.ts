@@ -2,6 +2,8 @@
 // Detects user country/region from request headers, with fallback to ipapi.co.
 // Returns { country, country_name, currency, language, dial } — safe defaults on any failure.
 
+import { looksLikeIp } from "../_shared/url-safety.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -184,6 +186,8 @@ function pickIp(req: Request): string | null {
 }
 
 async function lookupByIp(ip: string): Promise<string | null> {
+  // The IP comes from a client-controllable header and is interpolated into a URL path.
+  if (!looksLikeIp(ip)) return null;
   try {
     const res = await fetch(`https://ipapi.co/${ip}/country/`, {
       signal: AbortSignal.timeout(2500),

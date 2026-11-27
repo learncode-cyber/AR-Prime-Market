@@ -3,6 +3,13 @@
 // custom_data?, user_data? } and forwards to Meta's Graph API with hashed PII.
 // Dedupes with browser Pixel via shared event_id.
 
+import { timingSafeEqualStr } from "../_shared/safe-compare.ts";
+import { isAllowedPublicEvent, sanitizeCustomData } from "../_shared/capi-guard.ts";
+import { SlidingWindowLimiter, clientKey } from "../_shared/chat-guard.ts";
+
+// Per-isolate limiter for the public path (blunts abuse; not a distributed limit).
+const publicLimiter = new SlidingWindowLimiter(120, 60_000);
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -74,12 +81,15 @@ Deno.serve(async (req) => {
     });
   }
 
-  // Auth: accept (a) internal shared-secret, (b) admin JWT, or (c) browser request
-  // whose Origin matches an allowed host (prevents server-side spoofing while
-  // letting first-party shoppers send legitimate pixel events).
+  // Auth: accept (a) internal shared-secret, (b) admin JWT, or (c) a browser request whose
+  // Origin matches an allowed host. NOTE: (c) is NOT authentication — any HTTP client can set
+  // Origin — it only lets first-party shoppers send pixel events. Because of that, events on
+  // this path are restricted (event allowlist, bounded values, rate limit, generic errors).
   const internalSecret = Deno.env.get("CRON_SECRET") || "";
   const providedSecret = req.headers.get("x-internal-secret") || "";
-  const hasInternal = !!internalSecret && providedSecret === internalSecret;
+  const hasInternal = !!internalSecret && timingSafeEqualStr(providedSecret, internalSecret);
+  // Browser (Origin) path = untrusted: see capi-guard.ts. Admin / internal callers are unrestricted.
+  let publicPath = false;
 
   if (!hasInternal) {
     const origin = req.headers.get("origin") || "";
@@ -94,6 +104,7 @@ Deno.serve(async (req) => {
       host = "";
     }
     const originOk = !!host && (allowedExtra.includes(origin) || allowedExtra.includes(host));
+    publicPath = originOk;
 
     if (!originOk) {
       const { requireAdmin } = await import("../_shared/auth.ts");
@@ -120,6 +131,23 @@ Deno.serve(async (req) => {
       status: 400,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
+  }
+
+  if (publicPath) {
+    if (!publicLimiter.allow(clientKey(req.headers))) {
+      return new Response(JSON.stringify({ error: "Too many events" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!isAllowedPublicEvent(payload?.event_name)) {
+      return new Response(JSON.stringify({ error: "event_name not allowed" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    payload.custom_data = sanitizeCustomData(payload.custom_data);
+    delete payload.test_event_code;
   }
 
   if (!payload?.event_name || typeof payload.event_name !== "string") {
@@ -183,18 +211,33 @@ Deno.serve(async (req) => {
     if (!metaRes.ok) {
       console.error("[meta-capi] Meta error", metaRes.status, metaJson);
       return new Response(
-        JSON.stringify({ error: "Meta CAPI error", status: metaRes.status, details: metaJson }),
+        JSON.stringify(
+          publicPath
+            ? { error: "Meta CAPI error" }
+            : { error: "Meta CAPI error", status: metaRes.status, details: metaJson },
+        ),
         { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
-    return new Response(JSON.stringify({ ok: true, meta: metaJson, event_id: event.event_id }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return new Response(
+      JSON.stringify(
+        publicPath
+          ? { ok: true, event_id: event.event_id }
+          : { ok: true, meta: metaJson, event_id: event.event_id },
+      ),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
   } catch (err) {
     console.error("[meta-capi] Network error", err);
     return new Response(
-      JSON.stringify({ error: "Network error", message: (err as Error).message }),
+      JSON.stringify(
+        publicPath
+          ? { error: "Network error" }
+          : { error: "Network error", message: (err as Error).message },
+      ),
       { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   }

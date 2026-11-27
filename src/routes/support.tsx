@@ -12,7 +12,9 @@ import {
 
 export const Route = createFileRoute("/support")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/support" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/support" },
       { title: "Support Center — AR Prime Market" },
       { name: "description", content: "Get help with your orders, payments, shipping, and more." },
     ],

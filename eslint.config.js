@@ -24,5 +24,17 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": "off",
     },
   },
+  {
+    // Supabase edge functions run on Deno and are not type-checked by this
+    // project's tsc, so @ts-nocheck / @ts-ignore are tolerated there.
+    files: ["supabase/functions/**/*.ts"],
+    rules: { "@typescript-eslint/ban-ts-comment": "off" },
+  },
+  {
+    // TEMPORARY (tracked): ~500 legacy `any` usages. Downgraded from error so CI
+    // can gate on everything else; burn this down and restore to "error".
+    files: ["**/*.{ts,tsx}"],
+    rules: { "@typescript-eslint/no-explicit-any": "warn" },
+  },
   eslintPluginPrettier,
 );

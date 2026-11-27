@@ -10,19 +10,13 @@
 /**
  * Source of the directive (who initiated the task)
  */
-export type DirectiveSource = 'ceo' | 'agent' | 'cron' | 'webhook' | 'api';
+export type DirectiveSource = "ceo" | "agent" | "cron" | "webhook" | "api";
 
 /**
  * Task status in the execution pipeline
  */
-export type TaskStatus = 
-  | 'pending'
-  | 'executing'
-  | 'completed'
-  | 'failed'
-  | 'pending_approval'
-  | 'escalated'
-  | 'retrying';
+export type TaskStatus =
+  "pending" | "executing" | "completed" | "failed" | "pending_approval" | "escalated" | "retrying";
 
 /**
  * Task priority level
@@ -32,31 +26,31 @@ export type TaskPriority = 1 | 2 | 3 | 4 | 5; // 1=lowest, 5=critical
 /**
  * Task type classification (operational category)
  */
-export type TaskType = 
-  | 'coupon_create'
-  | 'coupon_update'
-  | 'coupon_delete'
-  | 'order_mark_shipped'
-  | 'order_process'
-  | 'email_notify'
-  | 'generate_report'
-  | 'research_trend'
-  | 'price_change'
-  | 'supplier_switch'
-  | 'deploy_code'
-  | 'export_data'
-  | 'cancel_payment'
-  | 'custom_action';
+export type TaskType =
+  | "coupon_create"
+  | "coupon_update"
+  | "coupon_delete"
+  | "order_mark_shipped"
+  | "order_process"
+  | "email_notify"
+  | "generate_report"
+  | "research_trend"
+  | "price_change"
+  | "supplier_switch"
+  | "deploy_code"
+  | "export_data"
+  | "cancel_payment"
+  | "custom_action";
 
 /**
  * Decision type after validation & business logic
  */
-export type DecisionType = 'approve' | 'deny' | 'defer' | 'escalate';
+export type DecisionType = "approve" | "deny" | "defer" | "escalate";
 
 /**
  * Error severity levels
  */
-export type ErrorSeverity = 'trivial' | 'warning' | 'error' | 'critical' | 'blocked';
+export type ErrorSeverity = "trivial" | "warning" | "error" | "critical" | "blocked";
 
 // ============================================================================
 // CORE DIRECTIVE STRUCTURE
@@ -66,13 +60,13 @@ export type ErrorSeverity = 'trivial' | 'warning' | 'error' | 'critical' | 'bloc
  * Raw directive input from CEO, agent, or cron
  */
 export interface Directive {
-  directive: string;                    // Human-readable task description
-  source: DirectiveSource;              // Who initiated
-  priority?: TaskPriority;              // Default: 3 (normal)
-  context?: Record<string, unknown>;    // Optional metadata
-  user_id?: string;                     // Authenticated user (for audit)
-  request_id?: string;                  // For tracing
-  deadline?: Date;                      // Optional: when must complete
+  directive: string; // Human-readable task description
+  source: DirectiveSource; // Who initiated
+  priority?: TaskPriority; // Default: 3 (normal)
+  context?: Record<string, unknown>; // Optional metadata
+  user_id?: string; // Authenticated user (for audit)
+  request_id?: string; // For tracing
+  deadline?: Date; // Optional: when must complete
 }
 
 /**
@@ -80,9 +74,9 @@ export interface Directive {
  */
 export interface ClassifiedDirective extends Directive {
   task_type: TaskType;
-  entity: string;                       // What we're operating on (coupons, orders, etc.)
-  action: 'create' | 'read' | 'update' | 'delete' | 'execute' | 'report';
-  params: Record<string, unknown>;      // Structured parameters
+  entity: string; // What we're operating on (coupons, orders, etc.)
+  action: "create" | "read" | "update" | "delete" | "execute" | "report";
+  params: Record<string, unknown>; // Structured parameters
 }
 
 // ============================================================================
@@ -93,13 +87,13 @@ export interface ClassifiedDirective extends Directive {
  * Agent task as stored in agent_tasks table
  */
 export interface AgentTask {
-  id: string;                           // UUID
+  id: string; // UUID
   status: TaskStatus;
   priority: TaskPriority;
   task_type: TaskType;
-  input_data: Record<string, unknown>;  // Structured input (JSONB)
+  input_data: Record<string, unknown>; // Structured input (JSONB)
   result_data?: Record<string, unknown>; // Output (JSONB)
-  assigned_agent: string;               // Agent identifier (e.g., "CHRO")
+  assigned_agent: string; // Agent identifier (e.g., "CHRO")
   source: DirectiveSource;
   user_id?: string;
   request_id?: string;
@@ -118,16 +112,16 @@ export interface AgentTask {
 /**
  * Agent memory context types
  */
-export type MemoryContextType = 'operational' | 'learning' | 'decision' | 'config';
+export type MemoryContextType = "operational" | "learning" | "decision" | "config";
 
 /**
  * Agent memory record
  */
 export interface AgentMemory {
   id: string;
-  agent_id: string;                     // e.g., "CHRO"
+  agent_id: string; // e.g., "CHRO"
   context_type: MemoryContextType;
-  content: Record<string, unknown>;     // Arbitrary JSON
+  content: Record<string, unknown>; // Arbitrary JSON
   expires_at?: Date;
   created_at: Date;
   updated_at: Date;
@@ -203,7 +197,7 @@ export interface ApplyDecision {
   task_id: string;
   proceed?: boolean;
   requires_approval?: boolean;
-  escalation_target?: string;           // Who to escalate to
+  escalation_target?: string; // Who to escalate to
   auto_executable?: boolean;
 }
 
@@ -232,7 +226,7 @@ export interface ExecutionResult {
  * Complete response from apply() function
  */
 export interface ApplyResponse {
-  status: 'complete' | 'pending_approval' | 'error';
+  status: "complete" | "pending_approval" | "error";
   task_id: string;
   decision: DecisionType;
   result?: Record<string, unknown>;
@@ -255,43 +249,43 @@ export interface ApplyResponse {
  * Whitelisted tasks that auto-execute (no CEO approval needed)
  */
 export const WHITELISTED_AUTO_EXECUTE: TaskType[] = [
-  'coupon_create',
-  'coupon_update',
-  'order_mark_shipped',
-  'email_notify',
-  'generate_report',
-  'research_trend',
+  "coupon_create",
+  "coupon_update",
+  "order_mark_shipped",
+  "email_notify",
+  "generate_report",
+  "research_trend",
 ];
 
 /**
  * Sensitive tasks that require CEO approval
  */
 export const SENSITIVE_TASKS: TaskType[] = [
-  'price_change',
-  'supplier_switch',
-  'deploy_code',
-  'export_data',
-  'cancel_payment',
+  "price_change",
+  "supplier_switch",
+  "deploy_code",
+  "export_data",
+  "cancel_payment",
 ];
 
 /**
  * Task type to entity mapping
  */
 export const TASK_TYPE_TO_ENTITY: Record<TaskType, string> = {
-  coupon_create: 'coupons',
-  coupon_update: 'coupons',
-  coupon_delete: 'coupons',
-  order_mark_shipped: 'orders',
-  order_process: 'orders',
-  email_notify: 'notifications',
-  generate_report: 'reports',
-  research_trend: 'research',
-  price_change: 'products',
-  supplier_switch: 'suppliers',
-  deploy_code: 'deployments',
-  export_data: 'exports',
-  cancel_payment: 'payments',
-  custom_action: 'custom',
+  coupon_create: "coupons",
+  coupon_update: "coupons",
+  coupon_delete: "coupons",
+  order_mark_shipped: "orders",
+  order_process: "orders",
+  email_notify: "notifications",
+  generate_report: "reports",
+  research_trend: "research",
+  price_change: "products",
+  supplier_switch: "suppliers",
+  deploy_code: "deployments",
+  export_data: "exports",
+  cancel_payment: "payments",
+  custom_action: "custom",
 };
 
 /**
@@ -303,8 +297,8 @@ export const RATE_LIMITS = {
   research_per_hour: 50,
   retry_max_attempts: 3,
   retry_backoff_ms: [2000, 5000, 10000], // 2s, 5s, 10s
-  circuit_breaker_threshold: 5,          // failures before disable
-  circuit_breaker_duration_ms: 3600000,  // 1 hour
+  circuit_breaker_threshold: 5, // failures before disable
+  circuit_breaker_duration_ms: 3600000, // 1 hour
 };
 
 /**

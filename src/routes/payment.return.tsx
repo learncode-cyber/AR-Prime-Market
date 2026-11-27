@@ -24,6 +24,14 @@ export const Route = createFileRoute("/payment/return")({
   component: PaymentReturnPage,
 });
 
+// Orders are not dispatched to the supplier until payment is confirmed (process-order
+// enforces this server-side). Once the gateway confirms, ask for fulfilment again.
+// Best effort: guests / failures are handled by the admin "Push" action.
+function requestFulfilment(orderId?: string) {
+  if (!orderId) return;
+  void supabase.functions.invoke("process-order", { body: { order_id: orderId } }).catch(() => {});
+}
+
 function PaymentReturnPage() {
   const search = useSearch({ from: "/payment/return" }) as Search;
   const navigate = useNavigate();
@@ -43,6 +51,7 @@ function PaymentReturnPage() {
             return;
           }
           setState("success");
+          requestFulfilment(data.order_id || search.order_id);
           setMessage("bKash payment confirmed!");
           setTimeout(
             () =>
@@ -66,6 +75,7 @@ function PaymentReturnPage() {
             return;
           }
           setState("success");
+          requestFulfilment(data.order_id || search.order_id);
           setMessage("Binance Pay confirmed!");
           setTimeout(
             () =>

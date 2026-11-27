@@ -3,20 +3,21 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 // 🎯 Agent Types
-export type AgentType = 
-  | 'marketing' 
-  | 'support' 
-  | 'learning' 
-  | 'inventory' 
-  | 'financial' 
-  | 'order' 
-  | 'chro' 
-  | 'orchestrator';
+export type AgentType =
+  | "marketing"
+  | "support"
+  | "learning"
+  | "inventory"
+  | "financial"
+  | "order"
+  | "chro"
+  | "orchestrator";
 
-export type TaskStatus = 'pending' | 'in_progress' | 'completed' | 'failed' | 'approved' | 'rejected';
-export type Priority = 'low' | 'medium' | 'high' | 'urgent';
-export type CustomerSegment = 'new' | 'repeat' | 'vip' | 'at_risk' | 'inactive';
-export type LoyaltyTier = 'bronze' | 'silver' | 'gold' | 'platinum';
+export type TaskStatus =
+  "pending" | "in_progress" | "completed" | "failed" | "approved" | "rejected";
+export type Priority = "low" | "medium" | "high" | "urgent";
+export type CustomerSegment = "new" | "repeat" | "vip" | "at_risk" | "inactive";
+export type LoyaltyTier = "bronze" | "silver" | "gold" | "platinum";
 
 // 📊 Agent Core Interface
 export interface Agent {
@@ -24,7 +25,7 @@ export interface Agent {
   name: string;
   type: AgentType;
   enabled: boolean;
-  status: 'healthy' | 'warning' | 'error';
+  status: "healthy" | "warning" | "error";
   last_heartbeat: Date;
   functions: string[];
   config: any;
@@ -49,11 +50,11 @@ export interface PriceStrategy {
   original_price: number;
   sale_price: number;
   discount_percent: number;
-  scarcity_level: 'low' | 'medium' | 'high';
+  scarcity_level: "low" | "medium" | "high";
   social_proof_enabled: boolean;
   bundle_recommendation: string[];
   urgency_message: string;
-  ab_test_variant: 'A' | 'B';
+  ab_test_variant: "A" | "B";
 }
 
 export interface MarketingCampaign {
@@ -64,7 +65,7 @@ export interface MarketingCampaign {
   recommended_products: string[];
   expiry_days: number;
   created_at: Date;
-  status: 'draft' | 'sent' | 'opened' | 'clicked' | 'converted';
+  status: "draft" | "sent" | "opened" | "clicked" | "converted";
 }
 
 // 💬 Support Types
@@ -95,9 +96,9 @@ export interface CustomerProfile {
 
 export interface PersonalizationProfile {
   customer_id: string;
-  tone: 'formal' | 'casual' | 'friendly' | 'professional';
-  communication_channel: 'email' | 'sms' | 'telegram' | 'all';
-  response_time_preference: 'asap' | 'within_24h' | 'within_48h';
+  tone: "formal" | "casual" | "friendly" | "professional";
+  communication_channel: "email" | "sms" | "telegram" | "all";
+  response_time_preference: "asap" | "within_24h" | "within_48h";
   language: string;
   preferences: Record<string, any>;
 }
@@ -106,7 +107,7 @@ export interface PersonalizationProfile {
 export interface MLModel {
   id: string;
   name: string;
-  type: 'demand_forecast' | 'trend_detection' | 'churn_prediction' | 'recommendation';
+  type: "demand_forecast" | "trend_detection" | "churn_prediction" | "recommendation";
   accuracy: number;
   last_trained: Date;
   training_data_size: number;
@@ -118,7 +119,7 @@ export interface DemandForecast {
   predicted_units: number;
   confidence: number;
   seasonal_factor: number;
-  trend: 'up' | 'down' | 'stable';
+  trend: "up" | "down" | "stable";
 }
 
 export interface MarketTrend {
@@ -170,7 +171,7 @@ export interface Order {
   id: string;
   customer_id: string;
   total: number;
-  status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'returned';
+  status: "pending" | "processing" | "shipped" | "delivered" | "returned";
   items: OrderItem[];
   created_at: Date;
   delivered_at?: Date;
@@ -224,7 +225,7 @@ export interface AgentTask {
 export interface CEOApproval {
   id: string;
   task_id: string;
-  status: 'pending' | 'approved' | 'rejected' | 'modified';
+  status: "pending" | "approved" | "rejected" | "modified";
   requested_at: Date;
   responded_at?: Date;
   response_by?: string;
@@ -256,4 +257,3 @@ export interface PaginatedResponse<T> {
   page_size: number;
   total_pages: number;
 }
-

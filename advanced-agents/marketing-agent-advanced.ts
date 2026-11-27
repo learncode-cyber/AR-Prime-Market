@@ -1,4 +1,3 @@
-
 // ═══════════════════════════════════════════════════════════════════════════
 // 🎯 MARKETING AGENT - Advanced Implementation
 // ═══════════════════════════════════════════════════════════════════════════
@@ -7,7 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -88,13 +87,10 @@ export class MarketingAgent {
     const scarcityLevel = this.determineScarcityLevel(product.stock);
 
     // Step 6: সোশ্যাল প্রুফ সক্রিয় করুন
-    const socialProofEnabled =
-      product.reviews_rating >= 4.0 && product.reviews_count >= 50;
+    const socialProofEnabled = product.reviews_rating >= 4.0 && product.reviews_count >= 50;
 
     // Step 7: বান্ডেল সুপারিশ তৈরি করুন
-    const bundleRecommendation = await this.getComplementaryProducts(
-      product.category
-    );
+    const bundleRecommendation = await this.getComplementaryProducts(product.category);
 
     const config: SalesPsychologyConfig = {
       product_id: productId,
@@ -104,10 +100,7 @@ export class MarketingAgent {
       scarcity_level: scarcityLevel,
       social_proof_enabled: socialProofEnabled,
       bundle_recommendation: bundleRecommendation,
-      urgency_message: this.generateUrgencyMessage(
-        scarcityLevel,
-        salesVelocity
-      ),
+      urgency_message: this.generateUrgencyMessage(scarcityLevel, salesVelocity),
       ab_test_variant: Math.random() > 0.5 ? "A" : "B",
     };
 
@@ -135,17 +128,10 @@ export class MarketingAgent {
     const purchaseHistory = await this.analyzePurchaseHistory(customerId);
 
     // Step 4: সুপারিশ পণ্য তৈরি করুন
-    const recommendedProducts = await this.generateRecommendations(
-      purchaseHistory,
-      segment
-    );
+    const recommendedProducts = await this.generateRecommendations(purchaseHistory, segment);
 
     // Step 5: ব্যক্তিগতকৃত অফার তৈরি করুন
-    const personalized_offer = this.createPersonalizedOffer(
-      customer,
-      segment,
-      recommendedProducts
-    );
+    const personalized_offer = this.createPersonalizedOffer(customer, segment, recommendedProducts);
 
     // Step 6: ইমেল পাঠান
     await this.sendPersonalizedEmail(customer, personalized_offer);
@@ -165,8 +151,7 @@ export class MarketingAgent {
     // ভ্যারিয়েন্ট B: ছাড় সহ
     const variantB = {
       title: "Samsung A52 - ছিল $350, এখন $250!",
-      description:
-        "High-quality smartphone\n✅ 28% ছাড়\n✅ শুধু 3টি বাকি\n✅ বিনামূল্যে শিপিং",
+      description: "High-quality smartphone\n✅ 28% ছাড়\n✅ শুধু 3টি বাকি\n✅ বিনামূল্যে শিপিং",
       price: 250,
     };
 
@@ -174,9 +159,12 @@ export class MarketingAgent {
     await this.setupABTestTracking(productId, variantA, variantB);
 
     // 7 দিন চালান
-    setTimeout(() => {
-      this.analyzeABTestResults(productId);
-    }, 7 * 24 * 60 * 60 * 1000); // 7 দিন
+    setTimeout(
+      () => {
+        this.analyzeABTestResults(productId);
+      },
+      7 * 24 * 60 * 60 * 1000,
+    ); // 7 দিন
   }
 
   // 🎁 বান্ডেল অপ্টিমাইজেশন
@@ -184,10 +172,7 @@ export class MarketingAgent {
     console.log("🎁 Creating optimal product bundles...");
 
     // সব পণ্য সংগ্রহ করুন
-    const { data: products } = await this.db
-      .from("products")
-      .select("*")
-      .limit(100);
+    const { data: products } = await this.db.from("products").select("*").limit(100);
 
     for (const product of products) {
       // সম্পর্কিত পণ্য খুঁজুন
@@ -197,14 +182,8 @@ export class MarketingAgent {
       const bundle = {
         main_product_id: product.id,
         bundle_items: relatedProducts.slice(0, 3),
-        bundle_discount: this.calculateBundleDiscount(
-          product.price,
-          relatedProducts
-        ),
-        expected_aov_increase: this.estimateAOVIncrease(
-          product.price,
-          relatedProducts
-        ),
+        bundle_discount: this.calculateBundleDiscount(product.price, relatedProducts),
+        expected_aov_increase: this.estimateAOVIncrease(product.price, relatedProducts),
       };
 
       // সংরক্ষণ করুন
@@ -245,17 +224,13 @@ export class MarketingAgent {
     };
   }
 
-  private determineScarcityLevel(
-    stock: number
-  ): "low" | "medium" | "high" {
+  private determineScarcityLevel(stock: number): "low" | "medium" | "high" {
     if (stock <= 3) return "high";
     if (stock <= 10) return "medium";
     return "low";
   }
 
-  private async getComplementaryProducts(
-    category: string
-  ): Promise<string[]> {
+  private async getComplementaryProducts(category: string): Promise<string[]> {
     const { data: products } = await this.db
       .from("products")
       .select("id")
@@ -265,10 +240,7 @@ export class MarketingAgent {
     return products?.map((p: any) => p.id) || [];
   }
 
-  private generateUrgencyMessage(
-    scarcityLevel: string,
-    salesVelocity: number
-  ): string {
+  private generateUrgencyMessage(scarcityLevel: string, salesVelocity: number): string {
     if (scarcityLevel === "high") {
       return "⚠️ শুধু 3টি বাকি আছে!";
     } else if (salesVelocity > 10) {
@@ -278,9 +250,7 @@ export class MarketingAgent {
   }
 
   private async savePriceStrategy(config: any): Promise<void> {
-    await this.db
-      .from("marketing_strategies")
-      .upsert([config], { onConflict: "product_id" });
+    await this.db.from("marketing_strategies").upsert([config], { onConflict: "product_id" });
   }
 
   private async determineCustomerSegment(customer: any): Promise<string> {
@@ -306,14 +276,9 @@ export class MarketingAgent {
     return orders || [];
   }
 
-  private async generateRecommendations(
-    purchaseHistory: any[],
-    segment: string
-  ): Promise<any[]> {
+  private async generateRecommendations(purchaseHistory: any[], segment: string): Promise<any[]> {
     // মেশিন লার্নিং ভিত্তিক সুপারিশ
-    const categories = new Set(
-      purchaseHistory.map((order: any) => order.category)
-    );
+    const categories = new Set(purchaseHistory.map((order: any) => order.category));
     const { data: products } = await this.db
       .from("products")
       .select("*")
@@ -323,11 +288,7 @@ export class MarketingAgent {
     return products || [];
   }
 
-  private createPersonalizedOffer(
-    customer: any,
-    segment: string,
-    products: any[]
-  ): any {
+  private createPersonalizedOffer(customer: any, segment: string, products: any[]): any {
     const discounts: any = {
       new: 10,
       repeat: 5,
@@ -351,7 +312,7 @@ export class MarketingAgent {
   private async setupABTestTracking(
     productId: string,
     variantA: any,
-    variantB: any
+    variantB: any,
   ): Promise<void> {
     await this.db.from("ab_tests").insert({
       product_id: productId,
@@ -383,10 +344,7 @@ export class MarketingAgent {
   }
 
   private estimateAOVIncrease(mainPrice: number, related: any[]): number {
-    const relatedTotal = related.reduce(
-      (sum: number, p: any) => sum + p.price * 0.8,
-      0
-    );
+    const relatedTotal = related.reduce((sum: number, p: any) => sum + p.price * 0.8, 0);
     return Math.round((relatedTotal / mainPrice) * 100);
   }
 
@@ -397,4 +355,3 @@ export class MarketingAgent {
 
 // Export
 export const marketingAgent = new MarketingAgent();
-

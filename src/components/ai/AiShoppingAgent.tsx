@@ -218,10 +218,10 @@ export function AiShoppingAgent() {
     <>
       {/* Trigger + greeting bubble */}
       {!open && (
-        <div className="fixed bottom-6 right-6 z-[21] flex flex-col items-end gap-2">
+        <div className="fab fab-slot-1 z-[21] flex items-end gap-3">
           {showGreeting && (
             <div
-              className="relative max-w-[280px] animate-fade-in rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[13px] font-medium leading-snug text-slate-800 shadow-xl"
+              className="relative max-w-[min(280px,calc(100vw-9.5rem))] max-[339px]:hidden animate-fade-in rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[13px] font-medium leading-snug text-slate-800 shadow-xl"
               role="status"
             >
               <button
@@ -236,7 +236,7 @@ export function AiShoppingAgent() {
                 <X className="h-3.5 w-3.5" />
               </button>
               <span className="pr-2">{greetingText}</span>
-              <span className="absolute -bottom-1.5 right-8 h-3 w-3 rotate-45 border-b border-r border-slate-200 bg-white" />
+              <span className="absolute -right-1.5 bottom-[calc(var(--fab-size)/2-0.375rem)] h-3 w-3 rotate-45 border-r border-t border-slate-200 bg-white" />
             </div>
           )}
           <button
@@ -244,7 +244,7 @@ export function AiShoppingAgent() {
             onClick={() => setOpen(true)}
             aria-label="Open AI shopping assistant"
             className={cn(
-              "group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-primary/70 px-4 h-12 sm:h-14 text-primary-foreground shadow-2xl shadow-primary/30 ring-1 ring-primary/40 backdrop-blur transition-all hover:scale-[1.03] active:scale-[0.97]",
+              "group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-primary/70 px-5 fab-size text-primary-foreground shadow-2xl shadow-primary/30 ring-1 ring-primary/40 backdrop-blur transition-all hover:scale-[1.03] active:scale-[0.97]",
               showPing && "ring-2 ring-destructive/40",
             )}
           >

@@ -2,9 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/refund-policy")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/refund-policy" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/refund-policy" },
       { title: "Refund Policy — AR Prime Market" },
-      { name: "description", content: "Returns and refund policy for AR Prime Market." },
+      {
+        name: "description",
+        content:
+          "AR Prime Market refund and returns policy: eligibility, how to request a return or refund, and how refunds are processed.",
+      },
     ],
   }),
   component: RefundPolicyPage,

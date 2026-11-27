@@ -38,7 +38,9 @@ export function toEmbedUrl(url: string): string {
       const id = u.pathname.split("/").filter(Boolean).pop();
       return id ? `https://player.vimeo.com/video/${id}` : url;
     }
-  } catch {}
+  } catch {
+    /* best-effort: failure is intentionally non-fatal */
+  }
   return url;
 }
 
@@ -54,6 +56,8 @@ export function videoThumbnail(url: string): string | null {
       else id = u.searchParams.get("v") || "";
       if (id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     }
-  } catch {}
+  } catch {
+    /* best-effort: failure is intentionally non-fatal */
+  }
   return null;
 }

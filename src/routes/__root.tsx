@@ -22,10 +22,11 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { PWARegister } from "@/components/PWARegister";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { MarketingTrackers } from "@/components/MarketingTrackers";
+import { PageViewTracker } from "@/components/PageViewTracker";
 
 import { DynamicUIProvider } from "@/context/DynamicUIContext";
 import { AiShoppingAgent } from "@/components/ai/AiShoppingAgent";
-import { FakeOrderPopup } from "@/components/FakeOrderPopup";
+import { RecentOrdersNotice } from "@/components/RecentOrdersNotice";
 import { BrandSplash } from "@/components/BrandSplash";
 
 import { getSplashTimings, subscribeToNetworkChanges } from "@/lib/devicePerf";
@@ -233,11 +234,12 @@ function RootComponent() {
                       {!isAdmin && <FloatingWhatsApp />}
 
                       {!isAdmin && <AiShoppingAgent />}
-                      {!isAdmin && <FakeOrderPopup />}
+                      {!isAdmin && <RecentOrdersNotice />}
                       <CookieConsent />
                       <PWARegister />
                       {!isAdmin && <PWAInstallPrompt />}
                       <MarketingTrackers />
+                      <PageViewTracker />
                       {!isAdmin && <BrandSplash show={effectiveShow} />}
                     </div>
                   </DynamicUIProvider>

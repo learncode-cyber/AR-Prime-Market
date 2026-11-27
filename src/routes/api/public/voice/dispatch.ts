@@ -18,7 +18,9 @@ export const Route = createFileRoute("/api/public/voice/dispatch")({
             .eq("provider", "cron")
             .maybeSingle();
           dbSecret = data?.api_key ?? undefined;
-        } catch {}
+        } catch {
+          /* best-effort: failure is intentionally non-fatal */
+        }
         const provided =
           request.headers.get("x-cron-secret") ||
           request.headers.get("apikey") ||

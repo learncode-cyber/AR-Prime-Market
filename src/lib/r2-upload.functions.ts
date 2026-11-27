@@ -14,7 +14,7 @@ const InputSchema = z.object({
   filename: z.string().min(1).max(200),
   contentType: z
     .string()
-    .regex(/^[a-zA-Z0-9.+\-]+\/[a-zA-Z0-9.+\-]+$/)
+    .regex(/^[a-zA-Z0-9.+-]+\/[a-zA-Z0-9.+-]+$/)
     .max(100),
   prefix: z
     .string()

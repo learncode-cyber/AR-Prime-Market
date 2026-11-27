@@ -304,3 +304,49 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ---------------------------------------------------------------------------
+   Floating action buttons (bottom-right stack)
+   One source of truth for size, edge distance and spacing so the three buttons
+   (Ask AI, contact/avatar, scroll-to-top) are the same size, share one right edge,
+   keep an equal gap and never overlap. Used by AiShoppingAgent and FloatingWhatsApp.
+
+     slot 1 (bottom)  Ask AI pill (its greeting bubble opens to the LEFT, never upwards)
+     slot 2           contact / avatar button (its popup menu opens upwards)
+     slot 3           scroll to top
+   --------------------------------------------------------------------------- */
+:root {
+  --fab-size: 3rem; /* 48px: comfortable touch target on phones */
+  --fab-gap: 0.75rem; /* 12px between buttons */
+  --fab-edge: 1rem; /* distance from the right edge of the page */
+  --fab-bottom: 1rem; /* distance from the bottom edge */
+}
+@media (min-width: 640px) {
+  :root {
+    --fab-size: 3.5rem; /* 56px on larger screens */
+    --fab-edge: 1.5rem;
+    --fab-bottom: 1.5rem;
+  }
+}
+.fab {
+  position: fixed;
+  right: max(var(--fab-edge), env(safe-area-inset-right, 0px));
+}
+.fab-size {
+  height: var(--fab-size);
+}
+.fab-round {
+  height: var(--fab-size);
+  width: var(--fab-size);
+}
+.fab-slot-1 {
+  bottom: max(var(--fab-bottom), env(safe-area-inset-bottom, 0px));
+}
+.fab-slot-2 {
+  bottom: calc(max(var(--fab-bottom), env(safe-area-inset-bottom, 0px)) + var(--fab-size) + var(--fab-gap));
+}
+.fab-slot-3 {
+  bottom: calc(
+    max(var(--fab-bottom), env(safe-area-inset-bottom, 0px)) + 2 * (var(--fab-size) + var(--fab-gap))
+  );
+}

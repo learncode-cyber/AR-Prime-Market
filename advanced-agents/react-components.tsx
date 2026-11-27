@@ -2,7 +2,7 @@
 // React Components for AR Prime Market - Advanced
 // ═══════════════════════════════════════════════════════════════════════════
 
-import React from 'react';
+import React from "react";
 
 // 1️⃣ ProductCard with Price Psychology
 export function ProductCard({ product }: any) {
@@ -10,7 +10,7 @@ export function ProductCard({ product }: any) {
     <div className="product-card">
       <img src={product.image} alt={product.name} />
       <h3>{product.name}</h3>
-      
+
       {product.discount_percent && (
         <div className="price-section">
           <div className="original-price">
@@ -25,20 +25,15 @@ export function ProductCard({ product }: any) {
           </div>
         </div>
       )}
-      
+
       {product.reviews_rating && (
         <div className="rating">
-          {'⭐'.repeat(Math.round(product.reviews_rating))}
-          ({product.reviews_count} reviews)
+          {"⭐".repeat(Math.round(product.reviews_rating))}({product.reviews_count} reviews)
         </div>
       )}
-      
-      {product.stock <= 5 && (
-        <div className="scarcity-alert">
-          ⚠️ শুধু {product.stock}টি বাকি!
-        </div>
-      )}
-      
+
+      {product.stock <= 5 && <div className="scarcity-alert">⚠️ শুধু {product.stock}টি বাকি!</div>}
+
       <button className="add-to-cart">কার্টে যোগ করুন</button>
     </div>
   );
@@ -92,24 +87,44 @@ export function CustomerSegmentBanner({ customer }: any) {
 
 // 4️⃣ PaymentOptions
 export function PaymentOptions() {
-  const [selectedPayment, setSelectedPayment] = React.useState('card');
+  const [selectedPayment, setSelectedPayment] = React.useState("card");
 
   return (
     <div className="payment-options">
       <label>
-        <input type="radio" value="card" checked={selectedPayment === 'card'} onChange={(e) => setSelectedPayment(e.target.value)} />
+        <input
+          type="radio"
+          value="card"
+          checked={selectedPayment === "card"}
+          onChange={(e) => setSelectedPayment(e.target.value)}
+        />
         💳 ক্রেডিট কার্ড (30 সেকেন্ড)
       </label>
       <label>
-        <input type="radio" value="mobile" checked={selectedPayment === 'mobile'} onChange={(e) => setSelectedPayment(e.target.value)} />
+        <input
+          type="radio"
+          value="mobile"
+          checked={selectedPayment === "mobile"}
+          onChange={(e) => setSelectedPayment(e.target.value)}
+        />
         📱 bKash/Nagad (জনপ্রিয়) ✨
       </label>
       <label>
-        <input type="radio" value="cod" checked={selectedPayment === 'cod'} onChange={(e) => setSelectedPayment(e.target.value)} />
+        <input
+          type="radio"
+          value="cod"
+          checked={selectedPayment === "cod"}
+          onChange={(e) => setSelectedPayment(e.target.value)}
+        />
         🚚 ডেলিভারিতে পরিশোধ
       </label>
       <label>
-        <input type="radio" value="installment" checked={selectedPayment === 'installment'} onChange={(e) => setSelectedPayment(e.target.value)} />
+        <input
+          type="radio"
+          value="installment"
+          checked={selectedPayment === "installment"}
+          onChange={(e) => setSelectedPayment(e.target.value)}
+        />
         📊 3 মাসে কিস্তি
       </label>
     </div>
@@ -119,17 +134,17 @@ export function PaymentOptions() {
 // 5️⃣ SupportChat
 export function SupportChat() {
   const [messages, setMessages] = React.useState([]);
-  const [input, setInput] = React.useState('');
+  const [input, setInput] = React.useState("");
 
   const handleSend = async () => {
     // এজেন্ট API কল করুন
-    const response = await fetch('/api/support', {
-      method: 'POST',
+    const response = await fetch("/api/support", {
+      method: "POST",
       body: JSON.stringify({ message: input }),
     });
     const data = await response.json();
     setMessages([...messages, { user: input, agent: data.response }]);
-    setInput('');
+    setInput("");
   };
 
   return (
@@ -142,7 +157,11 @@ export function SupportChat() {
           </div>
         ))}
       </div>
-      <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="আপনার প্রশ্ন লিখুন..." />
+      <input
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        placeholder="আপনার প্রশ্ন লিখুন..."
+      />
       <button onClick={handleSend}>পাঠান</button>
     </div>
   );
@@ -151,4 +170,3 @@ export function SupportChat() {
 async function fetchRecommendations(productId: string) {
   // এজেন্ট API থেকে সুপারিশ পান
 }
-

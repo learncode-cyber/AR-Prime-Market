@@ -142,11 +142,15 @@ function FakeOrdersPage() {
     <div className="space-y-6 max-w-3xl">
       <div>
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <Megaphone className="h-6 w-6" /> Fake Order Notifications
+          <Megaphone className="h-6 w-6" /> Recent Order Notifications
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Drive social proof by showing realistic "someone just purchased" toasts on the storefront.
-          Popups never render inside the admin area.
+          Shows visitors real, recent purchases (product and how long ago) — never invented ones.
+          Notices are built only from genuine orders of the last 24 hours (cancelled, refunded or
+          failed-payment orders are excluded) and appear only when there are at least 3 such orders.
+          No customer name, district or other personal data is shown. The &quot;names&quot; and
+          &quot;districts&quot; lists below are no longer used (kept only so old settings are not
+          lost). Popups never render inside the admin area.
         </p>
       </div>
 

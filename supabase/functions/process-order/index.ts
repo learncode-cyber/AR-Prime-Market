@@ -3,6 +3,8 @@
 // Routes orders to SteadFast (BD) or CJ Dropshipping (international)
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { dispatchDecision, codAmountBdt } from "../_shared/dispatch-gate.ts";
+import { orderTotalInBdt } from "../_shared/fx-bdt.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -53,6 +55,15 @@ function joinAddress(parts: (string | null | undefined)[]): string {
 async function dispatchSteadfast(order: any) {
   const creds = await getCredentials("steadfast");
   const phone = formatBdPhone(order.customer_phone || "");
+  if (
+    codAmountBdt(order, 1) === 1 &&
+    (await orderTotalInBdt(supabase, order.total_amount, order.currency)) === null
+  ) {
+    // COD order but no usable BDT rate: refuse rather than send a wrong cash-collection amount.
+    const msg = "SteadFast not dispatched: cannot convert order total to BDT (fx rate missing)";
+    await supabase.from("orders").update({ admin_note: msg }).eq("id", order.id);
+    return { success: false, error: msg };
+  }
   const address = joinAddress([
     order.shipping_line1,
     order.shipping_line2,
@@ -65,7 +76,11 @@ async function dispatchSteadfast(order: any) {
     recipient_name: order.customer_name,
     recipient_phone: phone,
     recipient_address: address,
-    cod_amount: Math.round(Number(order.total_amount) || 0),
+    // total_amount is stored in USD; the courier collects BDT, and only for unpaid COD.
+    cod_amount: codAmountBdt(
+      order,
+      await orderTotalInBdt(supabase, order.total_amount, order.currency),
+    ),
     note: order.customer_note || "",
   };
 
@@ -231,6 +246,16 @@ Deno.serve(async (req) => {
     }
     if (!isAdmin && !order.user_id) {
       return json({ success: false, error: "Forbidden" }, 403);
+    }
+
+    // Payment gate: this function runs right after the order row is created, before any
+    // online payment. Only dispatch when the order is paid, or is a Bangladesh COD order.
+    // Admins may push manually (e.g. bank transfer confirmed outside the system).
+    if (!isAdmin) {
+      const gate = dispatchDecision(order);
+      if (!gate.allow) {
+        return json({ success: true, channel: "awaiting_payment", status: gate.reason });
+      }
     }
 
     // Idempotency: don't re-dispatch already processing/fulfilled orders

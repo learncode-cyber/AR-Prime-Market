@@ -19,6 +19,7 @@ import compression from "compression";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import { securityHeadersMiddleware } from "./scripts/security-headers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -42,6 +43,7 @@ const HOST = process.env.HOST || "0.0.0.0";
 const app = express();
 
 app.disable("x-powered-by");
+app.use(securityHeadersMiddleware);
 app.use(compression());
 
 // Long-cache hashed assets, no-cache for HTML.

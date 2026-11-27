@@ -1,12 +1,12 @@
 /**
  * ARQ Master OS - Apply Flow Core Implementation
  * Stages 1-2: Intake & Context Loading
- * 
+ *
  * This module handles the complete workflow from directive intake
  * through context loading and authorization.
  */
 
-import { createClient, SupabaseClient } from 'jsfetch';
+import { createClient, SupabaseClient } from "jsfetch";
 import {
   Directive,
   ClassifiedDirective,
@@ -25,7 +25,7 @@ import {
   TASK_TYPE_TO_ENTITY,
   TIMEOUTS,
   RATE_LIMITS,
-} from './apply-flow-types.ts';
+} from "./apply-flow-types.ts";
 
 // ============================================================================
 // STAGE 1: INTAKE & VALIDATION
@@ -38,72 +38,73 @@ import {
 export async function validateDirectiveSource(
   directive: Directive,
   client: SupabaseClient,
-  ceoUserId?: string
+  ceoUserId?: string,
 ): Promise<AuthorizationResult> {
   const { source, user_id } = directive;
 
   switch (source) {
-    case 'ceo':
+    case "ceo":
       // CEO directives always authorized
       return {
         authorized: true,
-        role: 'ceo',
-        scope: ['*'], // Full access
+        role: "ceo",
+        scope: ["*"], // Full access
       };
 
-    case 'agent':
+    case "agent": {
       // Agent directives require valid agent role
       if (!user_id) {
         return {
           authorized: false,
-          reason: 'Agent directive missing user_id',
+          reason: "Agent directive missing user_id",
         };
       }
       // Check if user has agent role
-      const { data: agentRole } = await client.rpc('has_role', {
+      const { data: agentRole } = await client.rpc("has_role", {
         user_id: user_id,
-        role: 'agent',
+        role: "agent",
       });
       if (!agentRole) {
         return {
           authorized: false,
-          reason: 'User does not have agent role',
+          reason: "User does not have agent role",
         };
       }
       return {
         authorized: true,
-        role: 'agent',
-        scope: ['read', 'write'], // Limited access
+        role: "agent",
+        scope: ["read", "write"], // Limited access
       };
+    }
 
-    case 'cron':
+    case "cron":
       // Cron jobs use internal scheduling token
       return {
         authorized: true,
-        role: 'cron',
-        scope: ['whitelisted_only'],
+        role: "cron",
+        scope: ["whitelisted_only"],
       };
 
-    case 'webhook':
+    case "webhook":
       // Webhooks verified by signature
       return {
         authorized: true,
-        role: 'webhook',
-        scope: ['specific_actions'],
+        role: "webhook",
+        scope: ["specific_actions"],
       };
 
-    case 'api':
+    case "api":
       // API calls must have valid auth token
       if (!user_id) {
         return {
           authorized: false,
-          reason: 'API directive missing authentication',
+          reason: "API directive missing authentication",
         };
       }
       return {
         authorized: true,
-        role: 'api_user',
-        scope: ['public_only'],
+        role: "api_user",
+        scope: ["public_only"],
       };
 
     default:
@@ -118,45 +119,43 @@ export async function validateDirectiveSource(
  * Classify directive into structured task format
  * Parses human-readable directive into intent, entity, action, params
  */
-export async function classifyDirective(
-  directive: Directive
-): Promise<ClassifiedDirective | null> {
+export async function classifyDirective(directive: Directive): Promise<ClassifiedDirective | null> {
   const { directive: text } = directive;
 
   // Intent classification patterns
   const patterns: [RegExp, TaskType, string, string][] = [
     // Coupon operations
-    [/create.*coupon.*?(\w+).*?\$?([\d.]+)/i, 'coupon_create', 'coupons', 'create'],
-    [/update.*coupon.*?(\w+)/i, 'coupon_update', 'coupons', 'update'],
-    [/delete.*coupon.*?(\w+)/i, 'coupon_delete', 'coupons', 'delete'],
+    [/create.*coupon.*?(\w+).*?\$?([\d.]+)/i, "coupon_create", "coupons", "create"],
+    [/update.*coupon.*?(\w+)/i, "coupon_update", "coupons", "update"],
+    [/delete.*coupon.*?(\w+)/i, "coupon_delete", "coupons", "delete"],
 
     // Order operations
-    [/mark.*shipped.*order.*?(\w+)/i, 'order_mark_shipped', 'orders', 'execute'],
-    [/process.*order.*?(\w+)/i, 'order_process', 'orders', 'execute'],
+    [/mark.*shipped.*order.*?(\w+)/i, "order_mark_shipped", "orders", "execute"],
+    [/process.*order.*?(\w+)/i, "order_process", "orders", "execute"],
 
     // Notifications
-    [/send.*email.*notif/i, 'email_notify', 'notifications', 'execute'],
+    [/send.*email.*notif/i, "email_notify", "notifications", "execute"],
 
     // Reporting
-    [/generate.*report/i, 'generate_report', 'reports', 'report'],
+    [/generate.*report/i, "generate_report", "reports", "report"],
 
     // Research
-    [/research.*trend/i, 'research_trend', 'research', 'report'],
+    [/research.*trend/i, "research_trend", "research", "report"],
 
     // Price changes
-    [/change.*price.*product/i, 'price_change', 'products', 'update'],
+    [/change.*price.*product/i, "price_change", "products", "update"],
 
     // Supplier
-    [/switch.*supplier/i, 'supplier_switch', 'suppliers', 'update'],
+    [/switch.*supplier/i, "supplier_switch", "suppliers", "update"],
 
     // Deployment
-    [/deploy.*code/i, 'deploy_code', 'deployments', 'execute'],
+    [/deploy.*code/i, "deploy_code", "deployments", "execute"],
 
     // Exports
-    [/export.*data/i, 'export_data', 'exports', 'execute'],
+    [/export.*data/i, "export_data", "exports", "execute"],
 
     // Payments
-    [/cancel.*payment/i, 'cancel_payment', 'payments', 'update'],
+    [/cancel.*payment/i, "cancel_payment", "payments", "update"],
   ];
 
   // Try to match directive text
@@ -172,7 +171,7 @@ export async function classifyDirective(
         ...directive,
         task_type: taskType as TaskType,
         entity,
-        action: action as 'create' | 'read' | 'update' | 'delete' | 'execute' | 'report',
+        action: action as "create" | "read" | "update" | "delete" | "execute" | "report",
         params,
       };
     }
@@ -181,9 +180,9 @@ export async function classifyDirective(
   // If no pattern matched, mark as custom
   return {
     ...directive,
-    task_type: 'custom_action',
-    entity: 'custom',
-    action: 'execute',
+    task_type: "custom_action",
+    entity: "custom",
+    action: "execute",
     params: { raw_directive: text },
   };
 }
@@ -193,25 +192,18 @@ export async function classifyDirective(
  */
 export async function createTaskRecord(
   classified: ClassifiedDirective,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<AgentTask | null> {
-  const {
-    task_type,
-    params,
-    source,
-    priority = 3,
-    user_id,
-    request_id,
-  } = classified;
+  const { task_type, params, source, priority = 3, user_id, request_id } = classified;
 
   const { data, error } = await client
-    .from('agent_tasks')
+    .from("agent_tasks")
     .insert({
-      status: 'pending' as TaskStatus,
+      status: "pending" as TaskStatus,
       priority,
       task_type,
       input_data: params,
-      assigned_agent: 'CHRO',
+      assigned_agent: "CHRO",
       source,
       user_id,
       request_id,
@@ -223,7 +215,7 @@ export async function createTaskRecord(
     .single();
 
   if (error) {
-    console.error('[apply-flow] Failed to create task record:', error);
+    console.error("[apply-flow] Failed to create task record:", error);
     return null;
   }
 
@@ -240,50 +232,44 @@ export async function createTaskRecord(
  */
 export async function loadAgentContext(
   agentId: string,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<AgentContext | null> {
   try {
     // Load operational & learning memory (parallel queries)
     const [operationalResp, learningResp, decisionsResp, configResp] = await Promise.all([
       client
-        .from('agent_memory')
-        .select('content')
-        .eq('agent_id', agentId)
-        .eq('context_type', 'operational')
-        .order('created_at', { ascending: false })
+        .from("agent_memory")
+        .select("content")
+        .eq("agent_id", agentId)
+        .eq("context_type", "operational")
+        .order("created_at", { ascending: false })
         .limit(1),
 
       client
-        .from('agent_memory')
-        .select('content')
-        .eq('agent_id', agentId)
-        .eq('context_type', 'learning')
-        .gte('created_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()) // Last 30 days
-        .order('created_at', { ascending: false })
+        .from("agent_memory")
+        .select("content")
+        .eq("agent_id", agentId)
+        .eq("context_type", "learning")
+        .gte("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()) // Last 30 days
+        .order("created_at", { ascending: false })
         .limit(5),
 
       client
-        .from('agent_decisions')
-        .select('*')
-        .eq('agent_id', agentId)
-        .order('created_at', { ascending: false })
+        .from("agent_decisions")
+        .select("*")
+        .eq("agent_id", agentId)
+        .order("created_at", { ascending: false })
         .limit(20),
 
-      client
-        .from('agent_config')
-        .select('settings')
-        .eq('agent_type', agentId)
-        .single(),
+      client.from("agent_config").select("settings").eq("agent_type", agentId).single(),
     ]);
 
     // Merge operational memory
     const operational_memory = operationalResp.data?.[0]?.content || {};
 
     // Merge learning memory
-    const learning_memory = learningResp.data?.reduce(
-      (acc, row) => ({ ...acc, ...row.content }),
-      {}
-    ) || {};
+    const learning_memory =
+      learningResp.data?.reduce((acc, row) => ({ ...acc, ...row.content }), {}) || {};
 
     // Process decisions
     const recent_decisions = decisionsResp.data || [];
@@ -299,7 +285,7 @@ export async function loadAgentContext(
       config,
     };
   } catch (error) {
-    console.error('[apply-flow] Failed to load agent context:', error);
+    console.error("[apply-flow] Failed to load agent context:", error);
     return null;
   }
 }
@@ -309,13 +295,13 @@ export async function loadAgentContext(
  */
 export function enrichTaskWithContext(
   task: AgentTask,
-  context: AgentContext | null
+  context: AgentContext | null,
 ): Record<string, unknown> {
   if (!context) {
     return {
       task,
       context: null,
-      enrichment_status: 'no_context_available',
+      enrichment_status: "no_context_available",
     };
   }
 
@@ -328,37 +314,32 @@ export function enrichTaskWithContext(
       agent_id: context.agent_id,
       relevant_memory: relevantMemory,
       recent_decisions: context.recent_decisions.slice(0, 5),
-      has_prior_approvals: context.recent_decisions.some(
-        (d) => d.decision_type === 'approve'
-      ),
-      has_prior_denials: context.recent_decisions.some((d) => d.decision_type === 'deny'),
+      has_prior_approvals: context.recent_decisions.some((d) => d.decision_type === "approve"),
+      has_prior_denials: context.recent_decisions.some((d) => d.decision_type === "deny"),
     },
-    enrichment_status: 'complete',
+    enrichment_status: "complete",
   };
 }
 
 /**
  * Filter memory relevant to task type
  */
-function filterRelevantMemory(
-  taskType: TaskType,
-  context: AgentContext
-): Record<string, unknown> {
+function filterRelevantMemory(taskType: TaskType, context: AgentContext): Record<string, unknown> {
   const memory: Record<string, unknown> = {};
 
-  if (taskType.startsWith('coupon_')) {
-    memory.coupon_decision_count = (context.recent_decisions || []).filter(
-      (d) => d.task_id.includes('coupon')
+  if (taskType.startsWith("coupon_")) {
+    memory.coupon_decision_count = (context.recent_decisions || []).filter((d) =>
+      d.task_id.includes("coupon"),
     ).length;
     memory.avg_coupon_discount = context.learning_memory?.avg_coupon_discount;
   }
 
-  if (taskType.startsWith('order_')) {
+  if (taskType.startsWith("order_")) {
     memory.recent_order_volume = context.operational_memory?.recent_order_count;
     memory.avg_order_value = context.operational_memory?.avg_order_value;
   }
 
-  if (taskType.startsWith('price_')) {
+  if (taskType.startsWith("price_")) {
     memory.current_pricing_strategy = context.operational_memory?.pricing_strategy;
     memory.recent_price_changes = context.learning_memory?.price_changes;
   }
@@ -373,29 +354,25 @@ function filterRelevantMemory(
 /**
  * Check if task type is allowed for agent role & scope
  */
-export function checkTaskPermission(
-  taskType: TaskType,
-  role: string,
-  scope: string[]
-): boolean {
+export function checkTaskPermission(taskType: TaskType, role: string, scope: string[]): boolean {
   // CEO has full access
-  if (role === 'ceo') {
+  if (role === "ceo") {
     return true;
   }
 
   // Cron/Agents can only auto-execute whitelisted tasks
-  if (role === 'cron' || role === 'agent') {
+  if (role === "cron" || role === "agent") {
     return WHITELISTED_AUTO_EXECUTE.includes(taskType);
   }
 
   // API users have limited access
-  if (role === 'api_user') {
+  if (role === "api_user") {
     return WHITELISTED_AUTO_EXECUTE.includes(taskType) && !SENSITIVE_TASKS.includes(taskType);
   }
 
   // Webhook users - very restricted
-  if (role === 'webhook') {
-    return ['email_notify', 'order_mark_shipped'].includes(taskType);
+  if (role === "webhook") {
+    return ["email_notify", "order_mark_shipped"].includes(taskType);
   }
 
   return false;
@@ -411,7 +388,7 @@ export function checkTaskPermission(
 export function makeApplyDecision(
   task: AgentTask,
   enrichedContext: Record<string, unknown>,
-  authResult: AuthorizationResult
+  authResult: AuthorizationResult,
 ): ApplyDecision {
   const { task_type } = task;
   const { authorized, role } = authResult;
@@ -419,29 +396,29 @@ export function makeApplyDecision(
   // Not authorized - automatic deny
   if (!authorized) {
     return {
-      decision: 'deny',
-      reason: 'Unauthorized source',
+      decision: "deny",
+      reason: "Unauthorized source",
       task_id: task.id,
       proceed: false,
     };
   }
 
   // CEO can auto-approve everything
-  if (role === 'ceo') {
+  if (role === "ceo") {
     const auto_executable = WHITELISTED_AUTO_EXECUTE.includes(task_type);
     if (SENSITIVE_TASKS.includes(task_type)) {
       return {
-        decision: 'approve',
-        reason: 'CEO directive - sensitive task requires explicit approval',
+        decision: "approve",
+        reason: "CEO directive - sensitive task requires explicit approval",
         task_id: task.id,
         proceed: false,
         requires_approval: true,
-        escalation_target: 'ceo_ui',
+        escalation_target: "ceo_ui",
       };
     }
     return {
-      decision: 'approve',
-      reason: 'CEO directive - auto-executable',
+      decision: "approve",
+      reason: "CEO directive - auto-executable",
       task_id: task.id,
       proceed: auto_executable,
       auto_executable,
@@ -451,19 +428,19 @@ export function makeApplyDecision(
   // Non-CEO: only whitelisted tasks
   if (!WHITELISTED_AUTO_EXECUTE.includes(task_type)) {
     return {
-      decision: 'escalate',
+      decision: "escalate",
       reason: `${task_type} requires CEO approval`,
       task_id: task.id,
       proceed: false,
       requires_approval: true,
-      escalation_target: 'ceo_telegram',
+      escalation_target: "ceo_telegram",
     };
   }
 
   // Whitelisted task - approve for auto-execution
   return {
-    decision: 'approve',
-    reason: 'Task is whitelisted for auto-execution',
+    decision: "approve",
+    reason: "Task is whitelisted for auto-execution",
     task_id: task.id,
     proceed: true,
     auto_executable: true,
@@ -481,7 +458,7 @@ export function makeApplyDecision(
 export async function intakeDirective(
   directive: Directive,
   client: SupabaseClient,
-  ceoUserId?: string
+  ceoUserId?: string,
 ): Promise<{
   task: AgentTask | null;
   enriched: Record<string, unknown> | null;
@@ -495,7 +472,7 @@ export async function intakeDirective(
       return {
         task: null,
         enriched: null,
-        error: authResult.reason || 'Unauthorized',
+        error: authResult.reason || "Unauthorized",
       };
     }
 
@@ -505,7 +482,7 @@ export async function intakeDirective(
       return {
         task: null,
         enriched: null,
-        error: 'Failed to classify directive',
+        error: "Failed to classify directive",
       };
     }
 
@@ -524,12 +501,12 @@ export async function intakeDirective(
       return {
         task: null,
         enriched: null,
-        error: 'Failed to create task record',
+        error: "Failed to create task record",
       };
     }
 
     // Stage 2: Load context
-    const context = await loadAgentContext('CHRO', client);
+    const context = await loadAgentContext("CHRO", client);
 
     // Stage 2: Enrich task with context
     const enriched = enrichTaskWithContext(task, context);
@@ -543,7 +520,7 @@ export async function intakeDirective(
       decision,
     };
   } catch (error) {
-    console.error('[apply-flow] Intake failed:', error);
+    console.error("[apply-flow] Intake failed:", error);
     return {
       task: null,
       enriched: null,
@@ -564,34 +541,31 @@ export async function updateTaskStatus(
   status: TaskStatus,
   client: SupabaseClient,
   resultData?: Record<string, unknown>,
-  errorMessage?: string
+  errorMessage?: string,
 ): Promise<boolean> {
   const updates: Record<string, unknown> = {
     status,
     updated_at: new Date().toISOString(),
   };
 
-  if (status === 'executing') {
+  if (status === "executing") {
     updates.started_at = new Date().toISOString();
   }
 
-  if (status === 'completed') {
+  if (status === "completed") {
     updates.completed_at = new Date().toISOString();
     if (resultData) updates.result_data = resultData;
   }
 
-  if (status === 'failed') {
+  if (status === "failed") {
     updates.completed_at = new Date().toISOString();
     if (errorMessage) updates.error_message = errorMessage;
   }
 
-  const { error } = await client
-    .from('agent_tasks')
-    .update(updates)
-    .eq('id', taskId);
+  const { error } = await client.from("agent_tasks").update(updates).eq("id", taskId);
 
   if (error) {
-    console.error('[apply-flow] Failed to update task status:', error);
+    console.error("[apply-flow] Failed to update task status:", error);
     return false;
   }
 
@@ -608,9 +582,9 @@ export async function updateTaskStatus(
 export async function recordDecision(
   taskId: string,
   decision: ApplyDecision,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<boolean> {
-  const { error } = await client.from('agent_decisions').insert({
+  const { error } = await client.from("agent_decisions").insert({
     task_id: taskId,
     decision_type: decision.decision,
     reasoning: decision.reason,
@@ -622,7 +596,7 @@ export async function recordDecision(
   });
 
   if (error) {
-    console.error('[apply-flow] Failed to record decision:', error);
+    console.error("[apply-flow] Failed to record decision:", error);
     return false;
   }
 

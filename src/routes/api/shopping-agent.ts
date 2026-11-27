@@ -1,5 +1,7 @@
 import "@tanstack/react-start";
 import { createFileRoute } from "@tanstack/react-router";
+import { defaultRateLimiter, clientKeyFromRequest } from "@/lib/gateway";
+import { sanitizeUiMessages } from "@/lib/ui-message-guard";
 import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage } from "ai";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
@@ -38,6 +40,20 @@ export const Route = createFileRoute("/api/shopping-agent")({
   server: {
     handlers: {
       POST: async ({ request }: { request: Request }) => {
+        // Public, unauthenticated, LLM-backed endpoint: limit per client (per server process).
+        const rl = defaultRateLimiter.check(
+          clientKeyFromRequest(request, "shopping-agent"),
+          20,
+          60_000,
+        );
+        if (!rl.allowed) {
+          return new Response("Too many requests. Please wait a moment and try again.", {
+            status: 429,
+            headers: {
+              "Retry-After": String(Math.max(1, Math.ceil((rl.resetAt - Date.now()) / 1000))),
+            },
+          });
+        }
         const SUPABASE_URL = process.env.SUPABASE_URL!;
         const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY!;
         if (!(await isGeminiConfigured("shopping")))
@@ -50,6 +66,10 @@ export const Route = createFileRoute("/api/shopping-agent")({
           return new Response("Bad request", { status: 400 });
         }
         if (!Array.isArray(body.messages)) return new Response("Bad request", { status: 400 });
+        // The conversation comes from the browser: keep only bounded user/assistant text
+        // (no client `system` turns, no forged tool results).
+        const cleanMessages = sanitizeUiMessages(body.messages);
+        if (!cleanMessages) return new Response("Bad request", { status: 400 });
 
         const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
           auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
@@ -86,7 +106,10 @@ export const Route = createFileRoute("/api/shopping-agent")({
               if (typeof min_price === "number") q = q.gte("price", min_price);
               if (typeof max_price === "number") q = q.lte("price", max_price);
               const { data, error } = await q;
-              if (error) return { products: [], error: error.message };
+              if (error) {
+                console.error("[shopping-agent search_products]", error.message);
+                return { products: [], error: "search_unavailable" };
+              }
               return {
                 products: (data ?? []).map((p) => ({
                   title: p.title,
@@ -158,10 +181,13 @@ export const Route = createFileRoute("/api/shopping-agent")({
         // Sanitize client-supplied context to prevent prompt injection.
         const sanitize = (s: unknown, max: number): string => {
           if (typeof s !== "string") return "";
-          return s
-            .replace(/[\r\n\t\u0000-\u001F\u007F]+/g, " ")
-            .slice(0, max)
-            .trim();
+          return (
+            s
+              // eslint-disable-next-line no-control-regex -- intentionally strips control chars from untrusted input
+              .replace(/[\r\n\t\u0000-\u001F\u007F]+/g, " ")
+              .slice(0, max)
+              .trim()
+          );
         };
         const PATH_RE = /^\/[a-zA-Z0-9/_\-.]{0,200}$/;
         const SLUG_RE = /^[a-zA-Z0-9_-]{1,120}$/;
@@ -211,8 +237,9 @@ export const Route = createFileRoute("/api/shopping-agent")({
             model,
             system: systemPrompt,
             tools,
-            stopWhen: stepCountIs(50),
-            messages: await convertToModelMessages(uiMessages),
+            // A shopping answer needs a few tool steps at most; 50 would let one request run up to 50 LLM calls.
+            stopWhen: stepCountIs(6),
+            messages: await convertToModelMessages(cleanMessages),
           });
           return result.toUIMessageStreamResponse({ originalMessages: uiMessages });
         } catch (e) {

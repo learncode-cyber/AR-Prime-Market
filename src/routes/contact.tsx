@@ -5,9 +5,15 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/contact" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/contact" },
       { title: "Contact Us — AR Prime Market" },
-      { name: "description", content: "Get in touch with AR Prime Market support team." },
+      {
+        name: "description",
+        content:
+          "Contact AR Prime Market, an AR Qudrix company. Get help with orders, shipping, returns and general questions from our support team.",
+      },
       { property: "og:title", content: "Contact Us — AR Prime Market" },
       { property: "og:description", content: "Get in touch with AR Prime Market." },
     ],

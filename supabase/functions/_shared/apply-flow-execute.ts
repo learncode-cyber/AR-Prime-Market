@@ -1,12 +1,12 @@
 /**
  * ARQ Master OS - Apply Flow Execution Engine
  * Stages 3-4: Pre-Execution Validation + Task Execution
- * 
+ *
  * Handles business logic validation, conflict detection,
  * and actual task execution with retry logic.
  */
 
-import { SupabaseClient } from 'jsfetch';
+import { SupabaseClient } from "jsfetch";
 import {
   AgentTask,
   ValidationResult,
@@ -16,8 +16,8 @@ import {
   TaskType,
   RATE_LIMITS,
   TIMEOUTS,
-} from './apply-flow-types.ts';
-import { updateTaskStatus, recordDecision } from './apply-flow-core.ts';
+} from "./apply-flow-types.ts";
+import { updateTaskStatus, recordDecision } from "./apply-flow-core.ts";
 
 // ============================================================================
 // STAGE 3: PRE-EXECUTION VALIDATION
@@ -29,7 +29,7 @@ import { updateTaskStatus, recordDecision } from './apply-flow-core.ts';
  */
 export async function validateTaskPreExecution(
   task: AgentTask,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<ValidationResult> {
   const errors: ValidationError[] = [];
   const warnings: ValidationError[] = [];
@@ -37,25 +37,25 @@ export async function validateTaskPreExecution(
 
   // Dispatch to task-specific validator
   switch (task.task_type) {
-    case 'coupon_create':
-    case 'coupon_update':
+    case "coupon_create":
+    case "coupon_update":
       validateCoupon(task, errors, warnings, autoFixed);
       break;
 
-    case 'order_mark_shipped':
-    case 'order_process':
+    case "order_mark_shipped":
+    case "order_process":
       await validateOrder(task, client, errors, warnings);
       break;
 
-    case 'price_change':
+    case "price_change":
       await validatePriceChange(task, client, errors, warnings);
       break;
 
-    case 'export_data':
+    case "export_data":
       validateDataExport(task, errors, warnings);
       break;
 
-    case 'email_notify':
+    case "email_notify":
       validateEmailNotification(task, errors, warnings);
       break;
 
@@ -83,44 +83,44 @@ function validateCoupon(
   task: AgentTask,
   errors: ValidationError[],
   warnings: ValidationError[],
-  autoFixed: Record<string, unknown>
+  autoFixed: Record<string, unknown>,
 ) {
   const {
     input_data: { code, discount_value, discount_currency, min_order_amount },
   } = task;
 
   // Required fields
-  if (!code || typeof code !== 'string') {
+  if (!code || typeof code !== "string") {
     errors.push({
-      field: 'code',
-      message: 'Coupon code required (string)',
-      severity: 'error',
+      field: "code",
+      message: "Coupon code required (string)",
+      severity: "error",
     });
   }
 
-  if (!discount_value || typeof discount_value !== 'number') {
+  if (!discount_value || typeof discount_value !== "number") {
     errors.push({
-      field: 'discount_value',
-      message: 'Discount value required (number)',
-      severity: 'error',
+      field: "discount_value",
+      message: "Discount value required (number)",
+      severity: "error",
     });
   }
 
   if (!discount_currency) {
     errors.push({
-      field: 'discount_currency',
-      message: 'Discount currency required for fixed-amount coupons',
-      severity: 'error',
+      field: "discount_currency",
+      message: "Discount currency required for fixed-amount coupons",
+      severity: "error",
     });
   }
 
   // Discount value validation
-  if (typeof discount_value === 'number') {
+  if (typeof discount_value === "number") {
     if (discount_value < 0) {
       errors.push({
-        field: 'discount_value',
-        message: 'Discount cannot be negative',
-        severity: 'error',
+        field: "discount_value",
+        message: "Discount cannot be negative",
+        severity: "error",
         auto_fixable: true,
       });
       autoFixed.discount_value = Math.abs(discount_value);
@@ -128,56 +128,56 @@ function validateCoupon(
 
     if (discount_value > 50) {
       warnings.push({
-        field: 'discount_value',
-        message: 'Discount exceeds 50% - verify intentional',
-        severity: 'warning',
+        field: "discount_value",
+        message: "Discount exceeds 50% - verify intentional",
+        severity: "warning",
       });
     }
   }
 
   // Currency validation
-  const validCurrencies = ['USD', 'BDT', 'GBP', 'EUR', 'CAD', 'AUD', 'AED'];
+  const validCurrencies = ["USD", "BDT", "GBP", "EUR", "CAD", "AUD", "AED"];
   if (discount_currency && !validCurrencies.includes(String(discount_currency).toUpperCase())) {
     errors.push({
-      field: 'discount_currency',
-      message: `Invalid currency. Must be one of: ${validCurrencies.join(', ')}`,
-      severity: 'error',
+      field: "discount_currency",
+      message: `Invalid currency. Must be one of: ${validCurrencies.join(", ")}`,
+      severity: "error",
     });
   }
 
   // Min order validation
-  if (min_order_amount && typeof min_order_amount === 'number') {
+  if (min_order_amount && typeof min_order_amount === "number") {
     if (min_order_amount < 5) {
       warnings.push({
-        field: 'min_order_amount',
-        message: 'Min order < $5 may be too low',
-        severity: 'warning',
+        field: "min_order_amount",
+        message: "Min order < $5 may be too low",
+        severity: "warning",
       });
     }
 
     if (min_order_amount < 0) {
       errors.push({
-        field: 'min_order_amount',
-        message: 'Min order cannot be negative',
-        severity: 'error',
+        field: "min_order_amount",
+        message: "Min order cannot be negative",
+        severity: "error",
       });
     }
   }
 
   // Code format validation
-  if (code && typeof code === 'string') {
+  if (code && typeof code === "string") {
     if (code.length < 2 || code.length > 50) {
       errors.push({
-        field: 'code',
-        message: 'Code must be 2-50 characters',
-        severity: 'error',
+        field: "code",
+        message: "Code must be 2-50 characters",
+        severity: "error",
       });
     }
     if (!/^[A-Z0-9_-]+$/i.test(code)) {
       errors.push({
-        field: 'code',
-        message: 'Code must contain only alphanumeric, dash, underscore',
-        severity: 'error',
+        field: "code",
+        message: "Code must contain only alphanumeric, dash, underscore",
+        severity: "error",
       });
     }
   }
@@ -191,7 +191,7 @@ async function validateOrder(
   task: AgentTask,
   client: SupabaseClient,
   errors: ValidationError[],
-  warnings: ValidationError[]
+  warnings: ValidationError[],
 ) {
   const {
     input_data: { order_id },
@@ -199,43 +199,43 @@ async function validateOrder(
 
   if (!order_id) {
     errors.push({
-      field: 'order_id',
-      message: 'Order ID required',
-      severity: 'error',
+      field: "order_id",
+      message: "Order ID required",
+      severity: "error",
     });
     return;
   }
 
   // Check order exists
   const { data: order, error } = await client
-    .from('orders')
-    .select('id, status')
-    .eq('id', order_id)
+    .from("orders")
+    .select("id, status")
+    .eq("id", order_id)
     .single();
 
   if (error || !order) {
     errors.push({
-      field: 'order_id',
+      field: "order_id",
       message: `Order not found: ${order_id}`,
-      severity: 'error',
+      severity: "error",
     });
     return;
   }
 
   // Check order status
-  if (order.status === 'shipped') {
+  if (order.status === "shipped") {
     warnings.push({
-      field: 'order_id',
-      message: 'Order already marked as shipped',
-      severity: 'warning',
+      field: "order_id",
+      message: "Order already marked as shipped",
+      severity: "warning",
     });
   }
 
-  if (order.status === 'cancelled') {
+  if (order.status === "cancelled") {
     errors.push({
-      field: 'order_id',
-      message: 'Cannot update cancelled order',
-      severity: 'error',
+      field: "order_id",
+      message: "Cannot update cancelled order",
+      severity: "error",
     });
   }
 }
@@ -248,7 +248,7 @@ async function validatePriceChange(
   task: AgentTask,
   client: SupabaseClient,
   errors: ValidationError[],
-  warnings: ValidationError[]
+  warnings: ValidationError[],
 ) {
   const {
     input_data: { product_id, new_price },
@@ -256,25 +256,25 @@ async function validatePriceChange(
 
   if (!product_id || !new_price) {
     errors.push({
-      field: 'required_fields',
-      message: 'Product ID and new price required',
-      severity: 'error',
+      field: "required_fields",
+      message: "Product ID and new price required",
+      severity: "error",
     });
     return;
   }
 
   // Check product exists
   const { data: product, error } = await client
-    .from('products')
-    .select('id, price')
-    .eq('id', product_id)
+    .from("products")
+    .select("id, price")
+    .eq("id", product_id)
     .single();
 
   if (error || !product) {
     errors.push({
-      field: 'product_id',
+      field: "product_id",
       message: `Product not found: ${product_id}`,
-      severity: 'error',
+      severity: "error",
     });
     return;
   }
@@ -282,18 +282,18 @@ async function validatePriceChange(
   // Price validation
   if (new_price <= 0) {
     errors.push({
-      field: 'new_price',
-      message: 'Price must be positive',
-      severity: 'error',
+      field: "new_price",
+      message: "Price must be positive",
+      severity: "error",
     });
   }
 
   const priceChange = ((new_price - product.price) / product.price) * 100;
   if (Math.abs(priceChange) > 50) {
     warnings.push({
-      field: 'new_price',
+      field: "new_price",
       message: `Large price change (${priceChange.toFixed(1)}%) - verify intentional`,
-      severity: 'warning',
+      severity: "warning",
     });
   }
 }
@@ -305,7 +305,7 @@ async function validatePriceChange(
 function validateDataExport(
   task: AgentTask,
   errors: ValidationError[],
-  warnings: ValidationError[]
+  warnings: ValidationError[],
 ) {
   const {
     input_data: { export_type, include_pii },
@@ -313,17 +313,17 @@ function validateDataExport(
 
   if (!export_type) {
     errors.push({
-      field: 'export_type',
-      message: 'Export type required (customers, orders, products, etc.)',
-      severity: 'error',
+      field: "export_type",
+      message: "Export type required (customers, orders, products, etc.)",
+      severity: "error",
     });
   }
 
   if (include_pii) {
     warnings.push({
-      field: 'include_pii',
-      message: 'Exporting PII - ensure GDPR compliance',
-      severity: 'warning',
+      field: "include_pii",
+      message: "Exporting PII - ensure GDPR compliance",
+      severity: "warning",
     });
   }
 }
@@ -335,7 +335,7 @@ function validateDataExport(
 function validateEmailNotification(
   task: AgentTask,
   errors: ValidationError[],
-  warnings: ValidationError[]
+  warnings: ValidationError[],
 ) {
   const {
     input_data: { recipient, subject, template },
@@ -343,25 +343,25 @@ function validateEmailNotification(
 
   if (!recipient || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(recipient))) {
     errors.push({
-      field: 'recipient',
-      message: 'Valid email address required',
-      severity: 'error',
+      field: "recipient",
+      message: "Valid email address required",
+      severity: "error",
     });
   }
 
   if (!subject || String(subject).length < 3) {
     errors.push({
-      field: 'subject',
-      message: 'Email subject required',
-      severity: 'error',
+      field: "subject",
+      message: "Email subject required",
+      severity: "error",
     });
   }
 
   if (!template) {
     errors.push({
-      field: 'template',
-      message: 'Email template required',
-      severity: 'error',
+      field: "template",
+      message: "Email template required",
+      severity: "error",
     });
   }
 }
@@ -370,15 +370,12 @@ function validateEmailNotification(
 // BASIC VALIDATION
 // ============================================================================
 
-function validateBasicFields(
-  inputData: Record<string, unknown>,
-  errors: ValidationError[]
-) {
+function validateBasicFields(inputData: Record<string, unknown>, errors: ValidationError[]) {
   if (!inputData || Object.keys(inputData).length === 0) {
     errors.push({
-      field: 'input_data',
-      message: 'Task input data required',
-      severity: 'error',
+      field: "input_data",
+      message: "Task input data required",
+      severity: "error",
     });
   }
 }
@@ -393,7 +390,7 @@ function validateBasicFields(
 export async function executeTask(
   task: AgentTask,
   client: SupabaseClient,
-  retryCount: number = 0
+  retryCount: number = 0,
 ): Promise<ExecutionResult> {
   const startTime = Date.now();
   const maxRetries = RATE_LIMITS.retry_max_attempts;
@@ -401,39 +398,39 @@ export async function executeTask(
 
   try {
     // Update status to executing
-    await updateTaskStatus(task.id, 'executing', client);
+    await updateTaskStatus(task.id, "executing", client);
 
     let result: Record<string, unknown> | null = null;
 
     // Dispatch to task-specific executor
     switch (task.task_type) {
-      case 'coupon_create':
+      case "coupon_create":
         result = await executeCouponCreate(task, client);
         break;
 
-      case 'coupon_update':
+      case "coupon_update":
         result = await executeCouponUpdate(task, client);
         break;
 
-      case 'order_mark_shipped':
+      case "order_mark_shipped":
         result = await executeOrderMarkShipped(task, client);
         break;
 
-      case 'generate_report':
+      case "generate_report":
         result = await executeGenerateReport(task, client);
         break;
 
-      case 'email_notify':
+      case "email_notify":
         result = await executeEmailNotification(task, client);
         break;
 
       default:
-        result = { task_type: task.task_type, status: 'not_implemented' };
+        result = { task_type: task.task_type, status: "not_implemented" };
     }
 
     // Success
     const executionTime = Date.now() - startTime;
-    await updateTaskStatus(task.id, 'completed', client, result);
+    await updateTaskStatus(task.id, "completed", client, result);
 
     return {
       success: true,
@@ -462,7 +459,7 @@ export async function executeTask(
     }
 
     // Failed permanently
-    await updateTaskStatus(task.id, 'failed', client, undefined, errorMsg);
+    await updateTaskStatus(task.id, "failed", client, undefined, errorMsg);
 
     return {
       success: false,
@@ -481,23 +478,19 @@ export async function executeTask(
 
 async function executeCouponCreate(
   task: AgentTask,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<Record<string, unknown>> {
   const {
     code,
-    discount_type = 'fixed',
+    discount_type = "fixed",
     discount_value,
-    discount_currency = 'USD',
+    discount_currency = "USD",
     min_order_amount = 0,
     max_uses,
   } = task.input_data;
 
   // Check for duplicate
-  const { data: existing } = await client
-    .from('coupons')
-    .select('id')
-    .eq('code', code)
-    .single();
+  const { data: existing } = await client.from("coupons").select("id").eq("code", code).single();
 
   if (existing) {
     throw new Error(`Coupon code "${code}" already exists`);
@@ -505,7 +498,7 @@ async function executeCouponCreate(
 
   // Insert coupon
   const { data, error } = await client
-    .from('coupons')
+    .from("coupons")
     .insert({
       code,
       discount_type,
@@ -530,18 +523,18 @@ async function executeCouponCreate(
 
 async function executeCouponUpdate(
   task: AgentTask,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<Record<string, unknown>> {
   const { coupon_id, ...updates } = task.input_data;
 
   if (!coupon_id) {
-    throw new Error('Coupon ID required for update');
+    throw new Error("Coupon ID required for update");
   }
 
   const { data, error } = await client
-    .from('coupons')
+    .from("coupons")
     .update({ ...updates, updated_at: new Date().toISOString() })
-    .eq('id', coupon_id)
+    .eq("id", coupon_id)
     .select()
     .single();
 
@@ -555,22 +548,22 @@ async function executeCouponUpdate(
 
 async function executeOrderMarkShipped(
   task: AgentTask,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<Record<string, unknown>> {
   const { order_id, tracking_number } = task.input_data;
 
   if (!order_id) {
-    throw new Error('Order ID required');
+    throw new Error("Order ID required");
   }
 
   const { data, error } = await client
-    .from('orders')
+    .from("orders")
     .update({
-      status: 'shipped',
+      status: "shipped",
       tracking_number: tracking_number || null,
       shipped_at: new Date().toISOString(),
     })
-    .eq('id', order_id)
+    .eq("id", order_id)
     .select()
     .single();
 
@@ -585,12 +578,12 @@ async function executeOrderMarkShipped(
 
 async function executeGenerateReport(
   task: AgentTask,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<Record<string, unknown>> {
-  const { report_type = 'summary', period = '7d' } = task.input_data;
+  const { report_type = "summary", period = "7d" } = task.input_data;
 
   // Generate report (simplified)
-  const { data, error } = await client.rpc('generate_report', {
+  const { data, error } = await client.rpc("generate_report", {
     p_type: report_type,
     p_period: period,
   });
@@ -607,12 +600,12 @@ async function executeGenerateReport(
 
 async function executeEmailNotification(
   task: AgentTask,
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<Record<string, unknown>> {
   const { recipient, subject, template, variables = {} } = task.input_data;
 
   // Call Resend or Supabase email function
-  const { data, error } = await client.rpc('send_email', {
+  const { data, error } = await client.rpc("send_email", {
     p_to: recipient,
     p_subject: subject,
     p_template: template,
@@ -634,14 +627,14 @@ async function executeEmailNotification(
 
 function isTransientError(errorMsg: string): boolean {
   const transientPatterns = [
-    'timeout',
-    'ECONNREFUSED',
-    'ECONNRESET',
-    'rate limit',
-    '429',
-    '503',
-    '502',
-    'temporarily unavailable',
+    "timeout",
+    "ECONNREFUSED",
+    "ECONNRESET",
+    "rate limit",
+    "429",
+    "503",
+    "502",
+    "temporarily unavailable",
   ];
 
   return transientPatterns.some((p) => errorMsg.toLowerCase().includes(p.toLowerCase()));

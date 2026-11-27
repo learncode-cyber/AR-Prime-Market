@@ -18,7 +18,7 @@ export interface PreviewData {
 function extractProductId(input: string): string {
   const trimmed = input.trim();
   // Raw SKU like CJJT177988403CX or pure numeric pid
-  if (!/[\/\s?#]/.test(trimmed)) return trimmed;
+  if (!/[/\s?#]/.test(trimmed)) return trimmed;
 
   // CJ pattern: ...-p-<digits>(.html)?
   const cjPid = trimmed.match(/-p-(\d{6,})(?:[._-][^/?#]*)?(?:\.html?)?(?:[/?#]|$)/i);

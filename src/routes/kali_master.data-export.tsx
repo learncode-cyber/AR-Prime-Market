@@ -7,6 +7,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Download, FileSpreadsheet, FileJson, FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
+import { sanitizeRowsForExport } from "@/lib/spreadsheet-safety";
 import jsPDF from "jspdf";
 
 export const Route = createFileRoute("/kali_master/data-export")({
@@ -132,7 +133,7 @@ function DatasetCard({ ds }: { ds: Dataset }) {
       const base = `${ds.key}-${ts}`;
 
       if (fmt === "csv" || fmt === "sheets") {
-        const csv = toCSV(rows);
+        const csv = toCSV(sanitizeRowsForExport(rows));
         downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `${base}.csv`);
         if (fmt === "sheets") {
           window.open("https://sheets.new", "_blank", "noopener");
@@ -141,7 +142,7 @@ function DatasetCard({ ds }: { ds: Dataset }) {
           toast.success(`Exported ${rows.length} rows to CSV`);
         }
       } else if (fmt === "xlsx") {
-        const ws = XLSX.utils.json_to_sheet(rows);
+        const ws = XLSX.utils.json_to_sheet(sanitizeRowsForExport(rows));
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, ds.label.slice(0, 30));
         XLSX.writeFile(wb, `${base}.xlsx`);

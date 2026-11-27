@@ -15,6 +15,7 @@
 //   - BINANCE_MERCHANT_ID  (optional; included as subMerchantId when present)
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { timingSafeEqualStr } from "../_shared/safe-compare.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -277,6 +278,13 @@ async function handleWebhook(
   signature: string,
 ): Promise<Response> {
   const creds = loadCreds();
+  // Fail closed: never verify a signature against an empty/missing secret.
+  if (!creds.secret) {
+    return new Response(
+      JSON.stringify({ returnCode: "FAIL", returnMessage: "Webhook not configured" }),
+      { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+  }
   const rawBody = await req.text();
 
   const ts =
@@ -285,7 +293,7 @@ async function handleWebhook(
 
   // Per Binance docs: payload = timestamp + "\n" + nonce + "\n" + body + "\n"
   const expected = await hmacSha512Hex(creds.secret, `${ts}\n${nonce}\n${rawBody}\n`);
-  if (expected !== signature.toUpperCase()) {
+  if (!signature || !timingSafeEqualStr(expected, signature.toUpperCase())) {
     return new Response(
       JSON.stringify({ returnCode: "FAIL", returnMessage: "Invalid signature" }),
       {
@@ -315,10 +323,12 @@ async function handleWebhook(
   if (tradeNo && (bizStatus === "PAY_SUCCESS" || bizStatus === "ORDER_PAID")) {
     const { data: ord } = await supabase
       .from("orders")
-      .select("id, guest_email, order_number, total_amount")
+      .select("id, guest_email, order_number, total_amount, payment_status")
       .eq("order_number", tradeNo)
       .maybeSingle();
-    if (ord) {
+    // Idempotent: a replayed/duplicate PAY_SUCCESS must not re-process an order that is
+    // already paid or has been refunded (no status regression, no duplicate email).
+    if (ord && ord.payment_status !== "paid" && ord.payment_status !== "refunded") {
       await supabase
         .from("orders")
         .update({ payment_status: "paid", updated_at: new Date().toISOString() })

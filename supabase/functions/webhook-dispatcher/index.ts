@@ -3,6 +3,8 @@
 // logs the response to webhook_delivery_logs, and signs the body if a secret exists.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { createHmac } from "node:crypto";
+import { timingSafeEqualStr } from "../_shared/safe-compare.ts";
+import { isSafeWebhookUrl } from "../_shared/url-safety.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -21,7 +23,7 @@ Deno.serve(async (req) => {
     // Auth: CRON_SECRET header OR admin JWT
     const provided = req.headers.get("x-cron-secret") || "";
     const envSecret = Deno.env.get("CRON_SECRET") || "";
-    let authorized = !!(provided && envSecret && provided === envSecret);
+    let authorized = !!(provided && envSecret && timingSafeEqualStr(provided, envSecret));
     if (!authorized) {
       const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
       if (token) {
@@ -70,12 +72,25 @@ Deno.serve(async (req) => {
       }
       let status = 0;
       let respBody = "";
-      try {
-        const r = await fetch(hook.target_url, { method: "POST", headers, body });
-        status = r.status;
-        respBody = (await r.text()).slice(0, 2000);
-      } catch (e) {
-        respBody = `fetch error: ${String(e)}`;
+      // SSRF guard: only public https hosts; never follow redirects (a 3xx to an internal
+      // address would bypass the check); bounded time. The response body is shown to admins.
+      const safe = isSafeWebhookUrl(hook.target_url);
+      if (!safe.ok) {
+        respBody = `blocked target_url: ${safe.reason}`;
+      } else {
+        try {
+          const r = await fetch(hook.target_url, {
+            method: "POST",
+            headers,
+            body,
+            redirect: "manual",
+            signal: AbortSignal.timeout(10_000),
+          });
+          status = r.status;
+          respBody = (await r.text()).slice(0, 2000);
+        } catch (e) {
+          respBody = `fetch error: ${String(e)}`;
+        }
       }
       await admin.from("webhook_delivery_logs").insert({
         webhook_id: hook.id,

@@ -12,6 +12,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { loadAgentMemoryContext, buildSystemPromptWithMemory } from "../_shared/agent-identity.ts";
 import { isGeminiConfigured, resolveGeminiKeyDb } from "../_shared/gemini.ts";
 import { llmChatWithTools, llmStatus } from "../_shared/llm-client.ts";
+import { checkWebhookSecret, isAllowedAdmin } from "../_shared/telegram-auth.ts";
+import { timingSafeEqualStr } from "../_shared/safe-compare.ts";
+import {
+  isGrounded,
+  hasPauseIntent,
+  isUuid,
+  sanitizeToolResult,
+  takeWriteSlot,
+} from "../_shared/tool-guard.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -145,7 +154,15 @@ function periodRange(period: string): { from: string; to: string } {
   return { from: start.toISOString(), to };
 }
 
-async function runTool(admin, name: string, args: any) {
+// What the admin actually typed in this conversation (NOT model or tool output). State-changing
+// tools must be grounded in this, so text planted in an order/customer/product field cannot
+// make the bot pause campaigns or memorise "CEO directives".
+interface ToolCtx {
+  adminTexts: string[];
+  state: { writes: number };
+}
+
+async function runTool(admin, name: string, args: any, ctx: ToolCtx) {
   try {
     if (name === "sales_report") {
       const { from, to } = periodRange(args.period || "today");
@@ -205,6 +222,22 @@ async function runTool(admin, name: string, args: any) {
       return { campaigns: data || [] };
     }
     if (name === "pause_campaign") {
+      if (!isUuid(args.campaign_id)) return { ok: false, error: "invalid_campaign_id" };
+      if (!hasPauseIntent(ctx.adminTexts)) {
+        return {
+          ok: false,
+          error: "not_requested",
+          hint: "The CEO did not ask to pause/stop anything. Ask for explicit confirmation first.",
+        };
+      }
+      const slot = takeWriteSlot(ctx.state);
+      if (!slot.allow) return { ok: false, error: slot.error, hint: slot.hint };
+      const { data: camp } = await admin
+        .from("ad_campaigns")
+        .select("id,status")
+        .eq("id", args.campaign_id)
+        .maybeSingle();
+      if (!camp || camp.status !== "active") return { ok: false, error: "campaign_not_active" };
       const { error } = await admin
         .from("ad_campaigns")
         .update({
@@ -222,6 +255,18 @@ async function runTool(admin, name: string, args: any) {
         .trim()
         .slice(0, 1200);
       if (!directive) return { ok: false, error: "empty_directive" };
+      // Anti prompt-injection: the directive must come from what the CEO typed, never from
+      // tool output (customer names, product titles, ...). Directives are injected into every
+      // agent's system prompt as "strictly follow".
+      if (!isGrounded(directive, ctx.adminTexts)) {
+        return {
+          ok: false,
+          error: "not_grounded_in_ceo_message",
+          hint: "Ask the CEO to state the rule in their own words, then save it.",
+        };
+      }
+      const slot = takeWriteSlot(ctx.state);
+      if (!slot.allow) return { ok: false, error: slot.error, hint: slot.hint };
       const importance = Math.min(10, Math.max(1, Number(args.importance ?? 5)));
       const tags = Array.isArray(args.tags)
         ? args.tags.slice(0, 8).map((t: unknown) => String(t).slice(0, 40))
@@ -1042,6 +1087,17 @@ async function handleMessage(admin, msg: any, opts: { isChannel?: boolean } = {}
     conv.push({ role: h.role, content: normalizePersonaText(h.content).slice(0, 1200) });
   if (!inboundLogged) conv.push({ role: "user", content: text });
 
+  // The admin's own words: recent user turns + the current message (never assistant/tool turns).
+  const toolCtx: ToolCtx = {
+    adminTexts: [
+      ...(hist || [])
+        .filter((h: { role: string }) => h.role === "user")
+        .map((h: { content?: unknown }) => String(h.content || "")),
+      text,
+    ],
+    state: { writes: 0 },
+  };
+
   let finalReply = "";
   try {
     for (let i = 0; i < 5; i++) {
@@ -1058,9 +1114,16 @@ async function handleMessage(admin, msg: any, opts: { isChannel?: boolean } = {}
         let args = {};
         try {
           args = JSON.parse(tc.function?.arguments || "{}");
-        } catch {}
-        const result = await runTool(admin, tc.function?.name, args);
-        conv.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(result) });
+        } catch {
+          /* best-effort: failure is intentionally non-fatal */
+        }
+        const result = await runTool(admin, tc.function?.name, args, toolCtx);
+        // Tool output may contain text written by third parties: bound it before the model sees it.
+        conv.push({
+          role: "tool",
+          tool_call_id: tc.id,
+          content: JSON.stringify(sanitizeToolResult(result)),
+        });
       }
     }
   } catch (e) {
@@ -1114,7 +1177,8 @@ async function handleSourcingCallback(cb: any) {
   const m = data.match(/^(ap|rj):([0-9a-f-]{36})$/i);
   if (!m) return;
   const fromId = String(cb?.from?.id || "");
-  if (ADMIN_IDS.length && !ADMIN_IDS.includes(fromId)) {
+  // Fail closed: an empty TELEGRAM_ADMIN_USER_IDS must authorise nobody (it used to authorise everyone).
+  if (!isAllowedAdmin(ADMIN_IDS, fromId)) {
     await answerCallback(cb.id, "Not authorized");
     return;
   }
@@ -1185,7 +1249,7 @@ Deno.serve(async (req) => {
     const provided = req.headers.get("x-cron-secret") || url.searchParams.get("secret") || "";
     let allowed = false;
     const envSecret = Deno.env.get("CRON_SECRET") || "";
-    if (envSecret && provided === envSecret) allowed = true;
+    if (envSecret && timingSafeEqualStr(provided, envSecret)) allowed = true;
     if (!allowed) {
       try {
         const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
@@ -1194,8 +1258,10 @@ Deno.serve(async (req) => {
           .select("api_key")
           .eq("provider", "cron")
           .maybeSingle();
-        if (data?.api_key && provided === data.api_key) allowed = true;
-      } catch {}
+        if (data?.api_key && timingSafeEqualStr(provided, data.api_key)) allowed = true;
+      } catch {
+        /* best-effort: failure is intentionally non-fatal */
+      }
     }
     if (!allowed) return new Response("forbidden", { status: 403 });
     if (!BOT_TOKEN)
@@ -1249,13 +1315,19 @@ Deno.serve(async (req) => {
 
   if (req.method !== "POST") return new Response("ok");
 
-  // Verify Telegram secret header
-  if (WEBHOOK_SECRET) {
-    const got = req.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
-    if (got !== WEBHOOK_SECRET) {
-      console.warn("[webhook] bad secret token");
-      return new Response("unauthorized", { status: 401 });
-    }
+  // Verify Telegram secret header. Fail CLOSED: message.from.id comes from the request body
+  // and is only trustworthy because of this check, so a missing secret must not skip it.
+  const secretCheck = checkWebhookSecret(
+    WEBHOOK_SECRET,
+    req.headers.get("X-Telegram-Bot-Api-Secret-Token"),
+  );
+  if (secretCheck === "not_configured") {
+    console.error("[webhook] TELEGRAM_WEBHOOK_SECRET is not set; refusing all updates");
+    return new Response("webhook not configured", { status: 503 });
+  }
+  if (secretCheck === "bad") {
+    console.warn("[webhook] bad secret token");
+    return new Response("unauthorized", { status: 401 });
   }
 
   let update: any;

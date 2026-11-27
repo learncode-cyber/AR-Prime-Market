@@ -1,4 +1,3 @@
-
 // ═══════════════════════════════════════════════════════════════════════════
 // 💬 CUSTOMER SUPPORT AGENT - Advanced Implementation
 // ═══════════════════════════════════════════════════════════════════════════
@@ -7,7 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
 interface CustomerSegment {
@@ -42,9 +41,7 @@ export class CustomerSupportAgent {
   async segmentCustomers(): Promise<Map<string, CustomerSegment>> {
     console.log("🎯 Segmenting customers...");
 
-    const { data: customers } = await supabase
-      .from("customers")
-      .select("*");
+    const { data: customers } = await supabase.from("customers").select("*");
 
     const segmentation = new Map<string, CustomerSegment>();
 
@@ -56,10 +53,7 @@ export class CustomerSupportAgent {
 
       const order_count = orders?.length || 0;
       const last_order = orders?.[0];
-      const total_spent = orders?.reduce(
-        (sum: number, o: any) => sum + o.total,
-        0
-      ) || 0;
+      const total_spent = orders?.reduce((sum: number, o: any) => sum + o.total, 0) || 0;
 
       let segment_type = "new";
 
@@ -72,8 +66,7 @@ export class CustomerSupportAgent {
       } else {
         const days_since = last_order
           ? Math.floor(
-              (Date.now() - new Date(last_order.created_at).getTime()) /
-                (1000 * 60 * 60 * 24)
+              (Date.now() - new Date(last_order.created_at).getTime()) / (1000 * 60 * 60 * 24),
             )
           : 365;
 
@@ -99,9 +92,7 @@ export class CustomerSupportAgent {
   }
 
   // 📧 ব্যক্তিগতকৃত যোগাযোগ
-  async createPersonalizationProfile(
-    customerId: string
-  ): Promise<PersonalizationProfile> {
+  async createPersonalizationProfile(customerId: string): Promise<PersonalizationProfile> {
     console.log(`📧 Creating personalization profile for ${customerId}`);
 
     const { data: customer } = await supabase
@@ -122,10 +113,7 @@ export class CustomerSupportAgent {
     const tone = this.determineTone(customer, communication_history.data || []);
 
     // যোগাযোগ চ্যানেল নির্ধারণ করুন
-    const communication_channel = this.determineChannel(
-      customer,
-      communication_history.data || []
-    );
+    const communication_channel = this.determineChannel(customer, communication_history.data || []);
 
     const profile: PersonalizationProfile = {
       customer_id: customerId,
@@ -170,15 +158,11 @@ export class CustomerSupportAgent {
   async handleReturnRequest(orderId: string): Promise<void> {
     console.log(`💝 Processing return request for order: ${orderId}`);
 
-    const { data: order } = await supabase
-      .from("orders")
-      .select("*")
-      .eq("id", orderId)
-      .single();
+    const { data: order } = await supabase.from("orders").select("*").eq("id", orderId).single();
 
     // রিটার্ন যোগ্যতা চেক করুন
     const days_since_delivery = Math.floor(
-      (Date.now() - new Date(order.delivered_at).getTime()) / (1000 * 60 * 60 * 24)
+      (Date.now() - new Date(order.delivered_at).getTime()) / (1000 * 60 * 60 * 24),
     );
 
     if (days_since_delivery <= 30) {
@@ -244,20 +228,18 @@ export class CustomerSupportAgent {
     // সুবিধা আপডেট করুন
     const benefits = this.getLoyaltyBenefits(loyalty_tier);
 
-    await supabase
-      .from("loyalty_programs")
-      .upsert(
-        [
-          {
-            customer_id: customerId,
-            reward_points,
-            loyalty_tier,
-            benefits,
-            last_updated: new Date(),
-          },
-        ],
-        { onConflict: "customer_id" }
-      );
+    await supabase.from("loyalty_programs").upsert(
+      [
+        {
+          customer_id: customerId,
+          reward_points,
+          loyalty_tier,
+          benefits,
+          last_updated: new Date(),
+        },
+      ],
+      { onConflict: "customer_id" },
+    );
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -266,7 +248,7 @@ export class CustomerSupportAgent {
 
   private determineTone(
     customer: any,
-    history: any[]
+    history: any[],
   ): "formal" | "casual" | "friendly" | "professional" {
     if (customer.vip_status) return "professional";
     if (customer.avg_satisfaction >= 4.5) return "friendly";
@@ -274,10 +256,7 @@ export class CustomerSupportAgent {
     return "formal";
   }
 
-  private determineChannel(
-    customer: any,
-    history: any[]
-  ): "email" | "sms" | "telegram" | "all" {
+  private determineChannel(customer: any, history: any[]): "email" | "sms" | "telegram" | "all" {
     // সবচেয়ে বেশি ব্যবহৃত চ্যানেল খুঁজুন
     const channels = history.map((h: any) => h.channel);
     const frequency: any = {};
@@ -286,15 +265,11 @@ export class CustomerSupportAgent {
       frequency[c] = (frequency[c] || 0) + 1;
     });
 
-    const preferred = Object.keys(frequency).sort(
-      (a, b) => frequency[b] - frequency[a]
-    )[0];
+    const preferred = Object.keys(frequency).sort((a, b) => frequency[b] - frequency[a])[0];
     return (preferred as any) || "email";
   }
 
-  private categorizeIssue(
-    issue_type: string
-  ): "shipping" | "product" | "payment" | "other" {
+  private categorizeIssue(issue_type: string): "shipping" | "product" | "payment" | "other" {
     if (issue_type.includes("shipping")) return "shipping";
     if (issue_type.includes("product")) return "product";
     if (issue_type.includes("payment")) return "payment";
@@ -308,8 +283,7 @@ export class CustomerSupportAgent {
 
   private async sendAutomatedResponse(ticket: any, category: string) {
     const responses: any = {
-      shipping:
-        "আপনার শিপিং স্ট্যাটাস ট্র্যাক করতে এখানে ক্লিক করুন...",
+      shipping: "আপনার শিপিং স্ট্যাটাস ট্র্যাক করতে এখানে ক্লিক করুন...",
       payment: "আপনার পেমেন্ট সফল হয়েছে। ধন্যবাদ!",
       product: "আপনার পণ্য সম্পর্কে প্রশ্নের জন্য ধন্যবাদ...",
     };
@@ -371,9 +345,7 @@ export class CustomerSupportAgent {
     return orders?.reduce((sum: number, o: any) => sum + o.total, 0) || 0;
   }
 
-  private determineLoyaltyTier(
-    lifetime_value: number
-  ): "bronze" | "silver" | "gold" | "platinum" {
+  private determineLoyaltyTier(lifetime_value: number): "bronze" | "silver" | "gold" | "platinum" {
     if (lifetime_value >= 5000) return "platinum";
     if (lifetime_value >= 2000) return "gold";
     if (lifetime_value >= 500) return "silver";
@@ -385,16 +357,10 @@ export class CustomerSupportAgent {
       bronze: ["5% discount"],
       silver: ["10% discount", "free shipping"],
       gold: ["15% discount", "free shipping", "priority support"],
-      platinum: [
-        "20% discount",
-        "free shipping",
-        "priority support",
-        "exclusive products",
-      ],
+      platinum: ["20% discount", "free shipping", "priority support", "exclusive products"],
     };
     return benefits[tier] || [];
   }
 }
 
 export const supportAgent = new CustomerSupportAgent();
-

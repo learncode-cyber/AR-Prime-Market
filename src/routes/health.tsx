@@ -26,10 +26,11 @@ function HealthPage() {
     setOrigin(window.location.origin);
     try {
       const nav = performance.getEntriesByType("navigation")[0] as
-        | PerformanceNavigationTiming
-        | undefined;
+        PerformanceNavigationTiming | undefined;
       if (nav) setLoadMs(Math.round(nav.domContentLoadedEventEnd));
-    } catch {}
+    } catch {
+      /* best-effort: failure is intentionally non-fatal */
+    }
   }, []);
 
   const Row = ({

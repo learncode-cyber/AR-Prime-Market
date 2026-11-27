@@ -2,9 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/privacy-policy" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/privacy-policy" },
       { title: "Privacy Policy — AR Prime Market" },
-      { name: "description", content: "Privacy policy for AR Prime Market." },
+      {
+        name: "description",
+        content:
+          "Read the AR Prime Market privacy policy: what personal data we collect, how we use and protect it, and the choices you have.",
+      },
     ],
   }),
   component: PrivacyPolicyPage,

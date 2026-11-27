@@ -5,7 +5,9 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://arprimemarket.shop/careers" }],
     meta: [
+      { property: "og:url", content: "https://arprimemarket.shop/careers" },
       { title: "Careers — AR Prime Market" },
       { name: "description", content: "Join AR Prime Market team. Explore career opportunities." },
     ],

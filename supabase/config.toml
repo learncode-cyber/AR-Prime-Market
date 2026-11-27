@@ -54,6 +54,14 @@ verify_jwt = false
 [functions.telegram-webhook]
 verify_jwt = false
 
+[functions.telegram-webhook-handler]
+# Registered explicitly (was missing; flagged by the edge-function auth guard test).
+# This function is currently a stub: it only logs approve/deny callbacks and has
+# no internal auth, so it must NOT be publicly callable. Real Telegram webhook
+# traffic is handled by `telegram-webhook`. Keep verify_jwt = true until the
+# handler verifies Telegram's secret token itself.
+verify_jwt = true
+
 
 [functions.ai-support-chat]
 verify_jwt = false

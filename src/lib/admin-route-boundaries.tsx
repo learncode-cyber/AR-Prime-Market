@@ -12,9 +12,16 @@ export function AdminPending({ label = "Loading section…" }: { label?: string 
   );
 }
 
-export function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+/** `error` is `unknown`: anything can be thrown (router >= 1.170 types it that way). */
+export function errorMessage(error: unknown): string {
+  if (error instanceof Error && error.message) return error.message;
+  if (typeof error === "string" && error) return error;
+  return "Unknown error";
+}
+
+export function AdminErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
-  const message = error?.message || "Unknown error";
+  const message = errorMessage(error);
 
   return (
     <Card className="border-destructive/40 bg-destructive/5">

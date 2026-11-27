@@ -27,11 +27,7 @@ const learningKey = (category: string, insightKey: string) => `learning:${catego
 
 type Insight = {
   category:
-    | "ad_performance"
-    | "creative_winners"
-    | "support_patterns"
-    | "product_insights"
-    | "scaling";
+    "ad_performance" | "creative_winners" | "support_patterns" | "product_insights" | "scaling";
   insight_key: string;
   insight: string;
   evidence?: Record<string, unknown>;

@@ -7,25 +7,24 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
 // 📊 Get Agent Status
 export async function getAgentStatus(): Promise<any> {
   console.log("📊 Getting agent status...");
-  
-  const { data: agents } = await supabase
-    .from("agents")
-    .select("*");
+
+  const { data: agents } = await supabase.from("agents").select("*");
 
   return {
     total_agents: agents?.length || 0,
-    agents: agents?.map((a: any) => ({
-      id: a.id,
-      name: a.name,
-      status: a.status,
-      last_heartbeat: a.last_heartbeat,
-    })) || [],
+    agents:
+      agents?.map((a: any) => ({
+        id: a.id,
+        name: a.name,
+        status: a.status,
+        last_heartbeat: a.last_heartbeat,
+      })) || [],
     system_health: "healthy",
     uptime: "99.9%",
     last_check: new Date(),
@@ -58,9 +57,7 @@ export async function getRevenueMetrics(days: number = 30): Promise<any> {
 export async function getMarketingMetrics(): Promise<any> {
   console.log("🎯 Getting marketing metrics...");
 
-  const { data: campaigns } = await supabase
-    .from("marketing_campaigns")
-    .select("*");
+  const { data: campaigns } = await supabase.from("marketing_campaigns").select("*");
 
   const sent = campaigns?.filter((c: any) => c.status === "sent").length || 0;
   const opened = campaigns?.filter((c: any) => c.status === "opened").length || 0;
@@ -80,15 +77,11 @@ export async function getMarketingMetrics(): Promise<any> {
 export async function getCustomerMetrics(): Promise<any> {
   console.log("👥 Getting customer metrics...");
 
-  const { data: customers } = await supabase
-    .from("customers")
-    .select("*");
+  const { data: customers } = await supabase.from("customers").select("*");
 
   const total = customers?.length || 0;
 
-  const { data: orders } = await supabase
-    .from("orders")
-    .select("customer_id");
+  const { data: orders } = await supabase.from("orders").select("customer_id");
 
   const unique_buyers = new Set(orders?.map((o: any) => o.customer_id)).size;
 
@@ -105,9 +98,7 @@ export async function getCustomerMetrics(): Promise<any> {
 export async function getInventoryStatus(): Promise<any> {
   console.log("📦 Getting inventory status...");
 
-  const { data: items } = await supabase
-    .from("inventory")
-    .select("*");
+  const { data: items } = await supabase.from("inventory").select("*");
 
   const low_stock = items?.filter((i: any) => i.quantity <= i.reorder_point).length || 0;
   const total_items = items?.length || 0;
@@ -143,10 +134,7 @@ export async function runAgentTask(agentId: string, taskType: string, params: an
     const result = await executeTask(agentId, taskType, params);
 
     // Update task status
-    await supabase
-      .from("agent_tasks")
-      .update({ status: "completed", result })
-      .eq("id", task.id);
+    await supabase.from("agent_tasks").update({ status: "completed", result }).eq("id", task.id);
 
     return {
       success: true,
@@ -180,7 +168,7 @@ export async function requestCEOApproval(taskId: string, details: any): Promise<
 
   // Send Telegram notification
   await sendTelegramNotification(
-    `Task ${taskId} requires approval. Details: ${JSON.stringify(details)}`
+    `Task ${taskId} requires approval. Details: ${JSON.stringify(details)}`,
   );
 
   return {
@@ -287,4 +275,3 @@ serve(async (req) => {
     });
   }
 });
-

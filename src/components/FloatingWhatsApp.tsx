@@ -113,7 +113,7 @@ export const FloatingWhatsApp = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 12 }}
             transition={smoothTransition(0.04)}
-            className="fixed bottom-20 right-5 sm:bottom-24 sm:right-6 z-[20]"
+            className="fab fab-round fab-slot-2 z-[20]"
           >
             <AnimatePresence>
               {menuOpen && (
@@ -151,7 +151,7 @@ export const FloatingWhatsApp = () => {
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full text-white shadow-[0_8px_24px_-4px_rgba(236,72,153,0.5)] backdrop-blur-xl transition-all touch-manipulation hover:scale-105 active:scale-95 ${menuOpen ? "bg-[#DB2777] border border-[#EC4899]/40" : "bg-[#EC4899] border border-[#EC4899]/60 hover:bg-[#DB2777]"}`}
+              className={`flex h-full w-full items-center justify-center rounded-full text-white shadow-[0_8px_24px_-4px_rgba(236,72,153,0.5)] backdrop-blur-xl transition-all touch-manipulation hover:scale-105 active:scale-95 ${menuOpen ? "bg-[#DB2777] border border-[#EC4899]/40" : "bg-[#EC4899] border border-[#EC4899]/60 hover:bg-[#DB2777]"}`}
               aria-label="Contact options"
               aria-expanded={menuOpen}
               title="Contact us"
@@ -195,7 +195,7 @@ export const FloatingWhatsApp = () => {
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ type: "tween", ease: "easeOut", duration: 0.2 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-[8.75rem] right-5 sm:bottom-[9.5rem] sm:right-6 z-[18] flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-border/40 bg-secondary/90 text-foreground shadow-md backdrop-blur-xl hover:bg-accent touch-manipulation"
+            className="fab fab-round fab-slot-3 z-[18] flex items-center justify-center rounded-full border border-border/40 bg-secondary/90 text-foreground shadow-md backdrop-blur-xl hover:bg-accent touch-manipulation"
             aria-label="Scroll to top"
           >
             <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
