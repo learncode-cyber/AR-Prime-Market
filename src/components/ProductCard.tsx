@@ -87,12 +87,12 @@ export const ProductCard = ({ product, onQuickView }: ProductCardProps) => {
         </div>
 
         <div className="flex items-center justify-between mt-auto pt-1.5 gap-2">
-          <div className="flex items-baseline gap-1.5 min-w-0">
-            <span className="font-display font-bold text-sm sm:text-base text-foreground">
+          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0 min-w-0 flex-1">
+            <span className="font-display font-bold text-sm sm:text-base text-foreground whitespace-nowrap">
               {formatPrice(product.price, product.currency)}
             </span>
             {product.compare_at_price && (
-              <span className="text-[10px] sm:text-xs text-muted-foreground line-through truncate">
+              <span className="text-[10px] sm:text-xs text-muted-foreground line-through whitespace-nowrap">
                 {formatPrice(product.compare_at_price, product.currency)}
               </span>
             )}

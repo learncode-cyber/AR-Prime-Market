@@ -27,13 +27,17 @@ CREATE TABLE IF NOT EXISTS public.fx_rates (
 ALTER TABLE public.fx_rates ENABLE ROW LEVEL SECURITY;
 
 DO $$ BEGIN
-  CREATE POLICY "fx_rates readable by everyone"
+  -- Exchange rates are public by design (shown to shoppers); the roles are named explicitly.
+  DROP POLICY IF EXISTS "fx_rates readable by everyone" ON public.fx_rates;
+CREATE POLICY "fx_rates readable by everyone"
     ON public.fx_rates FOR SELECT
+    TO anon, authenticated
     USING (true);
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 DO $$ BEGIN
-  CREATE POLICY "fx_rates writable by admin only"
+  DROP POLICY IF EXISTS "fx_rates writable by admin only" ON public.fx_rates;
+CREATE POLICY "fx_rates writable by admin only"
     ON public.fx_rates FOR ALL
     USING (has_role(auth.uid(), 'admin'::app_role))
     WITH CHECK (has_role(auth.uid(), 'admin'::app_role));

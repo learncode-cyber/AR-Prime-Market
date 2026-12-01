@@ -22,8 +22,8 @@ import { AdvancedSearch } from "./AdvancedSearch";
 import { useFeatureFlag } from "@/hooks/useFeatureFlag";
 import { highlightMatch } from "@/lib/highlight";
 import { SearchableMenu } from "@/components/ui/searchable-menu";
-import primeMarketLogoAsset from "@/assets/ar-prime-market-logo.png.asset.json";
-const primeMarketLogo = primeMarketLogoAsset.url;
+// Served from /public. The old Lovable storage URL only works inside Lovable, so it showed a broken image elsewhere.
+const primeMarketLogo = "/ar-prime-market-logo.png";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -100,6 +100,10 @@ export const Navbar = () => {
               src={primeMarketLogo}
               alt=""
               aria-hidden="true"
+              onError={(e) => {
+                // If the logo file is missing, hide the broken-image icon; the text brand remains.
+                e.currentTarget.style.display = "none";
+              }}
               className="hidden sm:block h-8 w-8 object-contain shrink-0"
               loading="eager"
               decoding="async"

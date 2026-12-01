@@ -19,10 +19,41 @@ CREATE TABLE IF NOT EXISTS public.agent_tasks (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
+-- Ensure columns exist when the table is already live (IF NOT EXISTS skips it).
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS task_type VARCHAR(50);
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS status VARCHAR(50)  DEFAULT 'pending';
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS source VARCHAR(20);
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS source_user_id UUID;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS priority INTEGER  DEFAULT 3;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS input_data JSONB;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS result JSONB;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS error_message TEXT;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS started_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS completed_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS execution_time_ms INTEGER;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS retry_count INTEGER DEFAULT 0;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
 
-CREATE INDEX idx_agent_tasks_status ON agent_tasks(status);
-CREATE INDEX idx_agent_tasks_created_at ON agent_tasks(created_at DESC);
-CREATE INDEX idx_agent_tasks_source ON agent_tasks(source);
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS task_type VARCHAR(50);
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS status VARCHAR(50)  DEFAULT 'pending';
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS source VARCHAR(20);
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS source_user_id UUID;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS priority INTEGER  DEFAULT 3;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS input_data JSONB;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS result JSONB;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS error_message TEXT;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS started_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS completed_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS execution_time_ms INTEGER;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS retry_count INTEGER DEFAULT 0;
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
+ALTER TABLE public.agent_tasks ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
+
+
+CREATE INDEX IF NOT EXISTS idx_agent_tasks_status ON agent_tasks(status);
+CREATE INDEX IF NOT EXISTS idx_agent_tasks_created_at ON agent_tasks(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_agent_tasks_source ON agent_tasks(source);
 
 ALTER TABLE agent_tasks ENABLE ROW LEVEL SECURITY;
 
@@ -38,9 +69,19 @@ CREATE TABLE IF NOT EXISTS public.agent_memory (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
+-- Ensure columns exist when the table is already live (IF NOT EXISTS skips it).
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS agent_id VARCHAR(50);
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS context_type VARCHAR(50);
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS content JSONB;
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS metadata JSONB;
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS retention_days INTEGER DEFAULT 30;
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
+ALTER TABLE public.agent_memory ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
 
-CREATE INDEX idx_agent_memory_agent_id ON agent_memory(agent_id);
-CREATE INDEX idx_agent_memory_context_type ON agent_memory(context_type);
+
+CREATE INDEX IF NOT EXISTS idx_agent_memory_agent_id ON agent_memory(agent_id);
+CREATE INDEX IF NOT EXISTS idx_agent_memory_context_type ON agent_memory(context_type);
 
 ALTER TABLE agent_memory ENABLE ROW LEVEL SECURITY;
 
@@ -55,9 +96,18 @@ CREATE TABLE IF NOT EXISTS public.agent_decisions (
   approval_timestamp TIMESTAMP WITH TIME ZONE,
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
+-- Ensure columns exist when the table is already live (IF NOT EXISTS skips it).
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS task_id UUID  REFERENCES agent_tasks(id) ON DELETE CASCADE;
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS agent_id VARCHAR(50);
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS decision_type VARCHAR(50);
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS decision_reasoning JSONB;
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS approved_by UUID;
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS approval_timestamp TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_decisions ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
 
-CREATE INDEX idx_agent_decisions_task_id ON agent_decisions(task_id);
-CREATE INDEX idx_agent_decisions_created_at ON agent_decisions(created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_agent_decisions_task_id ON agent_decisions(task_id);
+CREATE INDEX IF NOT EXISTS idx_agent_decisions_created_at ON agent_decisions(created_at DESC);
 
 ALTER TABLE agent_decisions ENABLE ROW LEVEL SECURITY;
 
@@ -72,6 +122,15 @@ CREATE TABLE IF NOT EXISTS public.agent_config (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
+-- Ensure columns exist when the table is already live (IF NOT EXISTS skips it).
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS agent_type VARCHAR(50)  UNIQUE;
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS settings JSONB  DEFAULT '{}';
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS rate_limit_auto_exec INTEGER DEFAULT 100;
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS rate_limit_escalated INTEGER DEFAULT 10;
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS enabled BOOLEAN DEFAULT true;
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
+ALTER TABLE public.agent_config ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
+
 
 ALTER TABLE agent_config ENABLE ROW LEVEL SECURITY;
 
@@ -93,9 +152,20 @@ CREATE TABLE IF NOT EXISTS public.agent_notifications (
   delivery_status VARCHAR(20) DEFAULT 'pending',
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
+-- Ensure columns exist when the table is already live (IF NOT EXISTS skips it).
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS task_id UUID REFERENCES agent_tasks(id) ON DELETE SET NULL;
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS notification_type VARCHAR(50);
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS channel VARCHAR(50);
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS recipient VARCHAR(100);
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS message TEXT;
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS sent_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS delivery_status VARCHAR(20) DEFAULT 'pending';
+ALTER TABLE public.agent_notifications ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
 
-CREATE INDEX idx_agent_notifications_task_id ON agent_notifications(task_id);
-CREATE INDEX idx_agent_notifications_created_at ON agent_notifications(created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_agent_notifications_task_id ON agent_notifications(task_id);
+CREATE INDEX IF NOT EXISTS idx_agent_notifications_created_at ON agent_notifications(created_at DESC);
 
 ALTER TABLE agent_notifications ENABLE ROW LEVEL SECURITY;
 
@@ -110,9 +180,18 @@ CREATE TABLE IF NOT EXISTS public.performance_metrics (
   metadata JSONB,
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
+-- Ensure columns exist when the table is already live (IF NOT EXISTS skips it).
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS stage_name VARCHAR(50);
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS execution_time_ms INTEGER;
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS task_type VARCHAR(50);
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS success BOOLEAN  DEFAULT true;
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS error_message TEXT;
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS metadata JSONB;
+ALTER TABLE public.performance_metrics ADD COLUMN IF NOT EXISTS created_at TIMESTAMP WITH TIME ZONE  DEFAULT now();
 
-CREATE INDEX idx_perf_metrics_stage ON performance_metrics(stage_name);
-CREATE INDEX idx_perf_metrics_created_at ON performance_metrics(created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_perf_metrics_stage ON performance_metrics(stage_name);
+CREATE INDEX IF NOT EXISTS idx_perf_metrics_created_at ON performance_metrics(created_at DESC);
 
 ALTER TABLE performance_metrics ENABLE ROW LEVEL SECURITY;
 
