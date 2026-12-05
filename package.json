@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build",
     "build:dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build --mode development",
     "build:node": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build",
     "build:hostinger": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=hostinger vite build && node scripts/hostinger-postbuild.mjs",
