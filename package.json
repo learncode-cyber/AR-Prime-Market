@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build && node scripts/patch-node-process.mjs",
     "build:dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build --mode development",
-    "build:node": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build",
+    "build:node": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=node vite build && node scripts/patch-node-process.mjs",
     "build:hostinger": "cross-env NODE_OPTIONS=--max-old-space-size=4096 cross-env DEPLOY_TARGET=hostinger vite build && node scripts/hostinger-postbuild.mjs",
     "build:hostinger:full": "node scripts/hostinger-prerender.mjs",
     "package:hostinger": "node scripts/hostinger-package.mjs",
@@ -128,10 +128,12 @@
     "workbox-window": "^7.4.1"
   },
   "overrides": {
+    "cross-spawn": "7.1.0",
     "qs": "6.16.0",
     "seroval": "1.6.5",
     "seroval-plugins": "1.6.5",
-    "shell-quote": "1.11.0"
+    "shell-quote": "1.11.0",
+    "undici": "7.30.4"
   },
   "engines": {
     "node": ">=20"
